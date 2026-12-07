@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>КУРКА-ХАБ | Студія Ігор</title>
+  <style>
+    :root {
+      --bg: #070c16;
+      --surface: #0f172a;
+      --surface-2: #17233b;
+      --border: #293b5e;
+      --gold: #fbbf24;
+      --gold-2: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --cyan: #22d3ee;
+      --purple: #c084fc;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .scroll-box {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+      overscroll-behavior: contain;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: scale(0.95);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #090e1a;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.32);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #042f2e;
+    }
+    .btn-rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #67e8f9, #0891b2);
+      color: #082f49;
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #e879f9, #9333ea);
+      color: #fff;
+    }
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Hub Top Nav */
+    .hub-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 14, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .hub-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab-btn {
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .nav-tab-btn.active {
+      background: var(--gold);
+      color: #090e1a;
+      border-color: var(--gold);
+    }
+
+    /* Hub Container & Hero */
+    .hub-main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    .hero-banner {
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.16), transparent 55%),
+                  linear-gradient(145deg, var(--surface), #0b1324);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hero-title {
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .hero-desc {
+      margin: 0;
+      max-width: 620px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde047;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 14px;
+    }
+    .game-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .game-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, #152038, #0e1629);
+    }
+    .game-thumb {
+      height: 118px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .game-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    /* Sections inside Hub */
+    .panel-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    /* Game Theater Overlay */
+    #gameTheater {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: #060a14;
+      display: flex;
+      flex-direction: column;
+    }
+    .theater-topbar {
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 50;
+    }
+    .theater-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+    .theater-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    .theater-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #070c16;
+    }
+
+    /* Chicken Stealth UI inside Theater */
+    .ck-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .ck-hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .stat-pill {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .stat-label {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+    .stat-val {
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .progress-track {
+      width: 86px;
+      height: 5px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fbbf24, #fde047);
+    }
+
+    #gadgetsHotbar {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 22;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid var(--border);
+      padding: 5px 7px;
+      border-radius: 15px;
+    }
+    .gadget-slot {
+      min-width: 46px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: #090e1a;
+      border: 1.5px solid #334155;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+    .gadget-slot.ready {
+      border-color: var(--gold);
+      background: #17233b;
+    }
+
+    #touchControls {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+    #joystickZone {
+      position: absolute;
+      bottom: 74px;
+      left: 14px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    #joystickKnob {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fde047, #f59e0b);
+      border: 2px solid #fff;
+    }
+    .touch-actions {
+      position: absolute;
+      bottom: 74px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .touch-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      font-weight: 900;
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    #contextPrompt {
+      position: absolute;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 24;
+    }
+    #roosterAssistant {
+      position: absolute;
+      top: 64px;
+      left: 10px;
+      z-index: 18;
+      max-width: 295px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1.5px solid var(--gold);
+      border-radius: 15px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    #alertBanner {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: rgba(225, 29, 72, 0.95);
+      border: 2px solid #fff;
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    /* Modals & Toasts */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(4, 8, 16, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px 0;
+      background: #090e1a;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+      touch-action: pan-x;
+    }
+    .tab-btn {
+      padding: 8px 12px;
+      border-radius: 10px 10px 0 0;
+      border: none;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 11px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #090e1a;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+    .item-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .slot-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #cutsceneCanvas {
+      width: 100%;
+      height: 195px;
+      background: #060a14;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    #toastBox {
+      position: fixed;
+      top: 66px;
+      right: 12px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      max-width: 270px;
+    }
+    .toast-item {
+      background: rgba(15, 23, 42, 0.96);
+      border-left: 4px solid var(--gold);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Ball Swipe Arena HUD */
+    .ball-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .ball-hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    #errorDiag {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 9999;
+      background: #7f1d1d;
+      color: #fecaca;
+      border: 2px solid #f87171;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="errorDiag" class="hidden"></div>
+  <div id="toastBox"></div>
+
+  <!-- ==================== HUB TOP NAVIGATION ==================== -->
+  <header class="hub-nav">
+    <div class="hub-nav-inner">
+      <div class="brand-mark" onclick="switchHubSection('games')">
+        <span style="font-size:24px;">🐔</span>
+        <span>КУРКА-ХАБ</span>
+        <span style="font-size:10px;background:rgba(34,211,238,0.16);color:#67e8f9;border:1px solid rgba(34,211,238,0.4);padding:2px 7px;border-radius:99px;">СТУДІЯ ІГОР</span>
+      </div>
+
+      <nav class="nav-tabs">
+        <button id="hubTab_games" class="nav-tab-btn active" onclick="switchHubSection('games')">🎮 Усі ігри</button>
+        <button id="hubTab_donate" class="nav-tab-btn" onclick="switchHubSection('donate')">💛 Підтримати / Донат</button>
+        <button id="hubTab_add" class="nav-tab-btn" onclick="switchHubSection('add')">➕ Додати гру</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HUB MAIN CONTENT ==================== -->
+  <main id="hubMain" class="hub-main">
+    <!-- Hero -->
+    <section class="hero-banner">
+      <div>
+        <span class="pill-badge">🚀 Веб-платформа для iPhone, Android та ПК</span>
+        <h1 class="hero-title">Твій ігровий сайт: «Операція: Курка-Ніндзя» та нові ігри разом</h1>
+        <p class="hero-desc">
+          Запускай ігри прямо в браузері без скачування, додавай нові проєкти до каталогу, які ми робимо разом, та керуй своїм посиланням на донати.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-gold" style="padding:11px 16px;font-size:13px;" onclick="launchGame('chicken_ninja')">
+          🐔 Грати в Курку-Ніндзя
+        </button>
+        <button class="btn btn-cyan" style="padding:11px 16px;font-size:13px;" onclick="switchHubSection('donate')">
+          💛 Донат і Картка
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ALL GAMES CATALOG -->
+    <section id="section_games">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:18px;font-weight:900;color:#fff;">🕹️ Каталог ігор студії</h2>
+        <span style="font-size:12px;color:var(--muted);">Оберіть гру для запуску в повноекранному плеєрі</span>
+      </div>
+      <div id="gamesCatalogGrid" class="games-grid"></div>
+    </section>
+
+    <!-- SECTION 2: DONATE & CARD LINK -->
+    <section id="section_donate" class="hidden">
+      <div class="panel-box" style="border-color:var(--gold);">
+        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:var(--gold);">💛 Підтримати проєкт та підключити твоє посилання на оплату</h2>
+        <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;">
+          Встав сюди посилання на свою <strong>Монобанку</strong>, <strong>Donatello</strong> або іншу платіжну сторінку. Кнопка нижче відкриватиме його у новій вкладці, де гравці зможуть безпечно оплатити карткою або Apple Pay на стороні сервісу.
+        </p>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="donateUrlInput">Посилання для донатів (URL)</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <input id="donateUrlInput" type="url" class="field-input" style="flex:1;min-width:220px;"
+              placeholder="https://send.monobank.ua/jar/..." />
+            <button class="btn btn-emerald" style="padding:10px 16px;font-size:13px;" onclick="saveDonateUrl()">
+              💾 Зберегти посилання
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;">
+          <button class="btn btn-gold" style="padding:11px 18px;font-size:13px;" onclick="openExternalDonateLink()">
+            💳 Відкрити посилання для донату
+          </button>
+          <span id="donateStatusText" style="font-size:12px;color:#cbd5e1;"></span>
+        </div>
+
+        <div style="background:rgba(15,23,42,0.8);border:1px solid var(--border);border-radius:14px;padding:12px;font-size:12px;color:#94a3b8;line-height:1.45;">
+          <strong style="color:#fff;">Важливо:</strong> Ніколи не вписуй номер картки, термін дії чи CVV у код сайту або чат. Справжні карткові платежі проходять виключно на захищеній сторінці платіжного сервісу / банку. Усередині гри «Операція: Курка-Ніндзя» також доступний ігровий демо-магазин бонусів.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ADD NEW GAME TO CATALOG -->
+    <section id="section_add" class="hidden">
+      <div class="panel-box" style="border-color:var(--cyan);">
+        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#67e8f9;">➕ Додати нову гру до каталогу «КУРКА-ХАБ»</h2>
+        <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;">
+          Коли ми з тобою зробимо нову гру або ти захочеш додати гру за посиланням — додай її сюди, і вона з’явиться на головному екрані сайту.
+        </p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px;">
+          <div>
+            <label class="field-label" for="newGameTitle">Назва гри *</label>
+            <input id="newGameTitle" type="text" class="field-input" placeholder="Наприклад: Курка-Гонщик 2D" />
+          </div>
+          <div>
+            <label class="field-label" for="newGameIcon">Іконка (емодзі)</label>
+            <input id="newGameIcon" type="text" class="field-input" value="🎮" maxlength="4" />
+          </div>
+          <div>
+            <label class="field-label" for="newGameBadge">Мітка / Бейдж</label>
+            <select id="newGameBadge" class="field-select">
+              <option value="Новинка">Новинка</option>
+              <option value="Аркада">Аркада</option>
+              <option value="Стелс">Стелс</option>
+              <option value="Скоро">Скоро</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="newGameMode">Тип запуску</label>
+            <select id="newGameMode" class="field-select" onchange="toggleNewGameUrlField()">
+              <option value="ball_arena">Вбудована міні-гра: Удар М'ячем</option>
+              <option value="chicken_ninja">Вбудована гра: Курка-Ніндзя</option>
+              <option value="url">Зовнішнє посилання (URL гри / сторінки)</option>
+              <option value="coming_soon">Анонс «Скоро вийде»</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="newGameUrlWrap" class="hidden" style="margin-bottom:12px;">
+          <label class="field-label" for="newGameUrl">Посилання на гру (https://...)</label>
+          <input id="newGameUrl" type="url" class="field-input" placeholder="https://example.com/my-game" />
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label" for="newGameDesc">Опис гри</label>
+          <textarea id="newGameDesc" rows="2" class="field-textarea" placeholder="Короткий опис геймплею та керування..."></textarea>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-cyan" style="padding:10px 18px;font-size:13px;" onclick="addCustomGameToHub()">
+            ✅ Додати в каталог
+          </button>
+          <button class="btn btn-dark" style="padding:10px 14px;font-size:12px;" onclick="resetCatalogToDefault()">
+            🔄 Відновити стандартний список ігор
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULLSCREEN GAME THEATER ==================== -->
+  <div id="gameTheater" class="hidden">
+    <div class="theater-topbar">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <button class="btn btn-dark" style="padding:7px 12px;font-size:12px;" onclick="exitGameTheater()">
+          ⬅️ Назад до каталогу
+        </button>
+        <span id="theaterGameTitle" style="font-weight:900;font-size:14px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          Гра
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button id="theaterDonateBtn" class="btn btn-purple" style="padding:6px 10px;font-size:11px;" onclick="openExternalDonateLink()">
+          💛 Донат
+        </button>
+        <button id="theaterMenuBtn" class="btn btn-dark hidden" style="padding:6px 10px;font-size:11px;" onclick="returnToChickenSlots()">
+          💾 Слоти
+        </button>
+      </div>
+    </div>
+
+    <div id="theaterStage" class="theater-stage">
+      <!-- External URL Iframe -->
+      <iframe id="externalGameFrame" class="hidden" title="Зовнішня гра"></iframe>
+
+      <!-- Canvas used by both Chicken Stealth & Swipe Ball Arena -->
+      <canvas id="gameCanvas" class="hidden"></canvas>
+
+      <!-- CHICKEN STEALTH OVERLAYS -->
+      <div id="ckHudTop" class="ck-hud hidden">
+        <div class="ck-hud-group">
+          <div class="stat-pill" style="border-color:#fbbf24;">
+            <span style="font-size:16px;">🥚</span>
+            <div>
+              <div class="stat-label">Яйця</div>
+              <div class="stat-val"><span id="hudTotalEggs">0</span><span style="color:#94a3b8;font-weight:600;">/1M</span></div>
+              <div class="progress-track"><div id="hudEggProgress" class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="stat-pill" style="border-color:#10b981;">
+            <span style="font-size:15px;">🎒</span>
+            <div>
+              <div class="stat-label">Дзьоб</div>
+              <div class="stat-val"><span id="hudCarry">0</span>/<span id="hudMaxCarry">5</span></div>
+            </div>
+          </div>
+
+          <div class="stat-pill" style="border-color:#eab308;">
+            <span style="font-size:15px;">🪙</span>
+            <div>
+              <div class="stat-label">Монети</div>
+              <div id="hudCoins" class="stat-val" style="color:#fde047;">0</div>
+            </div>
+          </div>
+
+          <div class="stat-pill" style="border-color:#f43f5e;">
+            <span style="font-size:15px;">🚨</span>
+            <div>
+              <div class="stat-label">Охорона</div>
+              <div class="stat-val" style="color:#fb7185;">Рів. <span id="hudSecurityLvl">1</span>/10</div>
+            </div>
+          </div>
+
+          <div class="stat-pill" style="border-color:#22d3ee;">
+            <span style="font-size:15px;">💎</span>
+            <div>
+              <div class="stat-label">Кристали</div>
+              <div id="hudCrystals" class="stat-val" style="color:#67e8f9;">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ck-hud-group">
+          <button class="btn btn-gold" style="padding:6px 10px;font-size:11px;" onclick="openModal('upgradesModal')">🛠️ Поліпшення</button>
+          <button class="btn btn-rose" style="padding:6px 10px;font-size:11px;" onclick="openUpgradesAtTab('gadgets')">💣 Пастки</button>
+          <button class="btn btn-cyan" style="padding:6px 9px;font-size:11px;" onclick="openModal('crystalsModal')">💎 Скіни</button>
+          <button class="btn btn-purple" style="padding:6px 9px;font-size:11px;" onclick="openModal('donateModal')">👑 Бонуси</button>
+          <button class="btn btn-dark" style="padding:6px 8px;font-size:12px;" onclick="openModal('settingsModal')" title="Налаштування">⚙️</button>
+          <button class="btn btn-emerald" style="padding:6px 8px;font-size:12px;" onclick="saveCurrentGame(true)" title="Зберегти">💾</button>
+        </div>
+      </div>
+
+      <div id="gadgetsHotbar" class="hidden"></div>
+
+      <div id="roosterAssistant" class="hidden">
+        <div style="font-size:22px;background:#f59e0b;border-radius:11px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🐓</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:10px;font-weight:900;color:#fbbf24;text-transform:uppercase;">Півень-Інструктор</span>
+            <button onclick="hideAssistant()" style="background:none;border:none;color:#94a3b8;font-weight:900;cursor:pointer;padding:0 3px;">✕</button>
+          </div>
+          <div id="assistantText" style="font-size:11px;color:#e2e8f0;margin-top:2px;line-height:1.3;">
+            Кради яйця з курників та неси у гніздо. Використовуй пастки [1-5] проти охорони!
+          </div>
+        </div>
+      </div>
+
+      <div id="alertBanner" class="hidden">⚠️ УВАГА! ЛИСИЦІ НАПАДАЮТЬ НА ГНІЗДО!</div>
+
+      <div id="touchControls" class="hidden">
+        <div id="joystickZone">
+          <div id="joystickKnob"></div>
+        </div>
+        <div class="touch-actions">
+          <button id="btnTouchAction" class="touch-btn" style="background:#10b981;color:#042f2e;">
+            <span style="font-size:17px;">⚡</span>
+            <span>ДІЯ/КУП</span>
+          </button>
+          <button id="btnTouchSneak" class="touch-btn" style="background:#4f46e5;color:#fff;">
+            <span style="font-size:17px;">🥷</span>
+            <span>СТЕЛС</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="contextPrompt" class="hidden">
+        <button id="contextPromptBtn" class="btn btn-gold" style="padding:9px 16px;font-size:13px;border:2px solid #fff;" onclick="triggerContextAction()">
+          <span id="contextPromptIcon">📦</span>
+          <span id="contextPromptLabel">Купити роборуку</span>
+        </button>
+      </div>
+
+      <!-- CHICKEN SLOTS SELECTOR INSIDE THEATER -->
+      <div id="ckSlotSelectScreen" class="scroll-box hidden" style="position:absolute;inset:0;z-index:19;background:radial-gradient(circle at top,#172554 0%,#090e1a 70%);padding:16px;display:flex;align-items:center;justify-content:center;">
+        <div style="width:100%;max-width:720px;background:rgba(15,23,42,0.96);border:2px solid var(--gold);border-radius:22px;padding:18px;margin:auto 0;">
+          <div style="text-align:center;margin-bottom:12px;">
+            <span class="pill-badge">GTA 1 TOP-DOWN STEALTH</span>
+            <h2 style="margin:6px 0 4px;font-size:24px;font-weight:900;color:var(--gold);">🐔 ОПЕРАЦІЯ: КУРКА-НІНДЗЯ</h2>
+            <p style="margin:0;font-size:12px;color:#cbd5e1;">Обери слот збереження або почни нову гру. Мета: <strong>1 000 000 яєць</strong>!</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
+            <div class="stat-pill" style="border-color:#22d3ee;">
+              <span>💎</span>
+              <span style="font-size:12px;color:#cbd5e1;">Кристали:</span>
+              <span id="menuCrystals" style="font-size:14px;font-weight:900;color:#67e8f9;">0</span>
+            </div>
+            <button class="btn btn-cyan" style="padding:8px 13px;font-size:12px;" onclick="openModal('crystalsModal')">💎 Скіни та Бусти</button>
+            <button class="btn btn-purple" style="padding:8px 13px;font-size:12px;" onclick="openModal('donateModal')">👑 Ігрові Набори</button>
+          </div>
+          <div id="saveSlotsContainer" class="slots-grid"></div>
+        </div>
+      </div>
+
+      <!-- SWIPE BALL ARENA HUD -->
+      <div id="ballHud" class="ball-hud hidden">
+        <div class="ball-hud-group">
+          <div class="stat-pill" style="border-color:#fbbf24;">
+            <span>⚽</span>
+            <div>
+              <div class="stat-label">Рахунок / Рівень</div>
+              <div class="stat-val"><span id="ballScore">0</span> · Рів. <span id="ballLevel">1</span></div>
+            </div>
+          </div>
+          <div class="stat-pill" style="border-color:#10b981;">
+            <span>🪙</span>
+            <div>
+              <div class="stat-label">Монети арени</div>
+              <div id="ballCoins" class="stat-val" style="color:#fde047;">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="ball-hud-group">
+          <button class="btn btn-gold" style="padding:7px 11px;font-size:11px;" onclick="upgradeBallPower()">⚡ Сила (<span id="ballPowerCost">40</span>🪙)</button>
+          <button class="btn btn-cyan" style="padding:7px 11px;font-size:11px;" onclick="upgradeBallBounce()">🏀 Відскок (<span id="ballBounceCost">60</span>🪙)</button>
+          <button class="btn btn-dark" style="padding:7px 10px;font-size:11px;" onclick="resetBallArena()">🔄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- New Game Difficulty -->
+  <div id="newGameModal" class="overlay-backdrop hidden">
+    <div class="modal-card" style="max-width:500px;">
+      <div class="modal-header">
+        <div style="font-size:16px;font-weight:900;color:var(--gold);">🚀 Нова гра (Слот <span id="newGameSlotNum">1</span>)</div>
+        <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('newGameModal')">✕</button>
+      </div>
+      <div class="modal-body scroll-box">
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+          <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
+            <input type="radio" name="difficulty" value="easy" checked style="accent-color:#10b981;width:18px;height:18px;">
+            <div style="flex:1;">
+              <div style="font-weight:900;color:#34d399;font-size:13px;">🌱 Легка</div>
+              <div style="font-size:11px;color:#cbd5e1;">Спокійні патрулі, легший старт.</div>
+            </div>
+            <span style="font-weight:900;color:#67e8f9;font-size:12px;">+50 💎</span>
+          </label>
+          <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
+            <input type="radio" name="difficulty" value="medium" style="accent-color:#fbbf24;width:18px;height:18px;">
+            <div style="flex:1;">
+              <div style="font-weight:900;color:#fbbf24;font-size:13px;">🐔 Нормальна</div>
+              <div style="font-size:11px;color:#cbd5e1;">Класичний баланс стелсу та рейдів.</div>
+            </div>
+            <span style="font-weight:900;color:#67e8f9;font-size:12px;">+150 💎</span>
+          </label>
+          <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
+            <input type="radio" name="difficulty" value="hard" style="accent-color:#fb923c;width:18px;height:18px;">
+            <div style="flex:1;">
+              <div style="font-weight:900;color:#fb923c;font-size:13px;">🔥 Хардкор</div>
+              <div style="font-size:11px;color:#cbd5e1;">Швидка охорона, собаки та часті лисиці.</div>
+            </div>
+            <span style="font-weight:900;color:#67e8f9;font-size:12px;">+400 💎</span>
+          </label>
+          <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
+            <input type="radio" name="difficulty" value="nightmare" style="accent-color:#f43f5e;width:18px;height:18px;">
+            <div style="flex:1;">
+              <div style="font-weight:900;color:#fb7185;font-size:13px;">💀 Кошмар</div>
+              <div style="font-size:11px;color:#cbd5e1;">Максимальна складність і нагорода.</div>
+            </div>
+            <span style="font-weight:900;color:#67e8f9;font-size:12px;">+1000 💎</span>
+          </label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-dark" style="padding:9px 14px;font-size:12px;" onclick="closeModal('newGameModal')">Скасувати</button>
+          <button class="btn btn-gold" style="padding:9px 16px;font-size:12px;" onclick="confirmStartNewGame()">Почати ➡️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cutscene Modal -->
+  <div id="cutsceneOverlay" class="overlay-backdrop hidden" style="z-index:70;">
+    <div class="modal-card" style="max-width:620px;">
+      <div class="modal-header">
+        <span id="cutsceneBadge" style="font-size:11px;font-weight:900;color:var(--gold);text-transform:uppercase;">🎬 КАТСЦЕНА</span>
+        <button class="btn btn-dark" style="padding:5px 10px;font-size:11px;" onclick="skipCutscene()">Пропустити ⏭️</button>
+      </div>
+      <canvas id="cutsceneCanvas"></canvas>
+      <div class="modal-body scroll-box">
+        <h3 id="cutsceneTitle" style="margin:0 0 6px;font-size:18px;font-weight:900;color:#fff;">Пролог</h3>
+        <p id="cutsceneDesc" style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;"></p>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div id="cutsceneDots" style="display:flex;gap:6px;"></div>
+          <button id="cutsceneNextBtn" class="btn btn-gold" style="padding:9px 16px;font-size:12px;" onclick="nextCutsceneSlide()">Далі ➡️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upgrades Modal -->
+  <div id="upgradesModal" class="overlay-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="font-size:15px;font-weight:900;color:var(--gold);">🛠️ Штаб Поліпшень та Пасток</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="background:#090e1a;border:1px solid #eab308;color:#fde047;font-weight:900;font-size:12px;padding:4px 9px;border-radius:9px;">
+            🪙 <span id="modalCoinsDisplay">0</span>
+          </span>
+          <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('upgradesModal')">✕</button>
+        </div>
+      </div>
+      <div class="tabs-bar">
+        <button id="tabBtn_hero" class="tab-btn active" onclick="switchUpgradeTab('hero')">🐔 Курка-Герой</button>
+        <button id="tabBtn_gadgets" class="tab-btn" onclick="switchUpgradeTab('gadgets')">💣 Пастки</button>
+        <button id="tabBtn_workers" class="tab-btn" onclick="switchUpgradeTab('workers')">🐥 Робітники</button>
+        <button id="tabBtn_defense" class="tab-btn" onclick="switchUpgradeTab('defense')">🛡️ Захист</button>
+        <button id="tabBtn_tech" class="tab-btn" onclick="switchUpgradeTab('tech')">🦾 Спец-Вантажі</button>
+      </div>
+      <div id="upgradesContent" class="modal-body scroll-box"></div>
+    </div>
+  </div>
+
+  <!-- Crystals & Skins Modal -->
+  <div id="crystalsModal" class="overlay-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header" style="border-color:var(--cyan);">
+        <div style="font-size:15px;font-weight:900;color:#67e8f9;">💎 Кристальний Магазин</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="background:#090e1a;border:1px solid var(--cyan);color:#67e8f9;font-weight:900;font-size:12px;padding:4px 9px;border-radius:9px;">
+            💎 <span id="modalCrystalsDisplay">0</span>
+          </span>
+          <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('crystalsModal')">✕</button>
+        </div>
+      </div>
+      <div class="modal-body scroll-box">
+        <div style="font-size:12px;font-weight:900;color:#fde047;text-transform:uppercase;margin-bottom:8px;">🎭 Скіни Курки</div>
+        <div id="skinsGrid" class="cards-grid"></div>
+        <div style="font-size:12px;font-weight:900;color:#67e8f9;text-transform:uppercase;margin:10px 0 8px;">⚡ Постійні Поліпшення</div>
+        <div id="permUpgradesGrid" class="cards-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-game Bonus Packs Modal -->
+  <div id="donateModal" class="overlay-backdrop hidden">
+    <div class="modal-card" style="max-width:640px;border-color:var(--purple);">
+      <div class="modal-header">
+        <div style="font-size:15px;font-weight:900;color:#e879f9;">👑 Ігрові Набори та Підтримка</div>
+        <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('donateModal')">✕</button>
+      </div>
+      <div class="modal-body scroll-box">
+        <div style="background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.4);border-radius:14px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:12px;color:#e2e8f0;">
+            Хочеш підтримати автора на зовнішній сторінці оплати?
+          </div>
+          <button class="btn btn-purple" style="padding:8px 14px;font-size:12px;" onclick="openExternalDonateLink()">
+            💳 Відкрити посилання донату
+          </button>
+        </div>
+        <div id="donateGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="overlay-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <div style="font-size:15px;font-weight:900;color:#fff;">⚙️ Налаштування Гри</div>
+        <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body scroll-box" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="field-label" for="settingControlMode">Режим управління</label>
+          <select id="settingControlMode" class="field-select" onchange="updateSettings()">
+            <option value="auto">🔄 Автоматично</option>
+            <option value="mobile">📱 Телефон (Джойстик + кнопки)</option>
+            <option value="pc">⌨️ Комп'ютер (WASD / Стрілки)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label">Швидкість симуляції</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <button id="speedBtn_1" class="btn btn-gold" style="padding:8px;font-size:12px;" onclick="setGameSpeed(1)">1x</button>
+            <button id="speedBtn_2" class="btn btn-dark" style="padding:8px;font-size:12px;" onclick="setGameSpeed(2)">2x</button>
+            <button id="speedBtn_5" class="btn btn-dark" style="padding:8px;font-size:12px;" onclick="setGameSpeed(5)">5x</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">
+            <span>🔊 Гучність звуку</span>
+            <span id="soundVolLabel">70%</span>
+          </div>
+          <input type="range" id="settingSoundVol" min="0" max="100" value="70" oninput="updateSettings()" style="width:100%;accent-color:#fbbf24;">
+        </div>
+
+        <label class="slot-card" style="flex-direction:row;align-items:center;justify-content:space-between;cursor:pointer;">
+          <span style="font-size:12px;font-weight:800;">🐓 Підказки Півня-Інструктора</span>
+          <input type="checkbox" id="settingAssistant" checked onchange="updateSettings()" style="width:18px;height:18px;accent-color:#fbbf24;">
+        </label>
+
+        <button class="btn btn-cyan" style="padding:9px;font-size:12px;" onclick="triggerNextRoadEventManual()">
+          🚚 Викликати вантажівку зі спец-технікою
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="customConfirmModal" class="overlay-backdrop hidden" style="z-index:85;">
+    <div class="modal-card" style="max-width:360px;">
+      <div class="modal-header">
+        <div style="font-size:15px;font-weight:900;color:var(--gold);">Підтвердження</div>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0 0 14px;font-size:13px;color:#e2e8f0;line-height:1.4;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-dark" style="padding:8px 14px;font-size:12px;" onclick="resolveConfirm(false)">Скасувати</button>
+          <button class="btn btn-rose" style="padding:8px 14px;font-size:12px;" onclick="resolveConfirm(true)">Так</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DIAGNOSTICS ====================
+    window.onerror = function (msg, url, line) {
+      const box = document.getElementById('errorDiag');
+      if (box) {
+        box.classList.remove('hidden');
+        box.textContent = 'Помилка: ' + msg + ' (рядок ' + line + ')';
+      }
+      return false;
+    };
+
+    // ==================== SAFE STORAGE ====================
+    const memoryFallback = {};
+    const safeStorage = {
+      getItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        }
+      },
+      setItem(key, val) {
+        memoryFallback[key] = String(val);
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (e) {}
+      },
+      removeItem(key) {
+        delete memoryFallback[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
+    };
+
+    // ==================== WEB AUDIO ====================
+    const AudioSys = {
+      ctx: null,
+      volume: 0.7,
+      ensure() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        } catch (e) {}
+      },
+      playTone(freq, type, duration, volMult = 1, slideTo = null) {
+        if (this.volume <= 0) return;
+        try {
+          this.ensure();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          gain.gain.setValueAtTime(0.14 * this.volume * volMult, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+      sfxEgg() { this.playTone(540, 'sine', 0.11, 0.8, 860); },
+      sfxCoin() {
+        this.playTone(980, 'triangle', 0.1, 0.9, 1320);
+        setTimeout(() => this.playTone(1320, 'triangle', 0.14, 0.9, 1620), 65);
+      },
+      sfxCluck() {
+        this.playTone(340, 'sawtooth', 0.08, 0.7, 210);
+        setTimeout(() => this.playTone(430, 'sawtooth', 0.09, 0.7, 260), 75);
+      },
+      sfxAlert() { this.playTone(480, 'square', 0.22, 1.0, 290); },
+      sfxUpgrade() {
+        this.playTone(440, 'triangle', 0.1, 0.9);
+        setTimeout(() => this.playTone(554, 'triangle', 0.1, 0.9), 75);
+        setTimeout(() => this.playTone(659, 'triangle', 0.18, 1.0), 150);
+      },
+      sfxTruck() { this.playTone(95, 'sawtooth', 0.55, 0.8, 65); },
+      sfxTrap() { this.playTone(320, 'triangle', 0.14, 0.8, 640); },
+      sfxTurret() { this.playTone(820, 'square', 0.08, 0.5, 220); },
+      sfxPopcorn() {
+        this.playTone(190, 'square', 0.12, 1.0, 920);
+        setTimeout(() => this.playTone(250, 'sawtooth', 0.15, 0.9, 1120), 60);
+      },
+      sfxKick() { this.playTone(220, 'sine', 0.14, 1.0, 620); }
+    };
+
+    // ==================== HUB CATALOG & DONATE STATE ====================
+    const HUB_CATALOG_KEY = 'kurka_hub_catalog_v1';
+    const HUB_DONATE_KEY = 'kurka_hub_donate_url_v1';
+
+    const DEFAULT_GAMES = [
+      {
+        id: 'chicken_ninja',
+        title: 'Операція: Курка-Ніндзя',
+        icon: '🐔',
+        badge: 'Хіт Хабу · Стелс',
+        featured: true,
+        mode: 'chicken_ninja',
+        url: '',
+        desc: '2D стелс у стилі GTA 1: кради яйця з курників у безпечне гніздо, став пастки охороні, наймай робітників, відкривай спец-вантажі та збери 1 000 000 яєць!'
+      },
+      {
+        id: 'swipe_ball_arena',
+        title: "Удар М'ячем: Свайп-Арена",
+        icon: '⚽',
+        badge: 'Аркада · Свайп',
+        featured: false,
+        mode: 'ball_arena',
+        url: '',
+        desc: 'Натягуй і запускай м’яч свайпом або мишкою по мішенях і бамперах, заробляй монети та прокачуй силу удару і відскоки на iPhone чи ПК.'
+      },
+      {
+        id: 'slot_future_1',
+        title: 'Курка-Гонщик: Траса №2',
+        icon: '🏎️',
+        badge: 'Скоро',
+        featured: false,
+        mode: 'coming_soon',
+        url: '',
+        desc: 'Новий проєкт, який ми додамо до каталогу «КУРКА-ХАБ» під час наступних оновлень.'
+      },
+      {
+        id: 'slot_future_2',
+        title: 'Куряча Вежа Оборони',
+        icon: '🏰',
+        badge: 'Скоро',
+        featured: false,
+        mode: 'coming_soon',
+        url: '',
+        desc: 'Захищай курчатник від хвиль фермерів та лисиць. Готується до додавання в хаб.'
+      }
+    ];
+
+    let hubGames = [];
+    let donateUrl = '';
+    let activeGameMode = null; // 'chicken_ninja' | 'ball_arena' | 'url'
+
+    function loadHubData() {
+      try {
+        const rawGames = safeStorage.getItem(HUB_CATALOG_KEY);
+        if (rawGames) {
+          const parsed = JSON.parse(rawGames);
+          if (Array.isArray(parsed) && parsed.length > 0) hubGames = parsed;
+        }
+      } catch (e) {}
+      if (!hubGames.length) hubGames = JSON.parse(JSON.stringify(DEFAULT_GAMES));
+
+      const savedUrl = safeStorage.getItem(HUB_DONATE_KEY);
+      if (savedUrl !== null) donateUrl = savedUrl;
+    }
+
+    function saveHubCatalog() {
+      safeStorage.setItem(HUB_CATALOG_KEY, JSON.stringify(hubGames));
+    }
+
+    function switchHubSection(sec) {
+      ['games', 'donate', 'add'].forEach(id => {
+        const secEl = document.getElementById('section_' + id);
+        const btnEl = document.getElementById('hubTab_' + id);
+        if (secEl) secEl.classList.toggle('hidden', id !== sec);
+        if (btnEl) btnEl.classList.toggle('active', id === sec);
+      });
+      if (sec === 'donate') {
+        document.getElementById('donateUrlInput').value = donateUrl;
+        updateDonateStatusUI();
+      }
+    }
+
+    function saveDonateUrl() {
+      const val = document.getElementById('donateUrlInput').value.trim();
+      if (val && !/^https?:\/\//i.test(val)) {
+        showToast('Посилання має починатися з https:// або http://', 'rose');
+        return;
+      }
+      donateUrl = val;
+      safeStorage.setItem(HUB_DONATE_KEY, donateUrl);
+      updateDonateStatusUI();
+      AudioSys.sfxUpgrade();
+      showToast('💛 Посилання для донатів збережено!');
+    }
+
+    function updateDonateStatusUI() {
+      const el = document.getElementById('donateStatusText');
+      if (!el) return;
+      if (donateUrl) {
+        el.innerHTML = `Активне посилання: <span style="color:#fde047;font-weight:700;">${escapeHtml(donateUrl)}</span>`;
+      } else {
+        el.textContent = 'Посилання ще не вказано — встав адресу Монобанки або Donatello вище.';
+      }
+    }
+
+    function openExternalDonateLink() {
+      if (!donateUrl) {
+        switchHubSection('donate');
+        showToast('Спочатку вкажи своє посилання для донату у вкладці «Підтримати / Донат»!', 'rose');
+        return;
+      }
+      try {
+        window.open(donateUrl, '_blank', 'noopener,noreferrer');
+      } catch (e) {
+        window.location.href = donateUrl;
+      }
+    }
+
+    function toggleNewGameUrlField() {
+      const mode = document.getElementById('newGameMode').value;
+      document.getElementById('newGameUrlWrap').classList.toggle('hidden', mode !== 'url');
+    }
+
+    function addCustomGameToHub() {
+      const title = document.getElementById('newGameTitle').value.trim();
+      if (!title) {
+        showToast('Введи назву гри!', 'rose');
+        return;
+      }
+      const icon = (document.getElementById('newGameIcon').value || '🎮').trim();
+      const badge = document.getElementById('newGameBadge').value;
+      const mode = document.getElementById('newGameMode').value;
+      const url = document.getElementById('newGameUrl').value.trim();
+      const desc = (document.getElementById('newGameDesc').value || 'Нова гра у каталозі КУРКА-ХАБ.').trim();
+
+      if (mode === 'url' && (!url || !/^https?:\/\//i.test(url))) {
+        showToast('Введи коректне посилання https:// для гри!', 'rose');
+        return;
+      }
+
+      hubGames.push({
+        id: 'custom_' + Date.now(),
+        title,
+        icon,
+        badge,
+        featured: false,
+        mode,
+        url,
+        desc
+      });
+      saveHubCatalog();
+      renderGamesCatalog();
+      document.getElementById('newGameTitle').value = '';
+      document.getElementById('newGameDesc').value = '';
+      document.getElementById('newGameUrl').value = '';
+      AudioSys.sfxUpgrade();
+      showToast(`✅ Гру «${title}» додано до каталогу!`);
+      switchHubSection('games');
+    }
+
+    function resetCatalogToDefault() {
+      showConfirm('Відновити стандартний список ігор хабу?', () => {
+        hubGames = JSON.parse(JSON.stringify(DEFAULT_GAMES));
+        saveHubCatalog();
+        renderGamesCatalog();
+        showToast('Каталог відновлено.');
+      });
+    }
+
+    function deleteCustomGame(id) {
+      showConfirm('Видалити цю гру з каталогу?', () => {
+        hubGames = hubGames.filter(g => g.id !== id);
+        saveHubCatalog();
+        renderGamesCatalog();
+        showToast('Гру видалено з каталогу.');
+      });
+    }
+
+    function renderGamesCatalog() {
+      const grid = document.getElementById('gamesCatalogGrid');
+      if (!grid) return;
+      grid.innerHTML = hubGames.map(g => {
+        const isComing = g.mode === 'coming_soon';
+        const isCustom = String(g.id).startsWith('custom_');
+        const thumbBg = g.featured
+          ? 'linear-gradient(135deg,#14532d,#0f172a)'
+          : g.mode === 'ball_arena'
+          ? 'linear-gradient(135deg,#1e3a8a,#0f172a)'
+          : 'linear-gradient(135deg,#1e293b,#0b1120)';
+        const badgeStyle = isComing
+          ? 'background:rgba(148,163,184,0.22);color:#cbd5e1;'
+          : g.featured
+          ? 'background:rgba(251,191,36,0.24);color:#fde047;'
+          : 'background:rgba(34,211,238,0.2);color:#67e8f9;';
+
+        return `
+          <article class="game-card ${g.featured ? 'featured' : ''}">
+            <div>
+              <div class="game-thumb" style="background:${thumbBg};">
+                <span class="game-tag" style="${badgeStyle}">${escapeHtml(g.badge)}</span>
+                <span>${escapeHtml(g.icon)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:12px;">
+                <h3 style="margin:0;font-size:16px;font-weight:900;color:#fff;">${escapeHtml(g.title)}</h3>
+                ${isCustom ? `<button onclick="deleteCustomGame('${g.id}')" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:13px;" title="Видалити">🗑️</button>` : ''}
+              </div>
+              <p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">${escapeHtml(g.desc)}</p>
+            </div>
+            <button class="btn ${isComing ? 'btn-dark' : g.featured ? 'btn-gold' : 'btn-cyan'}"
+              style="width:100%;padding:10px;font-size:13px;"
+              ${isComing ? 'disabled' : ''}
+              onclick="launchGame('${g.id}')">
+              ${isComing ? '⏳ Незабаром' : '▶️ Грати зараз'}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== GAME THEATER LAUNCHER ====================
+    function launchGame(gameId) {
+      AudioSys.ensure();
+      const game = hubGames.find(g => g.id === gameId);
+      if (!game || game.mode === 'coming_soon') return;
+
+      activeGameMode = game.mode;
+      document.getElementById('theaterGameTitle').textContent = `${game.icon} ${game.title}`;
+      document.getElementById('gameTheater').classList.remove('hidden');
+      document.body.classList.add('modal-open');
+
+      const iframe = document.getElementById('externalGameFrame');
+      const gCanvas = document.getElementById('gameCanvas');
+      const slotScreen = document.getElementById('ckSlotSelectScreen');
+      const ckHud = document.getElementById('ckHudTop');
+      const ballHud = document.getElementById('ballHud');
+      const menuBtn = document.getElementById('theaterMenuBtn');
+
+      iframe.classList.add('hidden');
+      gCanvas.classList.add('hidden');
+      slotScreen.classList.add('hidden');
+      ckHud.classList.add('hidden');
+      ballHud.classList.add('hidden');
+      menuBtn.classList.add('hidden');
+      hideChickenLiveOverlays();
+
+      if (game.mode === 'url') {
+        iframe.src = game.url;
+        iframe.classList.remove('hidden');
+      } else if (game.mode === 'ball_arena') {
+        gCanvas.classList.remove('hidden');
+        ballHud.classList.remove('hidden');
+        resizeTheaterCanvas();
+        initBallArena();
+      } else if (game.mode === 'chicken_ninja') {
+        gCanvas.classList.remove('hidden');
+        menuBtn.classList.remove('hidden');
+        resizeTheaterCanvas();
+        loadMeta();
+        updateMetaUI();
+        renderSaveSlots();
+        slotScreen.classList.remove('hidden');
+      }
+    }
+
+    function exitGameTheater() {
+      if (activeGameMode === 'chicken_ninja' && isChickenGameRunning) {
+        saveCurrentGame(false);
+      }
+      isChickenGameRunning = false;
+      activeGameMode = null;
+      document.getElementById('externalGameFrame').src = 'about:blank';
+      document.getElementById('gameTheater').classList.add('hidden');
+      document.body.classList.remove('modal-open');
+      hideChickenLiveOverlays();
+      renderGamesCatalog();
+    }
+
+    function returnToChickenSlots() {
+      if (isChickenGameRunning) saveCurrentGame(false);
+      isChickenGameRunning = false;
+      hideChickenLiveOverlays();
+      document.getElementById('ckHudTop').classList.add('hidden');
+      updateMetaUI();
+      renderSaveSlots();
+      document.getElementById('ckSlotSelectScreen').classList.remove('hidden');
+    }
+
+    function hideChickenLiveOverlays() {
+      ['gadgetsHotbar', 'touchControls', 'roosterAssistant', 'alertBanner', 'contextPrompt'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    // ==================== SWIPE BALL ARENA (GAME #2) ====================
+    let ballArena = {
+      ball: { x: 200, y: 420, vx: 0, vy: 0, r: 16, moving: false },
+      aimStart: null,
+      aimCurr: null,
+      targets: [],
+      bumpers: [],
+      score: 0,
+      level: 1,
+      coins: 0,
+      powerLvl: 1,
+      bounceLvl: 1
+    };
+
+    function initBallArena() {
+      const cw = gameCanvas.width || 400;
+      const ch = gameCanvas.height || 600;
+      ballArena.ball = { x: cw * 0.5, y: ch * 0.78, vx: 0, vy: 0, r: 16, moving: false };
+      ballArena.aimStart = null;
+      ballArena.aimCurr = null;
+      spawnBallWave(cw, ch);
+      updateBallHUD();
+    }
+
+    function resetBallArena() {
+      ballArena.score = 0;
+      ballArena.level = 1;
+      ballArena.coins = 0;
+      ballArena.powerLvl = 1;
+      ballArena.bounceLvl = 1;
+      initBallArena();
+      showToast('⚽ Арену м’яча перезапущено!');
+    }
+
+    function spawnBallWave(cw, ch) {
+      ballArena.targets = [];
+      ballArena.bumpers = [];
+      const cols = 4;
+      const rows = Math.min(4, 2 + Math.floor((ballArena.level - 1) / 2));
+      const padX = Math.max(36, cw * 0.12);
+      const usableW = Math.max(160, cw - padX * 2);
+      const stepX = usableW / cols;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          ballArena.targets.push({
+            x: padX + stepX * (c + 0.5),
+            y: 110 + r * 54,
+            r: 20,
+            hp: 1 + Math.floor((ballArena.level - 1) / 2),
+            reward: 15 + ballArena.level * 5
+          });
+        }
+      }
+
+      const bCount = Math.min(3, 1 + Math.floor(ballArena.level / 2));
+      for (let b = 0; b < bCount; b++) {
+        ballArena.bumpers.push({
+          x: cw * (0.28 + b * 0.22),
+          y: ch * 0.48,
+          r: 24
+        });
+      }
+    }
+
+    function getBallPowerCost() { return Math.round(40 * Math.pow(1.5, ballArena.powerLvl - 1)); }
+    function getBallBounceCost() { return Math.round(60 * Math.pow(1.55, ballArena.bounceLvl - 1)); }
+
+    function upgradeBallPower() {
+      const c = getBallPowerCost();
+      if (ballArena.coins < c) {
+        showToast(`Потрібно ${c} 🪙 для прокачки сили!`, 'rose');
+        return;
+      }
+      ballArena.coins -= c;
+      ballArena.powerLvl++;
+      AudioSys.sfxUpgrade();
+      updateBallHUD();
+      showToast(`⚡ Сила удару м’яча: Рів. ${ballArena.powerLvl}!`);
+    }
+
+    function upgradeBallBounce() {
+      const c = getBallBounceCost();
+      if (ballArena.coins < c) {
+        showToast(`Потрібно ${c} 🪙 для прокачки відскоку!`, 'rose');
+        return;
+      }
+      ballArena.coins -= c;
+      ballArena.bounceLvl++;
+      AudioSys.sfxUpgrade();
+      updateBallHUD();
+      showToast(`🏀 Відскоки м’яча: Рів. ${ballArena.bounceLvl}!`);
+    }
+
+    function updateBallHUD() {
+      document.getElementById('ballScore').textContent = ballArena.score;
+      document.getElementById('ballLevel').textContent = ballArena.level;
+      document.getElementById('ballCoins').textContent = ballArena.coins;
+      document.getElementById('ballPowerCost').textContent = getBallPowerCost();
+      document.getElementById('ballBounceCost').textContent = getBallBounceCost();
+    }
+
+    function updateBallArena(dt) {
+      const cw = gameCanvas.width;
+      const ch = gameCanvas.height;
+      const b = ballArena.ball;
+
+      if (b.moving) {
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        const friction = Math.pow(0.988, dt * 60);
+        b.vx *= friction;
+        b.vy *= friction;
+
+        // Walls
+        if (b.x - b.r < 8) { b.x = 8 + b.r; b.vx = Math.abs(b.vx) * 0.9; AudioSys.sfxKick(); }
+        if (b.x + b.r > cw - 8) { b.x = cw - 8 - b.r; b.vx = -Math.abs(b.vx) * 0.9; AudioSys.sfxKick(); }
+        if (b.y - b.r < 56) { b.y = 56 + b.r; b.vy = Math.abs(b.vy) * 0.9; AudioSys.sfxKick(); }
+        if (b.y + b.r > ch - 12) { b.y = ch - 12 - b.r; b.vy = -Math.abs(b.vy) * 0.85; }
+
+        // Bumpers
+        const boost = 1 + (ballArena.bounceLvl - 1) * 0.14;
+        for (const bmp of ballArena.bumpers) {
+          const dx = b.x - bmp.x;
+          const dy = b.y - bmp.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < b.r + bmp.r && dist > 0.001) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            b.x = bmp.x + nx * (b.r + bmp.r + 1);
+            b.y = bmp.y + ny * (b.r + bmp.r + 1);
+            const spd = Math.max(260, Math.hypot(b.vx, b.vy) * boost);
+            b.vx = nx * spd;
+            b.vy = ny * spd;
+            AudioSys.sfxKick();
+          }
+        }
+
+        // Targets
+        for (let i = ballArena.targets.length - 1; i >= 0; i--) {
+          const tg = ballArena.targets[i];
+          const dx = b.x - tg.x;
+          const dy = b.y - tg.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < b.r + tg.r && dist > 0.001) {
+            const dmg = 1 + Math.floor((ballArena.powerLvl - 1) / 2);
+            tg.hp -= dmg;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            b.vx = nx * (Math.hypot(b.vx, b.vy) * 0.85);
+            b.vy = ny * (Math.hypot(b.vx, b.vy) * 0.85);
+            if (tg.hp <= 0) {
+              ballArena.score += tg.reward * ballArena.powerLvl;
+              ballArena.coins += tg.reward;
+              ballArena.targets.splice(i, 1);
+              AudioSys.sfxCoin();
+              updateBallHUD();
+            } else {
+              AudioSys.sfxKick();
+            }
+          }
+        }
+
+        if (ballArena.targets.length === 0) {
+          ballArena.level++;
+          ballArena.coins += 30;
+          spawnBallWave(cw, ch);
+          updateBallHUD();
+          AudioSys.sfxUpgrade();
+          showToast(`🎉 Рівень ${ballArena.level}! +30 🪙 бонус!`);
+        }
+
+        if (Math.hypot(b.vx, b.vy) < 28) {
+          b.vx = 0;
+          b.vy = 0;
+          b.moving = false;
+        }
+      }
+    }
+
+    function renderBallArena() {
+      const cw = gameCanvas.width;
+      const ch = gameCanvas.height;
+      ctx.fillStyle = '#071022';
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Arena border
+      ctx.strokeStyle = '#1e3a8a';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(8, 56, cw - 16, ch - 68);
+
+      // Targets
+      for (const tg of ballArena.targets) {
+        ctx.fillStyle = tg.hp > 1 ? '#f97316' : '#fbbf24';
+        ctx.beginPath(); ctx.arc(tg.x, tg.y, tg.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#090e1a';
+        ctx.font = '900 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(tg.hp > 1 ? 'x' + tg.hp : '🎯', tg.x, tg.y + 4);
+      }
+
+      // Bumpers
+      for (const bmp of ballArena.bumpers) {
+        ctx.fillStyle = '#0891b2';
+        ctx.beginPath(); ctx.arc(bmp.x, bmp.y, bmp.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#67e8f9';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+
+      // Aim line when dragging
+      const b = ballArena.ball;
+      if (!b.moving && ballArena.aimStart && ballArena.aimCurr) {
+        const dx = ballArena.aimStart.x - ballArena.aimCurr.x;
+        const dy = ballArena.aimStart.y - ballArena.aimCurr.y;
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 7]);
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y);
+        ctx.lineTo(b.x + dx * 1.4, b.y + dy * 1.4);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Ball
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      if (!b.moving && !ballArena.aimStart) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Потягни і відпусти пальцем або мишкою, щоб запустити м’яч', cw / 2, ch - 26);
+      }
+      ctx.textAlign = 'left';
+    }
+
+    // Swipe / Pointer handlers on Canvas for Ball Arena
+    const gameCanvas = document.getElementById('gameCanvas');
+    const ctx = gameCanvas.getContext('2d');
+
+    function getCanvasCoords(clientX, clientY) {
+      const rect = gameCanvas.getBoundingClientRect();
+      return {
+        x: ((clientX - rect.left) / Math.max(1, rect.width)) * gameCanvas.width,
+        y: ((clientY - rect.top) / Math.max(1, rect.height)) * gameCanvas.height
+      };
+    }
+
+    function onBallPointerDown(clientX, clientY) {
+      if (activeGameMode !== 'ball_arena' || ballArena.ball.moving) return;
+      const pt = getCanvasCoords(clientX, clientY);
+      ballArena.aimStart = pt;
+      ballArena.aimCurr = pt;
+    }
+
+    function onBallPointerMove(clientX, clientY) {
+      if (activeGameMode !== 'ball_arena' || !ballArena.aimStart) return;
+      ballArena.aimCurr = getCanvasCoords(clientX, clientY);
+    }
+
+    function onBallPointerUp(clientX, clientY) {
+      if (activeGameMode !== 'ball_arena' || !ballArena.aimStart) return;
+      const endPt = clientX !== undefined ? getCanvasCoords(clientX, clientY) : (ballArena.aimCurr || ballArena.aimStart);
+      const dx = ballArena.aimStart.x - endPt.x;
+      const dy = ballArena.aimStart.y - endPt.y;
+      const pull = Math.min(220, Math.hypot(dx, dy));
+      if (pull > 14) {
+        const ang = Math.atan2(dy, dx);
+        const spd = (pull * 4.2) * (1 + (ballArena.powerLvl - 1) * 0.18);
+        ballArena.ball.vx = Math.cos(ang) * spd;
+        ballArena.ball.vy = Math.sin(ang) * spd;
+        ballArena.ball.moving = true;
+        AudioSys.sfxKick();
+      }
+      ballArena.aimStart = null;
+      ballArena.aimCurr = null;
+    }
+
+    gameCanvas.addEventListener('mousedown', e => onBallPointerDown(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => onBallPointerMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', e => onBallPointerUp(e.clientX, e.clientY));
+
+    gameCanvas.addEventListener('touchstart', e => {
+      if (activeGameMode !== 'ball_arena') return;
+      const t = e.changedTouches[0];
+      onBallPointerDown(t.clientX, t.clientY);
+    }, { passive: true });
+
+    gameCanvas.addEventListener('touchmove', e => {
+      if (activeGameMode !== 'ball_arena' || !ballArena.aimStart) return;
+      const t = e.changedTouches[0];
+      onBallPointerMove(t.clientX, t.clientY);
+    }, { passive: true });
+
+    gameCanvas.addEventListener('touchend', e => {
+      if (activeGameMode !== 'ball_arena' || !ballArena.aimStart) return;
+      const t = e.changedTouches[0];
+      onBallPointerUp(t.clientX, t.clientY);
+    }, { passive: true });
+
+    // ==================== CHICKEN STEALTH GAME (GAME #1) ====================
+    const DIFFICULTIES = {
+      easy:      { label: 'Легка',     farmerSpeed: 88,  farmerViewDist: 175, foxInterval: 95, priceMult: 0.85, crystalsReward: 50 },
+      medium:    { label: 'Нормальна', farmerSpeed: 112, farmerViewDist: 205, foxInterval: 70, priceMult: 1.0,  crystalsReward: 150 },
+      hard:      { label: 'Хардкор',   farmerSpeed: 136, farmerViewDist: 235, foxInterval: 50, priceMult: 1.2,  crystalsReward: 400 },
+      nightmare: { label: 'Кошмар',    farmerSpeed: 162, farmerViewDist: 265, foxInterval: 36, priceMult: 1.45, crystalsReward: 1000 }
+    };
+
+    const SKINS = [
+      { id: 'classic', name: 'Класична Квочка', icon: '🐔', color: '#ffffff', comb: '#ef4444', cost: 0,   bonusText: 'Стандарт', speedBonus: 0,    stealthBonus: 0,    eggBonus: 0 },
+      { id: 'ninja',   name: 'Курка-Ніндзя',    icon: '🥷', color: '#1e293b', comb: '#38bdf8', cost: 100, bonusText: '+25% Стелс, +10% Швидкість', speedBonus: 0.10, stealthBonus: 0.25, eggBonus: 0 },
+      { id: 'golden',  name: 'Золота Несучка',  icon: '🌟', color: '#fbbf24', comb: '#f97316', cost: 250, bonusText: '+30% Дохід за яйця', speedBonus: 0.05, stealthBonus: 0,    eggBonus: 0.30 },
+      { id: 'cyber',   name: 'Кібер-Курка',     icon: '🤖', color: '#38bdf8', comb: '#06b6d4', cost: 450, bonusText: '+20% Швидкість, +20% Яєць', speedBonus: 0.20, stealthBonus: 0.05, eggBonus: 0.20 },
+      { id: 'boss',    name: 'Півень-Бос',      icon: '👑', color: '#c084fc', comb: '#facc15', cost: 800, bonusText: '+35% до всіх характеристик!', speedBonus: 0.25, stealthBonus: 0.25, eggBonus: 0.35 }
+    ];
+
+    const GADGET_DEFS = [
+      { id: 'oil_peel',     keyNum: '1', icon: '🍌', name: 'Слизька Шкірка', desc: 'Охоронець підсковзується та падає на 4.5 сек.', unlockCost: 0,   ammoCost: 25,  maxAmmo: 15, duration: 20,  radius: 36 },
+      { id: 'alarm_clock',  keyNum: '2', icon: '⏰', name: 'Будильник-Приманка', desc: 'Дзвонить 8.5 сек і приманює охоронців до себе.', unlockCost: 150, ammoCost: 45,  maxAmmo: 10, duration: 8.5, radius: 380 },
+      { id: 'smoke_bomb',   keyNum: '3', icon: '💨', name: 'Димова Бомба', desc: 'Хмара диму на 7 сек блокує огляд ліхтарів.', unlockCost: 300, ammoCost: 60,  maxAmmo: 10, duration: 7.0, radius: 135 },
+      { id: 'popcorn_mine', keyNum: '4', icon: '🍿', name: 'Хлопавка з Попкорном', desc: 'Засліплює та сповільнює охоронців на 5 сек.', unlockCost: 550, ammoCost: 85,  maxAmmo: 8,  duration: 25,  radius: 52 },
+      { id: 'fake_egg',     keyNum: '5', icon: '⚡', name: 'Електро-Яйце', desc: 'Приманює та б’є струмом охоронця на 6 сек.', unlockCost: 950, ammoCost: 120, maxAmmo: 8,  duration: 22,  radius: 260 }
+    ];
+
+    const ROAD_EVENTS = [
+      { id: 'robo_arm',      triggerEggs: 400,    name: 'Роборука-Маніпулятор', icon: '🦾', heroCost: 500,    workerUnitCost: 350,   truckLabel: 'CYBER-AGRO', desc: '+150% місткості яєць та авто-підбір. Спочатку собі, далі по одній робітникам.', cutsceneTitle: 'Вантажівка загубила ящик із Роборуками!', cutsceneText: 'По трасі біля ферми промчала вантажівка «CYBER-AGRO» і загубила ящик із роборуками! Купи першу собі, а потім по одній робітникам.' },
+      { id: 'jet_boots',     triggerEggs: 3500,   name: 'Турбо-Черевики',       icon: '🚀', heroCost: 2800,   workerUnitCost: 1800,  truckLabel: 'TURBO-FARM', desc: '+55% швидкості пересування. Спочатку собі, потім по одній робітникам.', cutsceneTitle: 'Фургон «TURBO-FARM» загубив Турбо-Черевики!', cutsceneText: 'З фургона випав контейнер із Турбо-Черевиками! Тікати від фермерів стане набагато легше.' },
+      { id: 'mutagen',       triggerEggs: 18000,  name: 'Яєчний Мутаген X-9',    icon: '🧪', heroCost: 12000,  workerUnitCost: 8500,  truckLabel: 'BIO-LABS',   desc: 'Кожне принесене яйце потроюється (x3)! Спочатку собі, потім робітникам.', cutsceneTitle: 'Конвой «BIO-LABS» загубив капсулу!', cutsceneText: 'З броньованого авто випала колба з Мутагеном X-9! Тепер кожне яйце приносить у 3 рази більше!' },
+      { id: 'stealth_cloak', triggerEggs: 75000,  name: 'Плащ-Невидимка',       icon: '👻', heroCost: 45000,  workerUnitCost: 30000, truckLabel: 'SPEC-OPS',   desc: '-60% дальності виявлення ліхтарями. Спочатку собі, потім робітникам.', cutsceneTitle: 'Спецгруз «SPEC-OPS» на узбіччі!', cutsceneText: 'Військова вантажівка загубила ящик зі стелс-плащами! Охорона тепер гірше помічає курок.' },
+      { id: 'exoskeleton',   triggerEggs: 250000, name: 'Екзоскелет Титан',     icon: '🤖', heroCost: 140000, workerUnitCost: 95000, truckLabel: 'MECH-CORP',  desc: '+400% місткості яєць. Спочатку собі, далі по одній робітникам.', cutsceneTitle: 'Тягач «MECH-CORP» скинув контейнер!', cutsceneText: 'З тягача випав Екзоскелет «Титан» — фінальний ривок до 1 000 000 яєць!' }
+    ];
+
+    const DONATE_PACKS = [
+      { id: 'pack_starter',  icon: '🥚', title: 'Стартовий Кошик', desc: '+2 500 Яєць та +3 000 Монет', price: 'Ігровий набір', eggs: 2500,   coins: 3000,   crystals: 0 },
+      { id: 'pack_farmer',   icon: '🚜', title: 'Скриня Фермера',  desc: '+25 000 Яєць + 30 000 Монет + 25 💎', price: 'Ігровий набір', eggs: 25000,  coins: 30000,  crystals: 25 },
+      { id: 'pack_tycoon',   icon: '💰', title: 'Курячий Магнат',  desc: '+150 000 Яєць + 200 000 Монет + 100 💎', price: 'Ігровий набір', eggs: 150000, coins: 200000, crystals: 100 },
+      { id: 'pack_crystals', icon: '💎', title: 'Мішок Кристалів', desc: '+500 Кристалів для скінів і бустів', price: 'Ігровий набір', eggs: 0,      coins: 0,      crystals: 500 }
+    ];
+
+    const META_KEY = 'chicken_heist_meta_v2';
+    const SLOT_KEY_PREFIX = 'chicken_heist_slot_v2_';
+
+    let metaData = {
+      crystals: 0,
+      unlockedSkins: ['classic'],
+      selectedSkin: 'classic',
+      permUpgrades: { permSpeed: false, permCapacity: false, permStartCoins: false, permDefense: false },
+      settings: { controlMode: 'auto', soundVol: 70, assistant: true }
+    };
+
+    function loadMeta() {
+      try {
+        const raw = safeStorage.getItem(META_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          metaData = Object.assign({}, metaData, parsed);
+          metaData.permUpgrades = Object.assign({}, metaData.permUpgrades, parsed.permUpgrades || {});
+          metaData.settings = Object.assign({}, metaData.settings, parsed.settings || {});
+        }
+      } catch (e) {}
+      AudioSys.volume = (metaData.settings.soundVol || 70) / 100;
+    }
+
+    function saveMeta() {
+      safeStorage.setItem(META_KEY, JSON.stringify(metaData));
+      updateMetaUI();
+    }
+
+    function createDefaultGameState(slotIndex, difficulty) {
+      return {
+        slotIndex,
+        difficulty,
+        playTimeSec: 0,
+        totalEggs: 0,
+        coins: metaData.permUpgrades.permStartCoins ? 1200 : 120,
+        completedEnding: false,
+        prologueSeen: false,
+        hero: {
+          x: 340, y: 340, carry: 0,
+          speedLvl: 1, capacityLvl: 1, stealthLvl: 1, magnetLvl: 1,
+          hasRoboArm: false, hasJetBoots: false, hasMutagen: false, hasStealthCloak: false, hasExoskeleton: false
+        },
+        workers: { count: 0, speedLvl: 1, capacityLvl: 1, roboArms: 0, jetBoots: 0, mutagens: 0, stealthCloaks: 0, exoskeletons: 0 },
+        defense: { fenceLvl: metaData.permUpgrades.permDefense ? 2 : 0, geeseCount: 0, turretLvl: 0, plasmaTurretLvl: 0 },
+        gadgets: { unlocked: ['oil_peel'], ammo: { oil_peel: 5, alarm_clock: 0, smoke_bomb: 0, popcorn_mine: 0, fake_egg: 0 } },
+        securityLevel: 1,
+        unlockedEvents: [],
+        activeCrates: [],
+        nextFoxTimer: DIFFICULTIES[difficulty].foxInterval
+      };
+    }
+
+    let gameState = null;
+    let isChickenGameRunning = false;
+    let gameSpeed = 1;
+    let pendingSlotForNewGame = 0;
+    let activeUpgradeTab = 'hero';
+    let confirmCallback = null;
+
+    const WORLD = {
+      width: 2400,
+      height: 1600,
+      safeZone: { x: 120, y: 140, w: 460, h: 460 },
+      nest: { x: 340, y: 340, r: 48 },
+      roadY: 760,
+      roadH: 130,
+      farmZone: { x: 750, y: 120, w: 1520, h: 1360 }
+    };
+
+    let camera = { x: 0, y: 0 };
+    let runtime = {
+      eggs: [], farmers: [], workerEntities: [], foxes: [], trucks: [],
+      bushes: [], coops: [], traps: [], particles: [], projectiles: [], contextTarget: null
+    };
+
+    const PATROL_ROUTES = [
+      [{ x: 860, y: 420 }, { x: 1250, y: 420 }, { x: 1250, y: 630 }, { x: 860, y: 630 }],
+      [{ x: 1380, y: 390 }, { x: 1820, y: 390 }, { x: 1820, y: 640 }, { x: 1380, y: 640 }],
+      [{ x: 1880, y: 440 }, { x: 2220, y: 440 }, { x: 2220, y: 660 }, { x: 1880, y: 660 }],
+      [{ x: 850, y: 960 }, { x: 1300, y: 960 }, { x: 1300, y: 1350 }, { x: 850, y: 1350 }],
+      [{ x: 1420, y: 980 }, { x: 1920, y: 980 }, { x: 1920, y: 1380 }, { x: 1420, y: 1380 }],
+      [{ x: 1950, y: 960 }, { x: 2240, y: 960 }, { x: 2240, y: 1380 }, { x: 1950, y: 1380 }]
+    ];
+
+    function computeDesiredSecurityLevel(totalEggs) {
+      if (totalEggs >= 650000) return 10;
+      if (totalEggs >= 400000) return 9;
+      if (totalEggs >= 220000) return 8;
+      if (totalEggs >= 110000) return 7;
+      if (totalEggs >= 45000)  return 6;
+      if (totalEggs >= 15000)  return 5;
+      if (totalEggs >= 4500)   return 4;
+      if (totalEggs >= 1200)   return 3;
+      if (totalEggs >= 250)    return 2;
+      return 1;
+    }
+
+    function getTargetFarmerCount(secLvl, difficulty) {
+      const base = difficulty === 'easy' ? 3 : difficulty === 'medium' ? 4 : difficulty === 'hard' ? 5 : 6;
+      return base + (secLvl - 1) * 2;
+    }
+
+    function spawnSingleFarmer(index, secLvl) {
+      const diff = DIFFICULTIES[gameState.difficulty];
+      const route = PATROL_ROUTES[index % PATROL_ROUTES.length];
+      const startWp = route[index % route.length];
+      const speedScale = 1 + (secLvl - 1) * 0.045;
+      const viewScale = 1 + (secLvl - 1) * 0.025;
+      const isEliteGuard = secLvl >= 4 && (index % 3 === 0);
+      const hasDog = (gameState.difficulty === 'hard' || gameState.difficulty === 'nightmare' || secLvl >= 3) && (index % 2 === 1);
+
+      runtime.farmers.push({
+        x: startWp.x + (Math.random() - 0.5) * 40,
+        y: startWp.y + (Math.random() - 0.5) * 40,
+        angle: Math.random() * Math.PI * 2,
+        route,
+        wpIndex: (index + 1) % route.length,
+        baseSpeed: diff.farmerSpeed * speedScale * (isEliteGuard ? 1.12 : 1.0),
+        viewDist: diff.farmerViewDist * viewScale,
+        viewAngle: isEliteGuard ? Math.PI / 3.0 : Math.PI / 3.4,
+        chasing: false,
+        chaseTimer: 0,
+        hasDog,
+        isEliteGuard,
+        walkAnim: Math.random() * 10,
+        stunTimer: 0,
+        stunType: null,
+        blindTimer: 0,
+        lureTarget: null
+      });
+    }
+
+    function syncFarmersWithSecurityLevel(announce = false) {
+      if (!gameState) return;
+      const newLvl = computeDesiredSecurityLevel(gameState.totalEggs);
+      if (newLvl > (gameState.securityLevel || 1)) {
+        gameState.securityLevel = newLvl;
+        if (announce) {
+          AudioSys.sfxAlert();
+          showToast(`🚨 Охорона посилена до Рівня ${newLvl}!`, 'rose');
+        }
+      }
+      const desiredCount = getTargetFarmerCount(gameState.securityLevel || 1, gameState.difficulty);
+      while (runtime.farmers.length < desiredCount) {
+        spawnSingleFarmer(runtime.farmers.length, gameState.securityLevel || 1);
+      }
+    }
+
+    function spawnFarmEgg() {
+      const coop = runtime.coops[Math.floor(Math.random() * runtime.coops.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 60 + Math.random() * 140;
+      const x = clamp(coop.x + coop.w / 2 + Math.cos(angle) * dist, WORLD.farmZone.x + 30, WORLD.farmZone.x + WORLD.farmZone.w - 30);
+      let y = clamp(coop.y + coop.h / 2 + Math.sin(angle) * dist, WORLD.farmZone.y + 30, WORLD.farmZone.y + WORLD.farmZone.h - 30);
+      if (y > WORLD.roadY - 25 && y < WORLD.roadY + WORLD.roadH + 25) {
+        y = y < WORLD.roadY + WORLD.roadH / 2 ? WORLD.roadY - 35 : WORLD.roadY + WORLD.roadH + 35;
+      }
+      const scaleBonus = 1 + Math.floor(gameState.totalEggs / 12000);
+      const isGolden = Math.random() < 0.14;
+      runtime.eggs.push({ x, y, value: (isGolden ? 5 : 1) * scaleBonus, golden: isGolden, bob: Math.random() * Math.PI * 2 });
+    }
+
+    function syncWorkerEntities() {
+      if (!gameState) return;
+      while (runtime.workerEntities.length < gameState.workers.count) {
+        runtime.workerEntities.push({
+          x: WORLD.nest.x + (Math.random() - 0.5) * 60,
+          y: WORLD.nest.y + (Math.random() - 0.5) * 60,
+          carry: 0, state: 'to_farm', targetEgg: null, angle: 0, anim: Math.random() * 10
+        });
+      }
+      while (runtime.workerEntities.length > gameState.workers.count) {
+        runtime.workerEntities.pop();
+      }
+    }
+
+    function initWorldEntities() {
+      runtime.eggs = [];
+      runtime.farmers = [];
+      runtime.workerEntities = [];
+      runtime.foxes = [];
+      runtime.trucks = [];
+      runtime.traps = [];
+      runtime.particles = [];
+      runtime.projectiles = [];
+
+      runtime.coops = [
+        { x: 950, y: 240, w: 180, h: 120, label: 'Курник №1' },
+        { x: 1450, y: 240, w: 200, h: 120, label: 'Курник №2' },
+        { x: 1950, y: 280, w: 200, h: 130, label: 'VIP Інкубатор' },
+        { x: 980, y: 1120, w: 190, h: 120, label: 'Південний Склад' },
+        { x: 1550, y: 1150, w: 220, h: 130, label: 'Агро-Ангар' },
+        { x: 2020, y: 1080, w: 180, h: 140, label: 'Золота Ферма' }
+      ];
+
+      runtime.bushes = [
+        { x: 670, y: 300, r: 44 }, { x: 850, y: 520, r: 48 }, { x: 1220, y: 420, r: 52 },
+        { x: 1700, y: 480, r: 46 }, { x: 2150, y: 550, r: 50 }, { x: 780, y: 1020, r: 46 },
+        { x: 1320, y: 1040, r: 54 }, { x: 1820, y: 1020, r: 48 }, { x: 1280, y: 1380, r: 50 }
+      ];
+
+      for (let i = 0; i < 65; i++) spawnFarmEgg();
+      gameState.securityLevel = computeDesiredSecurityLevel(gameState.totalEggs);
+      syncFarmersWithSecurityLevel(false);
+      syncWorkerEntities();
+    }
+
+    function getHeroStats() {
+      const h = gameState.hero;
+      const skin = SKINS.find(s => s.id === metaData.selectedSkin) || SKINS[0];
+      let speed = 175 + (h.speedLvl - 1) * 18;
+      if (metaData.permUpgrades.permSpeed) speed *= 1.15;
+      speed *= (1 + skin.speedBonus);
+      if (h.hasJetBoots) speed *= 1.55;
+
+      let capacity = 5 + (h.capacityLvl - 1) * 6;
+      if (metaData.permUpgrades.permCapacity) capacity += 15;
+      if (h.hasRoboArm) capacity = Math.round(capacity * 2.5);
+      if (h.hasExoskeleton) capacity = Math.round(capacity * 4.0);
+
+      let stealthMult = Math.max(0.32, 1 - (h.stealthLvl - 1) * 0.08 - skin.stealthBonus);
+      if (h.hasStealthCloak) stealthMult *= 0.4;
+
+      let eggMult = 1 + skin.eggBonus;
+      if (h.hasMutagen) eggMult *= 3;
+
+      let magnetRadius = 28 + (h.magnetLvl - 1) * 16 + (h.hasRoboArm ? 38 : 0);
+      return { speed, capacity, stealthMult, eggMult, magnetRadius };
+    }
+
+    function getWorkerStats(index) {
+      const w = gameState.workers;
+      const hasRobo = index < w.roboArms;
+      const hasBoots = index < w.jetBoots;
+      const hasMutagen = index < w.mutagens;
+      const hasCloak = index < w.stealthCloaks;
+      const hasExo = index < w.exoskeletons;
+
+      let speed = 105 + (w.speedLvl - 1) * 14;
+      if (hasBoots) speed *= 1.55;
+
+      let capacity = 3 + (w.capacityLvl - 1) * 4;
+      if (hasRobo) capacity = Math.round(capacity * 2.5);
+      if (hasExo) capacity = Math.round(capacity * 4.0);
+
+      let eggMult = hasMutagen ? 3 : 1;
+      return { speed, capacity, eggMult, hasRobo, hasBoots, hasMutagen, hasCloak, hasExo };
+    }
+
+    function renderSaveSlots() {
+      const container = document.getElementById('saveSlotsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      for (let i = 1; i <= 3; i++) {
+        let data = null;
+        try {
+          const raw = safeStorage.getItem(SLOT_KEY_PREFIX + i);
+          if (raw) data = JSON.parse(raw);
+        } catch (e) {}
+
+        const card = document.createElement('div');
+        card.className = 'slot-card';
+
+        if (!data) {
+          card.innerHTML = `
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#94a3b8;text-transform:uppercase;">Слот #${i}</div>
+              <div style="font-size:15px;font-weight:900;color:#cbd5e1;margin-top:3px;">Порожній слот</div>
+            </div>
+            <button class="btn btn-gold" style="width:100%;padding:8px;font-size:12px;" onclick="openNewGameModal(${i})">➕ Нова гра</button>
+          `;
+        } else {
+          const diffInfo = DIFFICULTIES[data.difficulty] || DIFFICULTIES.medium;
+          const pct = Math.min(100, (data.totalEggs / 1000000) * 100).toFixed(1);
+          card.style.borderColor = '#fbbf24';
+          card.innerHTML = `
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:10px;font-weight:900;color:#fbbf24;">СЛОТ #${i} (${diffInfo.label})</span>
+                <button onclick="deleteSaveSlot(${i})" style="background:none;border:none;color:#94a3b8;font-size:12px;cursor:pointer;">🗑️</button>
+              </div>
+              <div style="font-size:13px;font-weight:900;color:#fff;margin-top:4px;">🥚 ${formatNum(data.totalEggs)} (${pct}%)</div>
+              <div style="font-size:11px;font-weight:700;color:#fde047;">🪙 ${formatNum(data.coins)} монет</div>
+            </div>
+            <button class="btn btn-emerald" style="width:100%;padding:8px;font-size:12px;" onclick="loadGameSlot(${i})">▶️ Продовжити</button>
+          `;
+        }
+        container.appendChild(card);
+      }
+    }
+
+    function openNewGameModal(slotIndex) {
+      AudioSys.ensure();
+      pendingSlotForNewGame = slotIndex;
+      document.getElementById('newGameSlotNum').textContent = slotIndex;
+      openModal('newGameModal');
+    }
+
+    function confirmStartNewGame() {
+      const selected = document.querySelector('input[name="difficulty"]:checked');
+      const diff = selected ? selected.value : 'medium';
+      gameState = createDefaultGameState(pendingSlotForNewGame, diff);
+      closeModal('newGameModal');
+      saveCurrentGame(false);
+      startChickenSession(true);
+    }
+
+    function loadGameSlot(slotIndex) {
+      AudioSys.ensure();
+      try {
+        const raw = safeStorage.getItem(SLOT_KEY_PREFIX + slotIndex);
+        if (!raw) return;
+        const loaded = JSON.parse(raw);
+        const def = createDefaultGameState(slotIndex, loaded.difficulty || 'medium');
+        gameState = Object.assign({}, def, loaded);
+        gameState.hero = Object.assign({}, def.hero, loaded.hero || {});
+        gameState.workers = Object.assign({}, def.workers, loaded.workers || {});
+        gameState.defense = Object.assign({}, def.defense, loaded.defense || {});
+        gameState.gadgets = Object.assign({}, def.gadgets, loaded.gadgets || {});
+        gameState.gadgets.ammo = Object.assign({}, def.gadgets.ammo, (loaded.gadgets && loaded.gadgets.ammo) || {});
+        startChickenSession(false);
+      } catch (e) {
+        showToast('Помилка завантаження слоту!', 'rose');
+      }
+    }
+
+    function deleteSaveSlot(slotIndex) {
+      showConfirm(`Видалити збереження у Слоті #${slotIndex}?`, () => {
+        safeStorage.removeItem(SLOT_KEY_PREFIX + slotIndex);
+        renderSaveSlots();
+        showToast(`Слот #${slotIndex} очищено.`);
+      });
+    }
+
+    function saveCurrentGame(notify = false) {
+      if (!gameState) return;
+      safeStorage.setItem(SLOT_KEY_PREFIX + gameState.slotIndex, JSON.stringify(gameState));
+      if (notify) {
+        AudioSys.sfxUpgrade();
+        showToast(`💾 Збережено у Слот #${gameState.slotIndex}!`);
+      }
+    }
+
+    function startChickenSession(isNew) {
+      document.getElementById('ckSlotSelectScreen').classList.add('hidden');
+      document.getElementById('ckHudTop').classList.remove('hidden');
+      isChickenGameRunning = true;
+      initWorldEntities();
+      applyControlModeUI();
+      updateHUD();
+
+      if (metaData.settings.assistant) {
+        document.getElementById('roosterAssistant').classList.remove('hidden');
+      }
+
+      if (isNew && !gameState.prologueSeen) {
+        gameState.prologueSeen = true;
+        saveCurrentGame(false);
+        playPrologueCutscene();
+      } else {
+        AudioSys.sfxCluck();
+      }
+    }
+
+    // Cutscenes
+    let cutsceneSlides = [];
+    let cutsceneIdx = 0;
+    let cutsceneOnComplete = null;
+    let cutsceneAnimId = null;
+
+    function startCutscene(badge, slides, onComplete) {
+      cutsceneSlides = slides;
+      cutsceneIdx = 0;
+      cutsceneOnComplete = onComplete;
+      document.getElementById('cutsceneBadge').textContent = badge;
+      document.getElementById('cutsceneOverlay').classList.remove('hidden');
+      renderCutsceneSlide();
+      if (cutsceneAnimId) cancelAnimationFrame(cutsceneAnimId);
+      animateCutsceneCanvas();
+    }
+
+    function renderCutsceneSlide() {
+      const slide = cutsceneSlides[cutsceneIdx];
+      document.getElementById('cutsceneTitle').textContent = slide.title;
+      document.getElementById('cutsceneDesc').textContent = slide.text;
+      document.getElementById('cutsceneDots').innerHTML = cutsceneSlides.map((_, idx) =>
+        `<span style="width:9px;height:9px;border-radius:50%;background:${idx === cutsceneIdx ? '#fbbf24' : '#334155'};"></span>`
+      ).join('');
+      document.getElementById('cutsceneNextBtn').textContent =
+        cutsceneIdx === cutsceneSlides.length - 1 ? 'Почати! 🚀' : 'Далі ➡️';
+    }
+
+    function nextCutsceneSlide() {
+      AudioSys.sfxEgg();
+      if (cutsceneIdx < cutsceneSlides.length - 1) {
+        cutsceneIdx++;
+        renderCutsceneSlide();
+      } else {
+        finishCutscene();
+      }
+    }
+
+    function skipCutscene() { finishCutscene(); }
+
+    function finishCutscene() {
+      document.getElementById('cutsceneOverlay').classList.add('hidden');
+      if (cutsceneAnimId) {
+        cancelAnimationFrame(cutsceneAnimId);
+        cutsceneAnimId = null;
+      }
+      if (typeof cutsceneOnComplete === 'function') {
+        const cb = cutsceneOnComplete;
+        cutsceneOnComplete = null;
+        cb();
+      }
+    }
+
+    function animateCutsceneCanvas() {
+      const overlay = document.getElementById('cutsceneOverlay');
+      if (overlay.classList.contains('hidden')) return;
+      const c = document.getElementById('cutsceneCanvas');
+      const rect = c.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        c.width = rect.width;
+        c.height = rect.height;
+      }
+      const cctx = c.getContext('2d');
+      const w = c.width;
+      const h = c.height;
+      const t = performance.now() / 1000;
+      const slide = cutsceneSlides[cutsceneIdx] || { scene: 'prologue1' };
+
+      cctx.fillStyle = '#090e1a';
+      cctx.fillRect(0, 0, w, h);
+      cctx.fillStyle = '#14532d';
+      cctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+      if (slide.scene === 'prologue1') {
+        cctx.fillStyle = '#92400e';
+        cctx.beginPath(); cctx.ellipse(w * 0.3, h * 0.68, 52, 20, 0, 0, Math.PI * 2); cctx.fill();
+        cctx.fillStyle = '#fff';
+        cctx.beginPath(); cctx.arc(w * 0.3, h * 0.54 + Math.sin(t * 4) * 3, 18, 0, Math.PI * 2); cctx.fill();
+      } else if (slide.scene === 'prologue2') {
+        const fx = w * 0.45 + ((t * 95) % (w * 0.5));
+        cctx.fillStyle = '#2563eb';
+        cctx.beginPath(); cctx.arc(fx, h * 0.56, 18, 0, Math.PI * 2); cctx.fill();
+        cctx.fillStyle = '#fff';
+        cctx.beginPath(); cctx.arc(w * 0.22, h * 0.56 + Math.abs(Math.sin(t * 8)) * -8, 18, 0, Math.PI * 2); cctx.fill();
+      } else if (slide.scene === 'truck') {
+        cctx.fillStyle = '#334155';
+        cctx.fillRect(0, h * 0.62, w, h * 0.26);
+        const tx = ((t * 180) % (w + 200)) - 120;
+        cctx.fillStyle = '#2563eb';
+        cctx.fillRect(tx, h * 0.44, 120, 50);
+        cctx.fillStyle = '#d97706';
+        cctx.fillRect(w * 0.48, h * 0.66, 32, 32);
+      } else {
+        cctx.fillStyle = '#f97316';
+        cctx.beginPath(); cctx.arc(w * 0.5, h * 0.52, 26 + Math.sin(t * 8) * 3, 0, Math.PI * 2); cctx.fill();
+      }
+
+      cutsceneAnimId = requestAnimationFrame(animateCutsceneCanvas);
+    }
+
+    function playPrologueCutscene() {
+      startCutscene('🎬 ПРОЛОГ: ВИКРАДЕННЯ', [
+        { scene: 'prologue1', title: 'Спокійний ранок у гнізді...', text: 'Наша відважна курочка висиджувала свої яйця у затишному гнізді, поки не з’явилися жадібні фермери.' },
+        { scene: 'prologue2', title: 'Час повернути своє!', text: 'Фермери забрали яйця до курників. Пробирайся повз ліхтарі, став пастки [1-5] та збери 1 000 000 яєць!' }
+      ], () => {
+        AudioSys.sfxCluck();
+      });
+    }
+
+    function triggerEndingCutscene() {
+      if (gameState.completedEnding) return;
+      gameState.completedEnding = true;
+      const reward = DIFFICULTIES[gameState.difficulty].crystalsReward;
+      metaData.crystals += reward;
+      saveMeta();
+      saveCurrentGame(false);
+
+      startCutscene('🏆 ФІНАЛ (1 000 000 ЯЄЦЬ!)', [
+        { scene: 'ending_1', title: 'Базар і добра бабця', text: 'Ти зібрала 1 000 000 яєць! На зворотному шляху фермери відвезли героїню на базар, де її купила бабця...' },
+        { scene: 'ending_2', title: 'Піч та сімейний обід (+' + reward + ' 💎)', text: 'Бабця запекла курочку в печі, і вся велика сім’я з’їла її за святковим столом! Тобі нараховано +' + reward + ' 💎 Кристалів!' }
+      ], () => {
+        showToast(`🏆 Отримано +${reward} 💎!`, 'cyan');
+      });
+    }
+
+    // Chicken Controls
+    const keys = {};
+    let isSneaking = false;
+    let joystickVec = { x: 0, y: 0, active: false };
+
+    function isAnyModalOpen() {
+      const ids = ['newGameModal', 'cutsceneOverlay', 'upgradesModal', 'crystalsModal', 'donateModal', 'settingsModal', 'customConfirmModal'];
+      return ids.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') isSneaking = true;
+      if (!isChickenGameRunning || isAnyModalOpen()) return;
+      if (e.code === 'KeyE' || e.code === 'Space') triggerContextAction();
+      if (e.code === 'Digit1') deployGadget('oil_peel');
+      if (e.code === 'Digit2') deployGadget('alarm_clock');
+      if (e.code === 'Digit3') deployGadget('smoke_bomb');
+      if (e.code === 'Digit4') deployGadget('popcorn_mine');
+      if (e.code === 'Digit5') deployGadget('fake_egg');
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') isSneaking = false;
+    });
+
+    const joystickZone = document.getElementById('joystickZone');
+    const joystickKnob = document.getElementById('joystickKnob');
+    let joyTouchId = null;
+
+    function updateJoystick(clientX, clientY) {
+      const rect = joystickZone.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const maxR = rect.width * 0.36;
+      let dx = clientX - cx;
+      let dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      joystickVec.x = dx / maxR;
+      joystickVec.y = dy / maxR;
+    }
+
+    function resetJoystick() {
+      joyTouchId = null;
+      joystickVec.active = false;
+      joystickVec.x = 0;
+      joystickVec.y = 0;
+      joystickKnob.style.transform = 'translate(0px, 0px)';
+    }
+
+    joystickZone.addEventListener('touchstart', (e) => {
+      if (isAnyModalOpen()) return;
+      e.preventDefault();
+      const t = e.changedTouches[0];
+      joyTouchId = t.identifier;
+      joystickVec.active = true;
+      updateJoystick(t.clientX, t.clientY);
+    }, { passive: false });
+
+    joystickZone.addEventListener('touchmove', (e) => {
+      if (isAnyModalOpen()) return;
+      e.preventDefault();
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === joyTouchId) {
+          updateJoystick(e.changedTouches[i].clientX, e.changedTouches[i].clientY);
+        }
+      }
+    }, { passive: false });
+
+    joystickZone.addEventListener('touchend', (e) => {
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === joyTouchId) resetJoystick();
+      }
+    });
+    joystickZone.addEventListener('touchcancel', resetJoystick);
+
+    const btnTouchAction = document.getElementById('btnTouchAction');
+    btnTouchAction.addEventListener('touchstart', (e) => { e.preventDefault(); triggerContextAction(); }, { passive: false });
+    btnTouchAction.addEventListener('click', triggerContextAction);
+
+    const btnTouchSneak = document.getElementById('btnTouchSneak');
+    btnTouchSneak.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isSneaking = !isSneaking;
+      btnTouchSneak.style.borderColor = isSneaking ? '#fde047' : '#ffffff';
+    }, { passive: false });
+    btnTouchSneak.addEventListener('click', () => {
+      isSneaking = !isSneaking;
+      btnTouchSneak.style.borderColor = isSneaking ? '#fde047' : '#ffffff';
+    });
+
+    function applyControlModeUI() {
+      const mode = metaData.settings.controlMode;
+      const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      const showTouch = (mode === 'mobile') || (mode === 'auto' && isTouchDevice);
+      document.getElementById('touchControls').classList.toggle('hidden', !(isChickenGameRunning && showTouch));
+      document.getElementById('gadgetsHotbar').classList.toggle('hidden', !isChickenGameRunning);
+      if (isChickenGameRunning) renderGadgetsHotbar();
+    }
+
+    function deployGadget(gadgetId) {
+      if (!gameState || !isChickenGameRunning) return;
+      const def = GADGET_DEFS.find(g => g.id === gadgetId);
+      if (!def) return;
+      if (!gameState.gadgets.unlocked.includes(gadgetId)) {
+        showToast(`🔒 Розблокуй «${def.name}» у вкладці Пастки!`, 'rose');
+        return;
+      }
+      const ammo = gameState.gadgets.ammo[gadgetId] || 0;
+      if (ammo <= 0) {
+        showToast(`Немає заряду: ${def.name}!`, 'rose');
+        return;
+      }
+      gameState.gadgets.ammo[gadgetId] = ammo - 1;
+      runtime.traps.push({
+        id: gadgetId, x: gameState.hero.x, y: gameState.hero.y,
+        life: def.duration, maxLife: def.duration, radius: def.radius, triggered: false, pulse: 0
+      });
+      AudioSys.sfxTrap();
+      spawnParticles(gameState.hero.x, gameState.hero.y, '#fbbf24', 10);
+      renderGadgetsHotbar();
+      showToast(`${def.icon} Встановлено: ${def.name}!`);
+    }
+
+    function renderGadgetsHotbar() {
+      if (!gameState) return;
+      document.getElementById('gadgetsHotbar').innerHTML = GADGET_DEFS.map(g => {
+        const unlocked = gameState.gadgets.unlocked.includes(g.id);
+        const ammo = gameState.gadgets.ammo[g.id] || 0;
+        const ready = unlocked && ammo > 0;
+        return `
+          <button class="gadget-slot ${ready ? 'ready' : ''}"
+            onclick="${unlocked ? `deployGadget('${g.id}')` : `openUpgradesAtTab('gadgets')`}">
+            <span style="font-size:8px;font-weight:900;color:#fbbf24;">[${g.keyNum}]</span>
+            <span style="font-size:15px;">${unlocked ? g.icon : '🔒'}</span>
+            <span style="font-size:9px;font-weight:900;color:${ammo > 0 ? '#34d399' : '#94a3b8'};">${unlocked ? 'x' + ammo : 'Куп'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateTrapsAndDisruptors(dt) {
+      for (let i = runtime.traps.length - 1; i >= 0; i--) {
+        const trap = runtime.traps[i];
+        trap.life -= dt;
+        trap.pulse += dt * 6;
+        if (trap.life <= 0) { runtime.traps.splice(i, 1); continue; }
+
+        for (const f of runtime.farmers) {
+          const d = Math.hypot(f.x - trap.x, f.y - trap.y);
+          if (trap.id === 'oil_peel' && !trap.triggered && d < 32 && f.stunTimer <= 0) {
+            trap.triggered = true; trap.life = 0.2; f.stunTimer = 4.5; f.stunType = 'slip'; f.chasing = false;
+            AudioSys.sfxCluck(); spawnParticles(f.x, f.y, '#facc15', 14);
+          } else if (trap.id === 'alarm_clock' && d < trap.radius && f.stunTimer <= 0) {
+            f.chasing = false; f.lureTarget = { x: trap.x, y: trap.y };
+          } else if (trap.id === 'popcorn_mine' && !trap.triggered && d < trap.radius) {
+            trap.triggered = true; trap.life = 0.25; AudioSys.sfxPopcorn();
+            for (const f2 of runtime.farmers) {
+              if (Math.hypot(f2.x - trap.x, f2.y - trap.y) < 165) { f2.blindTimer = 5.0; f2.chasing = false; }
+            }
+          } else if (trap.id === 'fake_egg' && !trap.triggered && d < trap.radius && f.stunTimer <= 0) {
+            f.chasing = false; f.lureTarget = { x: trap.x, y: trap.y };
+            if (d < 28) {
+              trap.triggered = true; trap.life = 0.2; f.stunTimer = 6.0; f.stunType = 'shock'; f.lureTarget = null;
+              AudioSys.sfxTurret();
+            }
+          }
+        }
+      }
+    }
+
+    function checkRoadEventTriggers() {
+      for (const ev of ROAD_EVENTS) {
+        if (!gameState.unlockedEvents.includes(ev.id) && gameState.totalEggs >= ev.triggerEggs) {
+          spawnTruckEvent(ev);
+          break;
+        }
+      }
+    }
+
+    function triggerNextRoadEventManual() {
+      if (!gameState) return;
+      const nextEv = ROAD_EVENTS.find(ev => !gameState.unlockedEvents.includes(ev.id));
+      if (!nextEv) { showToast('Усі 5 спец-вантажів вже відкрито!', 'cyan'); return; }
+      closeModal('settingsModal');
+      spawnTruckEvent(nextEv);
+    }
+
+    function spawnTruckEvent(ev) {
+      gameState.unlockedEvents.push(ev.id);
+      const crateX = 640 + gameState.activeCrates.length * 65;
+      const crateY = WORLD.roadY + WORLD.roadH + 26;
+      runtime.trucks.push({ x: -160, y: WORLD.roadY + 35, speed: 440, dropX: crateX, dropped: false, ev });
+      AudioSys.sfxTruck();
+      startCutscene('🚚 ПОДІЯ НА ТРАСІ!', [{ scene: 'truck', title: ev.cutsceneTitle, text: ev.cutsceneText }]);
+    }
+
+    function updateTrucks(dt) {
+      for (let i = runtime.trucks.length - 1; i >= 0; i--) {
+        const tr = runtime.trucks[i];
+        tr.x += tr.speed * dt;
+        if (!tr.dropped && tr.x >= tr.dropX) {
+          tr.dropped = true;
+          gameState.activeCrates.push({ eventId: tr.ev.id, x: tr.dropX, y: WORLD.roadY + WORLD.roadH + 26 });
+          spawnParticles(tr.dropX, WORLD.roadY + WORLD.roadH + 26, '#fbbf24', 18);
+        }
+        if (tr.x > WORLD.width + 220) runtime.trucks.splice(i, 1);
+      }
+    }
+
+    function updateFoxes(dt) {
+      gameState.nextFoxTimer -= dt;
+      if (gameState.nextFoxTimer <= 0) {
+        gameState.nextFoxTimer = DIFFICULTIES[gameState.difficulty].foxInterval;
+        const count = gameState.difficulty === 'nightmare' ? 3 : gameState.difficulty === 'hard' ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          const hp = 60 + Math.floor(gameState.totalEggs / 15000) * 25;
+          runtime.foxes.push({ x: 680 + Math.random() * 140, y: 120 + Math.random() * 480, hp, maxHp: hp, speed: 78 });
+        }
+        AudioSys.sfxAlert();
+        document.getElementById('alertBanner').classList.remove('hidden');
+        setTimeout(() => document.getElementById('alertBanner').classList.add('hidden'), 4000);
+      }
+
+      const d = gameState.defense;
+      if ((d.turretLvl > 0 || d.plasmaTurretLvl > 0) && runtime.foxes.length > 0 && Math.random() < dt * (1.5 + d.turretLvl * 0.5 + d.plasmaTurretLvl)) {
+        const target = runtime.foxes[0];
+        target.hp -= (18 * d.turretLvl + 45 * d.plasmaTurretLvl);
+        runtime.projectiles.push({ x: WORLD.safeZone.x + WORLD.safeZone.w - 15, y: WORLD.safeZone.y + WORLD.safeZone.h / 2, tx: target.x, ty: target.y, life: 0.18, color: d.plasmaTurretLvl > 0 ? '#22d3ee' : '#fbbf24' });
+        AudioSys.sfxTurret();
+      }
+
+      for (let i = runtime.foxes.length - 1; i >= 0; i--) {
+        const fox = runtime.foxes[i];
+        if (fox.hp <= 0) { spawnParticles(fox.x, fox.y, '#f97316', 14); runtime.foxes.splice(i, 1); continue; }
+        const ang = Math.atan2(WORLD.nest.y - fox.y, WORLD.nest.x - fox.x);
+        const fenceSlow = d.fenceLvl > 0 ? Math.max(0.25, 1 - d.fenceLvl * 0.22) : 1;
+        fox.x += Math.cos(ang) * fox.speed * fenceSlow * dt;
+        fox.y += Math.sin(ang) * fox.speed * fenceSlow * dt;
+        if (d.fenceLvl >= 2 && fox.x < WORLD.safeZone.x + WORLD.safeZone.w + 15) fox.hp -= (d.fenceLvl * 9) * dt;
+        if (d.geeseCount > 0 && Math.hypot(fox.x - WORLD.nest.x, fox.y - WORLD.nest.y) < 170) fox.hp -= (d.geeseCount * 14) * dt;
+
+        if (Math.hypot(fox.x - WORLD.nest.x, fox.y - WORLD.nest.y) < 42) {
+          if (gameState.workers.count > 0) {
+            gameState.workers.count--; syncWorkerEntities();
+            showToast('🦊 Лисиця вкрала 1 курку-робітника!', 'rose');
+          } else if (gameState.totalEggs > 0) {
+            const lost = Math.min(gameState.totalEggs, 25);
+            gameState.totalEggs -= lost;
+            showToast(`🦊 Лисиця вкрала ${lost} яєць!`, 'rose');
+          }
+          runtime.foxes.splice(i, 1);
+        }
+      }
+    }
+
+    let lastHeroMove = { dx: 0, dy: 0, len: 0 };
+
+    function updateChickenSimulation(rawDt) {
+      if (!isChickenGameRunning || !gameState || isAnyModalOpen()) return;
+      const dt = Math.min(0.05, rawDt) * gameSpeed;
+      gameState.playTimeSec += dt;
+
+      const hero = gameState.hero;
+      const stats = getHeroStats();
+
+      let mx = 0, my = 0;
+      if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) my += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+      if (joystickVec.active) { mx += joystickVec.x; my += joystickVec.y; }
+
+      const len = Math.hypot(mx, my);
+      if (len > 0.05) {
+        mx /= Math.max(1, len);
+        my /= Math.max(1, len);
+        const sneakMult = isSneaking ? 0.58 : 1.0;
+        hero.x = clamp(hero.x + mx * stats.speed * sneakMult * dt, 30, WORLD.width - 30);
+        hero.y = clamp(hero.y + my * stats.speed * sneakMult * dt, 30, WORLD.height - 30);
+      }
+      lastHeroMove = { dx: mx, dy: my, len };
+
+      const inSafeZone = hero.x >= WORLD.safeZone.x && hero.x <= WORLD.safeZone.x + WORLD.safeZone.w && hero.y >= WORLD.safeZone.y && hero.y <= WORLD.safeZone.y + WORLD.safeZone.h;
+      const inBush = runtime.bushes.some(b => Math.hypot(hero.x - b.x, hero.y - b.y) < b.r * 0.85);
+
+      while (runtime.eggs.length < 65) spawnFarmEgg();
+      for (let i = runtime.eggs.length - 1; i >= 0; i--) {
+        const egg = runtime.eggs[i];
+        egg.bob += dt * 4;
+        if (Math.hypot(hero.x - egg.x, hero.y - egg.y) < stats.magnetRadius && hero.carry < stats.capacity) {
+          const gained = Math.max(1, Math.round(egg.value * stats.eggMult));
+          hero.carry = Math.min(stats.capacity, hero.carry + gained);
+          runtime.eggs.splice(i, 1);
+          AudioSys.sfxEgg();
+          spawnParticles(egg.x, egg.y, egg.golden ? '#fbbf24' : '#ffffff', 5);
+        }
+      }
+
+      if (Math.hypot(hero.x - WORLD.nest.x, hero.y - WORLD.nest.y) < WORLD.nest.r + 22 && hero.carry > 0) {
+        const deposited = hero.carry;
+        hero.carry = 0;
+        gameState.totalEggs += deposited;
+        const coinsEarned = Math.ceil(deposited * 1.5);
+        gameState.coins += coinsEarned;
+        AudioSys.sfxCoin();
+        spawnParticles(WORLD.nest.x, WORLD.nest.y, '#fbbf24', 12);
+        showToast(`+${formatNum(deposited)} 🥚 (+${formatNum(coinsEarned)} 🪙)`);
+        syncFarmersWithSecurityLevel(true);
+      }
+
+      checkRoadEventTriggers();
+      updateTrucks(dt);
+      updateTrapsAndDisruptors(dt);
+      updateFoxes(dt);
+
+      for (const f of runtime.farmers) {
+        f.walkAnim = (f.walkAnim || 0) + dt * 9;
+        if (f.stunTimer > 0) { f.stunTimer -= dt; if (f.stunType === 'slip') f.angle += dt * 11; continue; }
+        if (f.blindTimer > 0) f.blindTimer -= dt;
+
+        const inSmoke = runtime.traps.some(t => t.id === 'smoke_bomb' && Math.hypot(f.x - t.x, f.y - t.y) < t.radius);
+        const heroInSmoke = runtime.traps.some(t => t.id === 'smoke_bomb' && Math.hypot(hero.x - t.x, hero.y - t.y) < t.radius);
+        const distToHero = Math.hypot(hero.x - f.x, hero.y - f.y);
+        let effectiveView = f.viewDist * stats.stealthMult * (isSneaking ? 0.65 : 1.0);
+        if (f.blindTimer > 0 || inSmoke) effectiveView *= 0.12;
+
+        let canSeeHero = false;
+        if (!inSafeZone && !inBush && !heroInSmoke && f.blindTimer <= 0 && distToHero < effectiveView) {
+          const angleToHero = Math.atan2(hero.y - f.y, hero.x - f.x);
+          if (Math.abs(normalizeAngle(angleToHero - f.angle)) < f.viewAngle * 0.5) canSeeHero = true;
+        }
+
+        if (canSeeHero) { if (!f.chasing) AudioSys.sfxAlert(); f.chasing = true; f.lureTarget = null; f.chaseTimer = 4.0; }
+        const slowMult = f.blindTimer > 0 ? 0.25 : 1.0;
+
+        if (f.chasing) {
+          f.chaseTimer -= dt;
+          if (inSafeZone || inBush || heroInSmoke || f.chaseTimer <= 0) { f.chasing = false; }
+          else {
+            f.angle = Math.atan2(hero.y - f.y, hero.x - f.x);
+            const chaseSpd = f.baseSpeed * (f.hasDog ? 1.38 : 1.22) * slowMult;
+            f.x += Math.cos(f.angle) * chaseSpd * dt;
+            f.y += Math.sin(f.angle) * chaseSpd * dt;
+            if (distToHero < 28) { handleChickenCaught(); break; }
+          }
+        } else if (f.lureTarget) {
+          const dx = f.lureTarget.x - f.x, dy = f.lureTarget.y - f.y, d = Math.hypot(dx, dy);
+          if (d > 22) { f.angle = Math.atan2(dy, dx); f.x += Math.cos(f.angle) * f.baseSpeed * 1.15 * slowMult * dt; f.y += Math.sin(f.angle) * f.baseSpeed * 1.15 * slowMult * dt; }
+          else f.angle += dt * 3;
+          if (!runtime.traps.some(t => Math.hypot(t.x - f.lureTarget.x, t.y - f.lureTarget.y) < 10)) f.lureTarget = null;
+        } else {
+          const wp = f.route[f.wpIndex], dx = wp.x - f.x, dy = wp.y - f.y, d = Math.hypot(dx, dy);
+          if (d < 12) f.wpIndex = (f.wpIndex + 1) % f.route.length;
+          else { f.angle = Math.atan2(dy, dx); f.x += Math.cos(f.angle) * f.baseSpeed * slowMult * dt; f.y += Math.sin(f.angle) * f.baseSpeed * slowMult * dt; }
+        }
+      }
+
+      for (let i = 0; i < runtime.workerEntities.length; i++) {
+        const w = runtime.workerEntities[i];
+        const wStats = getWorkerStats(i);
+        w.anim += dt * 10;
+        if (w.state === 'to_farm') {
+          if (!w.targetEgg || !runtime.eggs.includes(w.targetEgg)) w.targetEgg = runtime.eggs[Math.floor(Math.random() * runtime.eggs.length)];
+          if (w.targetEgg) {
+            const dx = w.targetEgg.x - w.x, dy = w.targetEgg.y - w.y, d = Math.hypot(dx, dy);
+            w.angle = Math.atan2(dy, dx);
+            if (d < 22) {
+              const idx = runtime.eggs.indexOf(w.targetEgg);
+              if (idx !== -1) { w.carry = Math.min(wStats.capacity, w.carry + Math.max(1, Math.round(runtime.eggs[idx].value * wStats.eggMult))); runtime.eggs.splice(idx, 1); }
+              w.targetEgg = null;
+              if (w.carry >= wStats.capacity) w.state = 'to_nest';
+            } else { w.x += Math.cos(w.angle) * wStats.speed * dt; w.y += Math.sin(w.angle) * wStats.speed * dt; }
+          }
+        } else {
+          const dx = WORLD.nest.x - w.x, dy = WORLD.nest.y - w.y, d = Math.hypot(dx, dy);
+          w.angle = Math.atan2(dy, dx);
+          if (d < 35) {
+            gameState.totalEggs += w.carry; gameState.coins += Math.ceil(w.carry * 1.5); w.carry = 0; w.state = 'to_farm';
+            syncFarmersWithSecurityLevel(true);
+          } else { w.x += Math.cos(w.angle) * wStats.speed * dt; w.y += Math.sin(w.angle) * wStats.speed * dt; }
+        }
+      }
+
+      for (let i = runtime.particles.length - 1; i >= 0; i--) {
+        const p = runtime.particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+        if (p.life <= 0) runtime.particles.splice(i, 1);
+      }
+      for (let i = runtime.projectiles.length - 1; i >= 0; i--) {
+        runtime.projectiles[i].life -= dt;
+        if (runtime.projectiles[i].life <= 0) runtime.projectiles.splice(i, 1);
+      }
+
+      updateContextPrompt();
+      if (gameState.totalEggs >= 1000000 && !gameState.completedEnding) triggerEndingCutscene();
+      updateHUD();
+    }
+
+    function handleChickenCaught() {
+      AudioSys.sfxAlert(); AudioSys.sfxCluck();
+      const lostEggs = gameState.hero.carry;
+      gameState.hero.carry = 0; gameState.hero.x = WORLD.nest.x; gameState.hero.y = WORLD.nest.y;
+      for (const f of runtime.farmers) f.chasing = false;
+      showToast(`🚨 Спіймали! Втрачено ${lostEggs} яєць!`, 'rose');
+    }
+
+    function updateContextPrompt() {
+      const promptEl = document.getElementById('contextPrompt');
+      runtime.contextTarget = null;
+      for (const crate of gameState.activeCrates) {
+        if (Math.hypot(gameState.hero.x - crate.x, gameState.hero.y - crate.y) < 62) {
+          const ev = ROAD_EVENTS.find(e => e.id === crate.eventId);
+          if (ev) {
+            runtime.contextTarget = ev;
+            const info = getCratePurchaseInfo(ev);
+            document.getElementById('contextPromptIcon').textContent = ev.icon;
+            document.getElementById('contextPromptLabel').textContent = info.label;
+            promptEl.classList.remove('hidden');
+            return;
+          }
+        }
+      }
+      promptEl.classList.add('hidden');
+    }
+
+    function getCratePurchaseInfo(ev) {
+      const mult = DIFFICULTIES[gameState.difficulty].priceMult;
+      const h = gameState.hero, w = gameState.workers;
+      const map = {
+        robo_arm:      { heroOwned: h.hasRoboArm,      wCount: w.roboArms,      buyHero: () => { h.hasRoboArm = true; },      buyWorker: () => { w.roboArms++; } },
+        jet_boots:     { heroOwned: h.hasJetBoots,     wCount: w.jetBoots,      buyHero: () => { h.hasJetBoots = true; },     buyWorker: () => { w.jetBoots++; } },
+        mutagen:       { heroOwned: h.hasMutagen,      wCount: w.mutagens,      buyHero: () => { h.hasMutagen = true; },      buyWorker: () => { w.mutagens++; } },
+        stealth_cloak: { heroOwned: h.hasStealthCloak, wCount: w.stealthCloaks, buyHero: () => { h.hasStealthCloak = true; }, buyWorker: () => { w.stealthCloaks++; } },
+        exoskeleton:   { heroOwned: h.hasExoskeleton,  wCount: w.exoskeletons,  buyHero: () => { h.hasExoskeleton = true; },  buyWorker: () => { w.exoskeletons++; } }
+      };
+      const entry = map[ev.id];
+      if (!entry.heroOwned) {
+        const cost = Math.round(ev.heroCost * mult);
+        return { canBuy: true, cost, label: `Купити собі: ${ev.name} (${formatNum(cost)} 🪙)`, execute: entry.buyHero };
+      }
+      if (entry.wCount < w.count) {
+        const cost = Math.round(ev.workerUnitCost * Math.pow(1.22, entry.wCount) * mult);
+        return { canBuy: true, cost, label: `1 робітникові (${entry.wCount}/${w.count}) — ${formatNum(cost)} 🪙`, execute: entry.buyWorker };
+      }
+      return { canBuy: false, cost: 0, label: `Усі забезпечені (${entry.wCount}/${w.count}) ✅`, execute: null };
+    }
+
+    function triggerContextAction() {
+      if (!gameState || !isChickenGameRunning) return;
+      if (runtime.contextTarget) {
+        const info = getCratePurchaseInfo(runtime.contextTarget);
+        if (!info.canBuy) { showToast('Найми більше робітників!', 'cyan'); return; }
+        if (gameState.coins < info.cost) { showToast(`Потрібно ${formatNum(info.cost)} 🪙`, 'rose'); return; }
+        gameState.coins -= info.cost; info.execute(); AudioSys.sfxUpgrade();
+        showToast(`✅ Придбано: ${runtime.contextTarget.name}!`);
+        updateContextPrompt(); updateHUD();
+      } else {
+        openModal('upgradesModal');
+      }
+    }
+
+    function renderChickenWorld() {
+      const cw = gameCanvas.width, ch = gameCanvas.height;
+      ctx.fillStyle = '#0a101d';
+      ctx.fillRect(0, 0, cw, ch);
+      if (!gameState) return;
+
+      camera.x = clamp(gameState.hero.x - cw / 2, 0, Math.max(0, WORLD.width - cw));
+      camera.y = clamp(gameState.hero.y - ch / 2, 0, Math.max(0, WORLD.height - ch));
+
+      ctx.save();
+      ctx.translate(-camera.x, -camera.y);
+
+      ctx.fillStyle = '#166534';
+      ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, WORLD.roadY, WORLD.width, WORLD.roadH);
+
+      const sz = WORLD.safeZone;
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctx.fillRect(sz.x, sz.y, sz.w, sz.h);
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(sz.x, sz.y, sz.w, sz.h);
+
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath(); ctx.arc(WORLD.nest.x, WORLD.nest.y, WORLD.nest.r, 0, Math.PI * 2); ctx.fill();
+
+      for (const c of runtime.coops) {
+        ctx.fillStyle = '#7f1d1d';
+        ctx.fillRect(c.x, c.y, c.w, c.h);
+        ctx.strokeStyle = '#fca5a5';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(c.x, c.y, c.w, c.h);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(c.label, c.x + 8, c.y + 20);
+      }
+
+      for (const crate of gameState.activeCrates) {
+        const ev = ROAD_EVENTS.find(e => e.id === crate.eventId);
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(crate.x - 16, crate.y - 16, 32, 32);
+        ctx.font = '18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(ev ? ev.icon : '📦', crate.x, crate.y + 6);
+        ctx.textAlign = 'left';
+      }
+
+      for (const egg of runtime.eggs) {
+        ctx.fillStyle = egg.golden ? '#fbbf24' : '#fef3c7';
+        ctx.beginPath(); ctx.ellipse(egg.x, egg.y + Math.sin(egg.bob) * 2, 6, 8, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (let i = 0; i < runtime.workerEntities.length; i++) {
+        const w = runtime.workerEntities[i];
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(w.x, w.y, 11, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const skin = SKINS.find(s => s.id === metaData.selectedSkin) || SKINS[0];
+      ctx.fillStyle = skin.color;
+      ctx.beginPath(); ctx.arc(gameState.hero.x, gameState.hero.y, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = skin.comb;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      for (const trap of runtime.traps) {
+        if (trap.id === 'smoke_bomb') {
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
+          ctx.beginPath(); ctx.arc(trap.x, trap.y, trap.radius, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(trap.x, trap.y, 12, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      for (const b of runtime.bushes) {
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const heroStats = getHeroStats();
+      for (const f of runtime.farmers) {
+        let effectiveView = f.viewDist * heroStats.stealthMult * (isSneaking ? 0.65 : 1.0);
+        if (f.blindTimer > 0) effectiveView *= 0.12;
+        if (f.stunTimer <= 0) {
+          ctx.beginPath();
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, effectiveView, f.angle - f.viewAngle / 2, f.angle + f.viewAngle / 2);
+          ctx.closePath();
+          ctx.fillStyle = f.chasing ? 'rgba(239, 68, 68, 0.36)' : 'rgba(253, 224, 71, 0.25)';
+          ctx.fill();
+        }
+        ctx.fillStyle = f.chasing ? '#dc2626' : '#2563eb';
+        ctx.beginPath(); ctx.arc(f.x, f.y, 14, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (const fox of runtime.foxes) {
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath(); ctx.arc(fox.x, fox.y, 13, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (const tr of runtime.trucks) {
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(tr.x, tr.y, 120, 50);
+      }
+
+      for (const p of runtime.particles) {
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function spawnParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 40 + Math.random() * 110;
+        runtime.particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: 2.5, color, life: 0.5 });
+      }
+    }
+
+    // Upgrades & Shops
+    function openUpgradesAtTab(tab) { openModal('upgradesModal'); switchUpgradeTab(tab); }
+
+    function switchUpgradeTab(tab) {
+      activeUpgradeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('tabBtn_' + tab);
+      if (btn) btn.classList.add('active');
+      document.getElementById('upgradesContent').scrollTop = 0;
+      renderUpgradesContent();
+    }
+
+    function renderUpgradesContent() {
+      if (!gameState) return;
+      document.getElementById('modalCoinsDisplay').textContent = formatNum(gameState.coins);
+      const container = document.getElementById('upgradesContent');
+      const mult = DIFFICULTIES[gameState.difficulty].priceMult;
+      const h = gameState.hero, w = gameState.workers, d = gameState.defense;
+      let items = [];
+
+      if (activeUpgradeTab === 'hero') {
+        items = [
+          { title: '👟 Швидкість', lvl: `Рів. ${h.speedLvl}`, desc: 'Швидший біг по фермі.', cost: Math.round(60 * Math.pow(1.45, h.speedLvl - 1) * mult), action: () => { h.speedLvl++; } },
+          { title: '🎒 Місткість', lvl: `Рів. ${h.capacityLvl}`, desc: '+6 яєць за рівень.', cost: Math.round(50 * Math.pow(1.42, h.capacityLvl - 1) * mult), action: () => { h.capacityLvl++; } },
+          { title: '🥷 Стелс', lvl: `Рів. ${h.stealthLvl}`, desc: 'Менший огляд охорони.', cost: Math.round(90 * Math.pow(1.5, h.stealthLvl - 1) * mult), action: () => { h.stealthLvl++; } },
+          { title: '🧲 Магніт', lvl: `Рів. ${h.magnetLvl}`, desc: 'Притягує яйця здалеку.', cost: Math.round(120 * Math.pow(1.55, h.magnetLvl - 1) * mult), action: () => { h.magnetLvl++; } }
+        ];
+      } else if (activeUpgradeTab === 'gadgets') {
+        items = GADGET_DEFS.map(g => {
+          const unlocked = gameState.gadgets.unlocked.includes(g.id);
+          const ammo = gameState.gadgets.ammo[g.id] || 0;
+          if (!unlocked) {
+            const cost = Math.round(g.unlockCost * mult);
+            return { title: `${g.icon} ${g.name}`, lvl: `[${g.keyNum}]`, desc: g.desc, cost, customBtnText: `Відкрити (+3 шт) — ${formatNum(cost)} 🪙`, action: () => { gameState.gadgets.unlocked.push(g.id); gameState.gadgets.ammo[g.id] = 3; renderGadgetsHotbar(); } };
+          }
+          const isFull = ammo >= g.maxAmmo;
+          const packCost = Math.round(g.ammoCost * 2 * mult);
+          return { title: `${g.icon} ${g.name}`, lvl: `${ammo}/${g.maxAmmo}`, desc: g.desc, cost: isFull ? null : packCost, customBtnText: isFull ? 'Максимум ✅' : `+3 шт за ${formatNum(packCost)} 🪙`, action: () => { gameState.gadgets.ammo[g.id] = Math.min(g.maxAmmo, ammo + 3); renderGadgetsHotbar(); } };
+        });
+      } else if (activeUpgradeTab === 'workers') {
+        items = [
+          { title: '🐥 Найняти Робітника', lvl: `Є: ${w.count}`, desc: 'Сам краде яйця та несе монети.', cost: Math.round(140 * Math.pow(1.38, w.count) * mult), action: () => { w.count++; syncWorkerEntities(); } },
+          { title: '⚡ Швидкість робітників', lvl: `Рів. ${w.speedLvl}`, desc: 'Швидші рейси робітників.', cost: Math.round(180 * Math.pow(1.5, w.speedLvl - 1) * mult), action: () => { w.speedLvl++; } },
+          { title: '🧺 Рюкзаки робітників', lvl: `Рів. ${w.capacityLvl}`, desc: '+4 яйця за рейс.', cost: Math.round(160 * Math.pow(1.48, w.capacityLvl - 1) * mult), action: () => { w.capacityLvl++; } }
+        ];
+      } else if (activeUpgradeTab === 'defense') {
+        items = [
+          { title: '🚧 Паркан', lvl: `${d.fenceLvl}/3`, desc: 'Захищає сейф-зону від лисиць.', cost: d.fenceLvl >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl) * mult), action: () => { d.fenceLvl++; } },
+          { title: '🦢 Сторожові Гуси', lvl: `${d.geeseCount}/6`, desc: 'Б’ють лисиць біля гнізда.', cost: d.geeseCount >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount) * mult), action: () => { d.geeseCount++; } },
+          { title: '🔫 Авто-Турель', lvl: `${d.turretLvl}/5`, desc: 'Стріляє по лисицях.', cost: d.turretLvl >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl) * mult), action: () => { d.turretLvl++; } }
+        ];
+      } else if (activeUpgradeTab === 'tech') {
+        if (!gameState.unlockedEvents.length) {
+          container.innerHTML = `<div class="item-card" style="text-align:center;padding:20px;"><div style="font-weight:900;color:#fbbf24;">Спец-вантажі ще в дорозі</div><div style="font-size:12px;color:#cbd5e1;">Збери 400 яєць або натисни кнопку в Налаштуваннях.</div></div>`;
+          return;
+        }
+        items = ROAD_EVENTS.filter(ev => gameState.unlockedEvents.includes(ev.id)).map(ev => {
+          const info = getCratePurchaseInfo(ev);
+          return { title: `${ev.icon} ${ev.name}`, lvl: info.canBuy ? 'Доступно' : 'Готово', desc: ev.desc, cost: info.canBuy ? info.cost : null, customBtnText: info.label, action: info.execute };
+        });
+      }
+
+      container.innerHTML = `<div class="cards-grid">` + items.map((it, idx) => {
+        const canAfford = it.cost !== null && gameState.coins >= it.cost;
+        const btnText = it.customBtnText || (it.cost === null ? 'Максимум ✅' : `Купити за ${formatNum(it.cost)} 🪙`);
+        return `
+          <div class="item-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:6px;">
+                <span style="font-weight:900;font-size:13px;color:#fff;">${it.title}</span>
+                <span style="font-size:10px;font-weight:800;color:#fbbf24;background:#090e1a;padding:2px 7px;border-radius:7px;">${it.lvl}</span>
+              </div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:5px;">${it.desc}</div>
+            </div>
+            <button class="btn ${it.cost === null ? 'btn-dark' : canAfford ? 'btn-gold' : 'btn-dark'}" style="width:100%;padding:8px;font-size:12px;" ${it.cost === null || !canAfford ? 'disabled' : ''} onclick="buyUpgradeItem(${idx})">${btnText}</button>
+          </div>
+        `;
+      }).join('') + `</div>`;
+      window._currentUpgradeItems = items;
+    }
+
+    function buyUpgradeItem(idx) {
+      const item = window._currentUpgradeItems && window._currentUpgradeItems[idx];
+      if (!item || item.cost === null || gameState.coins < item.cost) return;
+      gameState.coins -= item.cost; item.action(); AudioSys.sfxUpgrade();
+      renderUpgradesContent(); updateHUD(); saveCurrentGame(false);
+    }
+
+    function renderCrystalsShop() {
+      document.getElementById('modalCrystalsDisplay').textContent = formatNum(metaData.crystals);
+      document.getElementById('skinsGrid').innerHTML = SKINS.map(s => {
+        const unlocked = metaData.unlockedSkins.includes(s.id);
+        const selected = metaData.selectedSkin === s.id;
+        return `
+          <div class="item-card" style="border-color:${selected ? '#fbbf24' : 'var(--border)'};">
+            <div>
+              <div style="font-size:22px;">${s.icon}</div>
+              <div style="font-weight:900;font-size:13px;color:#fff;margin-top:3px;">${s.name}</div>
+              <div style="font-size:11px;color:#67e8f9;">${s.bonusText}</div>
+            </div>
+            <button class="btn ${selected ? 'btn-emerald' : unlocked ? 'btn-dark' : 'btn-cyan'}" style="width:100%;padding:8px;font-size:11px;" ${!unlocked && metaData.crystals < s.cost ? 'disabled' : ''} onclick="handleSkinClick('${s.id}')">
+              ${selected ? 'Одягнено ✅' : unlocked ? 'Одягнути' : `Купити (${s.cost} 💎)`}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const permList = [
+        { key: 'permSpeed', title: '⚡ Турбо-Гени (+15% Швидкість)', cost: 120, desc: 'Постійний бонус до швидкості.' },
+        { key: 'permCapacity', title: '🎒 Бездонний Дзьоб (+15 Місткість)', cost: 150, desc: '+15 яєць зі старту.' },
+        { key: 'permStartCoins', title: '🪙 Стартовий Капітал (1 200 🪙)', cost: 100, desc: 'Більше монет на старті.' },
+        { key: 'permDefense', title: '🛡️ Електро-Паркан зі старту', cost: 200, desc: 'Захист гнізда з початку.' }
+      ];
+      document.getElementById('permUpgradesGrid').innerHTML = permList.map(p => {
+        const owned = metaData.permUpgrades[p.key];
+        return `
+          <div class="item-card">
+            <div>
+              <div style="font-weight:900;font-size:12px;color:#fff;">${p.title}</div>
+              <div style="font-size:11px;color:#cbd5e1;margin-top:3px;">${p.desc}</div>
+            </div>
+            <button class="btn ${owned ? 'btn-emerald' : 'btn-cyan'}" style="width:100%;padding:8px;font-size:11px;" ${owned || metaData.crystals < p.cost ? 'disabled' : ''} onclick="buyPermUpgrade('${p.key}', ${p.cost})">
+              ${owned ? 'Активовано ✅' : `Купити (${p.cost} 💎)`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleSkinClick(skinId) {
+      const skin = SKINS.find(s => s.id === skinId);
+      if (!skin) return;
+      if (metaData.unlockedSkins.includes(skinId)) { metaData.selectedSkin = skinId; AudioSys.sfxUpgrade(); }
+      else if (metaData.crystals >= skin.cost) { metaData.crystals -= skin.cost; metaData.unlockedSkins.push(skinId); metaData.selectedSkin = skinId; AudioSys.sfxUpgrade(); }
+      saveMeta(); renderCrystalsShop();
+    }
+
+    function buyPermUpgrade(key, cost) {
+      if (metaData.permUpgrades[key] || metaData.crystals < cost) return;
+      metaData.crystals -= cost; metaData.permUpgrades[key] = true; AudioSys.sfxUpgrade();
+      saveMeta(); renderCrystalsShop();
+    }
+
+    function renderDonateShop() {
+      document.getElementById('donateGrid').innerHTML = `<div class="cards-grid">` + DONATE_PACKS.map(pk => `
+        <div class="item-card" style="border-color:var(--purple);">
+          <div>
+            <div style="font-size:24px;">${pk.icon}</div>
+            <div style="font-weight:900;font-size:14px;color:#fff;margin-top:3px;">${pk.title}</div>
+            <div style="font-size:11px;color:#e879f9;">${pk.desc}</div>
+          </div>
+          <button class="btn btn-purple" style="width:100%;padding:8px;font-size:12px;" onclick="claimDonatePack('${pk.id}')">Отримати (${pk.price})</button>
+        </div>
+      `).join('') + `</div>`;
+    }
+
+    function claimDonatePack(packId) {
+      const pk = DONATE_PACKS.find(p => p.id === packId);
+      if (!pk) return;
+      if (pk.crystals > 0) { metaData.crystals += pk.crystals; saveMeta(); }
+      if (gameState) { gameState.totalEggs += pk.eggs; gameState.coins += pk.coins; syncFarmersWithSecurityLevel(true); updateHUD(); saveCurrentGame(false); }
+      AudioSys.sfxCoin();
+      showToast(`👑 Отримано: ${pk.title}!`);
+    }
+
+    // ==================== MODALS, UTILS & LOOP ====================
+    function openModal(id) {
+      AudioSys.ensure();
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      if (id === 'upgradesModal') renderUpgradesContent();
+      if (id === 'crystalsModal') renderCrystalsShop();
+      if (id === 'donateModal') renderDonateShop();
+      if (id === 'settingsModal') {
+        document.getElementById('settingControlMode').value = metaData.settings.controlMode;
+        document.getElementById('settingSoundVol').value = metaData.settings.soundVol;
+        document.getElementById('soundVolLabel').textContent = metaData.settings.soundVol + '%';
+        document.getElementById('settingAssistant').checked = metaData.settings.assistant;
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function updateSettings() {
+      metaData.settings.controlMode = document.getElementById('settingControlMode').value;
+      metaData.settings.soundVol = Number(document.getElementById('settingSoundVol').value);
+      metaData.settings.assistant = document.getElementById('settingAssistant').checked;
+      document.getElementById('soundVolLabel').textContent = metaData.settings.soundVol + '%';
+      AudioSys.volume = metaData.settings.soundVol / 100;
+      saveMeta();
+      applyControlModeUI();
+      document.getElementById('roosterAssistant').classList.toggle('hidden', !(isChickenGameRunning && metaData.settings.assistant));
+    }
+
+    function setGameSpeed(spd) {
+      gameSpeed = spd;
+      [1, 2, 5].forEach(s => {
+        const b = document.getElementById('speedBtn_' + s);
+        if (b) b.className = s === spd ? 'btn btn-gold' : 'btn btn-dark';
+      });
+    }
+
+    function hideAssistant() { document.getElementById('roosterAssistant').classList.add('hidden'); }
+
+    function showToast(msg, accent = 'gold') {
+      const box = document.getElementById('toastBox');
+      const item = document.createElement('div');
+      item.className = 'toast-item';
+      if (accent === 'rose') item.style.borderLeftColor = '#f43f5e';
+      if (accent === 'cyan') item.style.borderLeftColor = '#22d3ee';
+      item.textContent = msg;
+      box.appendChild(item);
+      setTimeout(() => { if (item.parentNode) item.parentNode.removeChild(item); }, 3200);
+    }
+
+    function showConfirm(msg, onYes) {
+      document.getElementById('confirmMessage').textContent = msg;
+      confirmCallback = onYes;
+      openModal('customConfirmModal');
+    }
+
+    function resolveConfirm(res) {
+      closeModal('customConfirmModal');
+      if (res && typeof confirmCallback === 'function') confirmCallback();
+      confirmCallback = null;
+    }
+
+    function updateHUD() {
+      if (!gameState) return;
+      const stats = getHeroStats();
+      document.getElementById('hudTotalEggs').textContent = formatNum(gameState.totalEggs);
+      document.getElementById('hudEggProgress').style.width = Math.min(100, (gameState.totalEggs / 1000000) * 100) + '%';
+      document.getElementById('hudCarry').textContent = formatNum(gameState.hero.carry);
+      document.getElementById('hudMaxCarry').textContent = formatNum(stats.capacity);
+      document.getElementById('hudCoins').textContent = formatNum(gameState.coins);
+      document.getElementById('hudSecurityLvl').textContent = gameState.securityLevel || 1;
+      document.getElementById('hudCrystals').textContent = formatNum(metaData.crystals);
+    }
+
+    function updateMetaUI() {
+      const el = document.getElementById('menuCrystals');
+      if (el) el.textContent = formatNum(metaData.crystals);
+    }
+
+    function formatNum(n) { return Math.floor(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function normalizeAngle(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function resizeTheaterCanvas() {
+      const stage = document.getElementById('theaterStage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        gameCanvas.width = Math.floor(rect.width);
+        gameCanvas.height = Math.floor(rect.height);
+      }
+    }
+    window.addEventListener('resize', resizeTheaterCanvas);
+
+    let lastFrameTime = performance.now();
+    let autoSaveTimer = 0;
+
+    function mainLoop(now) {
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+
+      if (activeGameMode === 'chicken_ninja' && isChickenGameRunning) {
+        updateChickenSimulation(dt);
+        renderChickenWorld();
+        autoSaveTimer += dt;
+        if (autoSaveTimer >= 15) { autoSaveTimer = 0; saveCurrentGame(false); }
+      } else if (activeGameMode === 'ball_arena') {
+        updateBallArena(dt);
+        renderBallArena();
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    function bootHub() {
+      loadHubData();
+      loadMeta();
+      renderGamesCatalog();
+      updateDonateStatusUI();
+      updateMetaUI();
+      resizeTheaterCanvas();
+      lastFrameTime = performance.now();
+      requestAnimationFrame(mainLoop);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootHub);
+    } else {
+      bootHub();
+    }
+  </script>
+</body>
+</html>
