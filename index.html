@@ -314,18 +314,32 @@
     }
 
     /* Chicken Stealth UI inside Theater */
-    .ck-hud {
+    #topDock {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
+      top: 6px;
+      left: 6px;
+      right: 6px;
       z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .top-subrow {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .ck-hud {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       pointer-events: none;
+      width: 100%;
     }
     .ck-hud-group {
       display: flex;
@@ -410,13 +424,11 @@
     }
     #joystickZone {
       position: absolute;
-      bottom: 74px;
-      left: 14px;
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.58);
-      border: 2px solid rgba(255, 255, 255, 0.3);
+      bottom: 78px;
+      left: 12px;
+      width: 138px;
+      height: 138px;
+      background: rgba(15, 23, 42, 0.62);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -424,16 +436,14 @@
       touch-action: none;
     }
     #joystickKnob {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: 56px;
+      height: 56px;
       background: radial-gradient(circle at 35% 35%, #fde047, #f59e0b);
-      border: 2px solid #fff;
     }
     .touch-actions {
       position: absolute;
-      bottom: 74px;
-      right: 14px;
+      bottom: 82px;
+      right: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -461,11 +471,8 @@
       z-index: 24;
     }
     #roosterAssistant {
-      position: absolute;
-      top: 64px;
-      left: 10px;
-      z-index: 18;
-      max-width: 295px;
+      pointer-events: auto;
+      max-width: 255px;
       background: rgba(15, 23, 42, 0.95);
       border: 1.5px solid var(--gold);
       border-radius: 15px;
@@ -476,7 +483,7 @@
     }
     #alertBanner {
       position: absolute;
-      top: 62px;
+      top: 50%; transform: translate(-50%, -50%);
       left: 50%;
       transform: translateX(-50%);
       z-index: 25;
@@ -650,7 +657,71 @@
       font-size: 12px;
       font-family: monospace;
     }
+
+    /* === PIXEL-ART UI OVERRIDE === */
+    body, button, input, select, textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace !important;
+    }
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+    .btn, .nav-tab-btn, .tab-btn, .game-card, .panel-box, .stat-pill,
+    .gadget-slot, .touch-btn, .modal-card, .item-card, .slot-card,
+    .hero-banner, .game-thumb, .pill-badge, .field-input, .field-textarea, .field-select,
+    #roosterAssistant, #alertBanner, #gadgetsHotbar, .toast-item {
+      border-radius: 0px !important;
+    }
+    .btn, .nav-tab-btn, .tab-btn, .gadget-slot, .touch-btn {
+      border: 3px solid #000 !important;
+      box-shadow: 3px 3px 0 #000 !important;
+    }
+    .btn:active, .nav-tab-btn:active, .gadget-slot:active, .touch-btn:active {
+      transform: translate(2px, 2px) !important;
+      box-shadow: 1px 1px 0 #000 !important;
+    }
+    .game-card, .panel-box, .modal-card, .item-card, .slot-card, .hero-banner, .stat-pill {
+      border-width: 3px !important;
+      box-shadow: 4px 4px 0 #000 !important;
+    }
+    #joystickZone {
+      border-radius: 0px !important;
+      border: 3px solid #fde047 !important;
+      box-shadow: 4px 4px 0 #000 !important;
+    }
+    #joystickKnob {
+      border-radius: 0px !important;
+      border: 3px solid #000 !important;
+      box-shadow: 2px 2px 0 #000 !important;
+    }
+
+    #minimapBox {
+      margin-left: auto;
+      flex-shrink: 0;
+      background: rgba(9, 14, 26, 0.88);
+      border: 3px solid #fbbf24;
+      box-shadow: 3px 3px 0 #000;
+      padding: 3px;
+      pointer-events: none;
+    }
+    #minimapCanvas {
+      display: block;
+      width: 132px;
+      height: 88px;
+    }
+    @media (max-width: 640px) {
+      .stat-pill { padding: 3px 6px; gap: 4px; }
+      .stat-val { font-size: 10px; }
+      .stat-label { font-size: 8px; }
+      .ck-hud-group .btn { padding: 4px 7px !important; font-size: 10px !important; }
+      #roosterAssistant { max-width: 185px; padding: 5px 7px; font-size: 10px; }
+      #minimapCanvas { width: 98px; height: 66px; }
+      #gadgetsHotbar { bottom: 6px; max-width: 96vw; overflow-x: auto; }
+      #joystickZone { width: 126px; height: 126px; bottom: 72px; left: 8px; }
+      #joystickKnob { width: 50px; height: 50px; }
+      .touch-actions { bottom: 72px; right: 8px; }
+    }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
@@ -670,6 +741,7 @@
         <button id="hubTab_games" class="nav-tab-btn active" onclick="switchHubSection('games')">🎮 Усі ігри</button>
         <button id="hubTab_donate" class="nav-tab-btn" onclick="switchHubSection('donate')">💛 Підтримати / Донат</button>
         <button id="hubTab_add" class="nav-tab-btn" onclick="switchHubSection('add')">➕ Додати гру</button>
+        <button id="hubProfileBtn" class="nav-tab-btn" style="border-color:var(--cyan);color:#67e8f9;" onclick="openModal('profileAuthModal')">👤 Увійти (Google)</button>
       </nav>
     </div>
   </header>
@@ -707,31 +779,23 @@
     <!-- SECTION 2: DONATE & CARD LINK -->
     <section id="section_donate" class="hidden">
       <div class="panel-box" style="border-color:var(--gold);">
-        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:var(--gold);">💛 Підтримати проєкт та підключити твоє посилання на оплату</h2>
+        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:var(--gold);">💛 Підтримати проєкт (Monobank)</h2>
         <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;">
-          Встав сюди посилання на свою <strong>Монобанку</strong>, <strong>Donatello</strong> або іншу платіжну сторінку. Кнопка нижче відкриватиме його у новій вкладці, де гравці зможуть безпечно оплатити карткою або Apple Pay на стороні сервісу.
+          Підтримати розробку або придбати ігрові набори можна напряму через захищену сторінку Monobank (картка Visa/Mastercard, Apple Pay, Google Pay).
         </p>
 
-        <div style="margin-bottom:12px;">
-          <label class="field-label" for="donateUrlInput">Посилання для донатів (URL)</label>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <input id="donateUrlInput" type="url" class="field-input" style="flex:1;min-width:220px;"
-              placeholder="https://send.monobank.ua/jar/..." />
-            <button class="btn btn-emerald" style="padding:10px 16px;font-size:13px;" onclick="saveDonateUrl()">
-              💾 Зберегти посилання
-            </button>
-          </div>
-        </div>
-
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;">
-          <button class="btn btn-gold" style="padding:11px 18px;font-size:13px;" onclick="openExternalDonateLink()">
-            💳 Відкрити посилання для донату
+          <a href="https://send.monobank.ua/jar/763s6VyTFe" target="_blank" rel="noopener noreferrer"
+            class="btn btn-gold" style="padding:11px 18px;font-size:13px;text-decoration:none;">
+            💳 Відкрити Monobank
+          </a>
+          <button class="btn btn-cyan" style="padding:11px 16px;font-size:13px;" onclick="copyDonateUrl()">
+            📋 Копіювати посилання
           </button>
-          <span id="donateStatusText" style="font-size:12px;color:#cbd5e1;"></span>
         </div>
 
-        <div style="background:rgba(15,23,42,0.8);border:1px solid var(--border);border-radius:14px;padding:12px;font-size:12px;color:#94a3b8;line-height:1.45;">
-          <strong style="color:#fff;">Важливо:</strong> Ніколи не вписуй номер картки, термін дії чи CVV у код сайту або чат. Справжні карткові платежі проходять виключно на захищеній сторінці платіжного сервісу / банку. Усередині гри «Операція: Курка-Ніндзя» також доступний ігровий демо-магазин бонусів.
+        <div style="background:rgba(15,23,42,0.8);border:1px solid var(--border);padding:12px;font-size:12px;color:#94a3b8;line-height:1.45;">
+          <strong style="color:#fff;">Безпека:</strong> Усі платежі проходять на захищеній сторінці Monobank. Посилання закріплене в коді й не може бути змінене відвідувачами.
         </div>
       </div>
     </section>
@@ -824,7 +888,8 @@
       <canvas id="gameCanvas" class="hidden"></canvas>
 
       <!-- CHICKEN STEALTH OVERLAYS -->
-      <div id="ckHudTop" class="ck-hud hidden">
+      <div id="topDock">
+        <div id="ckHudTop" class="ck-hud hidden">
         <div class="ck-hud-group">
           <div class="stat-pill" style="border-color:#fbbf24;">
             <span style="font-size:16px;">🥚</span>
@@ -873,14 +938,13 @@
           <button class="btn btn-rose" style="padding:6px 10px;font-size:11px;" onclick="openUpgradesAtTab('gadgets')">💣 Пастки</button>
           <button class="btn btn-cyan" style="padding:6px 9px;font-size:11px;" onclick="openModal('crystalsModal')">💎 Скіни</button>
           <button class="btn btn-purple" style="padding:6px 9px;font-size:11px;" onclick="openModal('donateModal')">👑 Бонуси</button>
+          <button id="adminHudBtn" class="btn btn-rose hidden" style="padding:6px 8px;font-size:11px;" onclick="openModal('adminModal')" title="Панель Адміна">🛠️ АДМІН</button>
           <button class="btn btn-dark" style="padding:6px 8px;font-size:12px;" onclick="openModal('settingsModal')" title="Налаштування">⚙️</button>
           <button class="btn btn-emerald" style="padding:6px 8px;font-size:12px;" onclick="saveCurrentGame(true)" title="Зберегти">💾</button>
         </div>
       </div>
-
-      <div id="gadgetsHotbar" class="hidden"></div>
-
-      <div id="roosterAssistant" class="hidden">
+        <div class="top-subrow">
+          <div id="roosterAssistant" class="hidden">
         <div style="font-size:22px;background:#f59e0b;border-radius:11px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🐓</div>
         <div style="flex:1;min-width:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -892,8 +956,12 @@
           </div>
         </div>
       </div>
-
+          <div id="minimapBox" class="hidden"><canvas id="minimapCanvas" width="132" height="88"></canvas></div>
+        </div>
+      </div>
       <div id="alertBanner" class="hidden">⚠️ УВАГА! ЛИСИЦІ НАПАДАЮТЬ НА ГНІЗДО!</div>
+
+      <div id="gadgetsHotbar" class="hidden"></div>
 
       <div id="touchControls" class="hidden">
         <div id="joystickZone">
@@ -1072,6 +1140,10 @@
         </div>
       </div>
       <div class="modal-body scroll-box">
+        <div style="background:rgba(34,211,238,0.12);border:2px solid var(--cyan);padding:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:12px;color:#e2e8f0;">Купити кристали або підтримати гру через Monobank:</div>
+          <button class="btn btn-cyan" style="padding:7px 12px;font-size:11px;" onclick="openExternalDonateLink()">💳 Monobank (Кристали)</button>
+        </div>
         <div style="font-size:12px;font-weight:900;color:#fde047;text-transform:uppercase;margin-bottom:8px;">🎭 Скіни Курки</div>
         <div id="skinsGrid" class="cards-grid"></div>
         <div style="font-size:12px;font-weight:900;color:#67e8f9;text-transform:uppercase;margin:10px 0 8px;">⚡ Постійні Поліпшення</div>
@@ -1143,7 +1215,50 @@
         <button class="btn btn-cyan" style="padding:9px;font-size:12px;" onclick="triggerNextRoadEventManual()">
           🚚 Викликати вантажівку зі спец-технікою
         </button>
+
+        <div style="border-top:2px solid var(--border);padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:11px;font-weight:900;color:#67e8f9;">☁️ АВТОЗБЕРЕЖЕННЯ ТА БЕКАП ПРОФІЛЮ</div>
+          <div style="display:flex;gap:6px;">
+            <input id="profileEmailInput" type="email" class="field-input" style="flex:1;font-size:11px;" placeholder="Ваш Google email (профіль)..." />
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="saveProfileEmail()">OK</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-emerald" style="flex:1;padding:7px;font-size:11px;" onclick="exportSaveBackup()">📋 Копіювати бекап</button>
+            <button class="btn btn-gold" style="flex:1;padding:7px;font-size:11px;" onclick="importSaveBackupPrompt()">📥 Відновити</button>
+          </div>
+          <input id="importBackupInput" type="text" class="field-input hidden" style="font-size:10px;" placeholder="Вставте код бекапу та натисніть Enter..." onkeydown="if(event.key==='Enter')applyImportBackup()" />
+        </div>
+
+        <div style="border-top:2px solid var(--border);padding-top:10px;margin-top:4px;">
+          <label class="field-label" for="adminPromoInput">🔐 Секретний промокод розробника</label>
+          <div style="display:flex;gap:6px;">
+            <input id="adminPromoInput" type="text" class="field-input" style="flex:1;font-size:11px;" placeholder="Введіть секретний код..." />
+            <button class="btn btn-rose" style="padding:8px 12px;font-size:11px;" onclick="unlockAdminPanel()">OK</button>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminModal" class="overlay-backdrop hidden" style="z-index:80;">
+    <div class="modal-card" style="max-width:780px;border-color:var(--rose);">
+      <div class="modal-header">
+        <div style="font-size:15px;font-weight:900;color:#fb7185;">🛠️ ПАНЕЛЬ АДМІНА / ТЕСТ-ЛАБОРАТОРІЯ</div>
+        <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <div id="adminModalBody" class="modal-body scroll-box" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Profile / Google Account Modal -->
+  <div id="profileAuthModal" class="overlay-backdrop hidden" style="z-index:82;">
+    <div class="modal-card" style="max-width:440px;border-color:var(--cyan);">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#e2e8f0;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;color:#4285f4;font-weight:900;">G</span> Вхід через акаунт Google</div>
+        <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('profileAuthModal')">✕</button>
+      </div>
+      <div id="profileAuthBody" class="modal-body scroll-box" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
   </div>
 
@@ -1163,7 +1278,141 @@
     </div>
   </div>
 
+  <!-- Donate Link Fallback Modal -->
+  <div id="donateLinkModal" class="overlay-backdrop hidden" style="z-index:90;">
+    <div class="modal-card" style="max-width:420px;border-color:var(--gold);">
+      <div class="modal-header">
+        <div style="font-size:15px;font-weight:900;color:var(--gold);">💳 Посилання на оплату (Monobank)</div>
+        <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('donateLinkModal')">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
+        <p style="margin:0;font-size:12px;color:#cbd5e1;line-height:1.45;">
+          Натисніть кнопку нижче, щоб відкрити банку Monobank у браузері, або скопіюйте посилання:
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a id="donateModalAnchor" href="https://send.monobank.ua/jar/763s6VyTFe" target="_blank" rel="noopener noreferrer"
+            class="btn btn-gold" style="flex:1;padding:10px 12px;font-size:12px;text-decoration:none;">
+            🚀 Відкрити Monobank
+          </a>
+          <button class="btn btn-cyan" style="padding:10px 12px;font-size:12px;" onclick="copyDonateUrl()">
+            📋 Копіювати
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // ==================== PIXEL SPRITE ENGINE ====================
+    const PX_PAL = {
+      K: '#090e1a', W: '#ffffff', G: '#94a3b8', D: '#475569',
+      O: '#f97316', R: '#ef4444', Y: '#fbbf24', B: '#2563eb',
+      C: '#22d3ee', E: '#10b981', F: '#15803d', M: '#92400e',
+      L: '#fef08a', P: '#c084fc', S: '#cbd5e1', N: '#1e3a8a'
+    };
+    const PX_MAT = {
+      chicken: [
+        '...RRRR...','..RRRRRR..','..WWWWWW..','.WWKWWKWW.','.WWWWYYWW.',
+        '.WWWWWWWW.','WWWWWWWWWW','..WWWWWW..','..YY..YY..','.YY....YY.'
+      ],
+      worker: [
+        '...YYYY...','..YYYYYY..','.YYKYYKYY.','..YYYYOO..','.YYYYYYYY.',
+        '..YYYYYY..','...YY.YY..','..YY...YY.','..........','..........'
+      ],
+      guard: [
+        '..NNNNNN..','.NNNNNNNN.','.NNYYYYNN.','..SSSSSS..','..SKSSKS..',
+        '..SSSSSS..','.BBBBBBBB.','.BBYBBYBB.','..NNNNNN..','..KK..KK..'
+      ],
+      guard_chase: [
+        '..RRRRRR..','.RRRRRRRR.','.RRYYYYRR.','..SSSSSS..','..SKSSKS..',
+        '..SSSSSS..','.RRRRRRRR.','.RRYBBRRR.','..KKKKKK..','..KK..KK..'
+      ],
+      dog: [
+        '..........','.MM....MM.','.MMMMMMMM.','MMKMMMMKMM','.MMMMKKMM.',
+        '.MMMMMMMMM','..MM..MM..','..MM..MM..','..........','..........'
+      ],
+      fox: [
+        '.OO....OO.','.OOOOOOOO.','OOWKOOWKOO','OOOOOOOKOO','.OOOOOOOO.',
+        '..OOOOOOWW','.OOOOOOOOW','..OO..OO..','..KK..KK..','..........'
+      ],
+      egg: [
+        '...WWWW...','..WWLLWW..','.WWLLLLWW.','.WWLLLLWW.','.WWLLLLWW.',
+        '..WWWWWW..','...WWWW...','..........','..........','..........'
+      ],
+      egg_gold: [
+        '...YYYY...','..YYLLYY..','.YYLLLLYY.','.YYLLLLYY.','.YYLLLLYY.',
+        '..YYYYYY..','...YYYY...','..........','..........','..........'
+      ],
+      nest: [
+        '..........','..YY..YY..','.YYYYYYYY.','MMYYYYYYMM','MMMMMMMMMM',
+        '.MMMMMMMM.','..MMMMMM..','..........','..........','..........'
+      ],
+      bush: [
+        '...EEEE...','.EEEEEEEE.','EEFFEEEEFE','EEEEEEEEEE','FEFFEEEEEF',
+        '.FFFFFFFF.','..FFFFFF..','..........','..........','..........'
+      ],
+      crate: [
+        '.MMMMMMMM.','MYYYYYYYYM','MYMMMMMMYM','MYMYYYYMYM','MYMYYYYMYM',
+        'MYMMMMMMYM','MYYYYYYYYM','.MMMMMMMM.','..........','..........'
+      ],
+      trap_oil: [
+        '..........','..YYYYYY..','.YYYYYYYY.','YYYYYYYYYY','.YYYYYYYY.',
+        '..YYYYYY..','..........','..........','..........','..........'
+      ],
+      trap_alarm: [
+        '.YY....YY.','..RRRRRR..','.RRRRRRRR.','RRWWKKWWRR','RRWWKKWWRR',
+        '.RRRRRRRR.','..KK..KK..','..........','..........','..........'
+      ],
+      trap_popcorn: [
+        '..WWWWWW..','.WWYYYYWW.','RRRRRRRRRR','RWWWRRWWWR','RRRRRRRRRR',
+        'RWWWRRWWWR','.RRRRRRRR.','..........','..........','..........'
+      ],
+      trap_elec: [
+        '...CCCC...','..CCLLCC..','.CCLLLLCC.','.CCLLLLCC.','..CCCCCC..',
+        '...CCCC...','..........','..........','..........','..........'
+      ],
+      truck: [
+        '.BBBBBBBBBBBBBBB..','.BBBBBBBBBBBBBBBB.','.BBWWWWBBBBBBBBBB.',
+        '.BBBBBBBBBBBBBBBB.','.CCCCCCCCCCCCCCCC.','..KKK........KKK..','..KKK........KKK..'
+      ],
+      ball_target: [
+        '..YYYYYY..','.YYYYYYYY.','YYKKYYKKYY','YYYYYYYYYY','YYKYYYYKYY',
+        '.YYKKKKYY.','..YYYYYY..','..........','..........','..........'
+      ],
+      ball_bumper: [
+        '..CCCCCC..','.CCCCCCCC.','CCWWWWWWCC','CCWCCCCWCC','CCWCCCCWCC',
+        'CCWWWWWWCC','.CCCCCCCC.','..CCCCCC..','..........','..........'
+      ],
+      ball: [
+        '..WWWWWW..','.WWYYYYWW.','WWYYYYYYWW','WWYYYYYYWW','.WWYYYYWW.',
+        '..WWWWWW..','..........','..........','..........','..........'
+      ]
+    };
+    const pxCache = {};
+    function getPxSprite(name, overrideW, overrideR) {
+      const key = name + '_' + (overrideW || '') + '_' + (overrideR || '');
+      if (pxCache[key]) return pxCache[key];
+      const mat = PX_MAT[name] || PX_MAT.egg;
+      const h = mat.length, w = mat[0].length;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const cx = c.getContext('2d');
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const ch = mat[y][x];
+        if (ch === '.') continue;
+        let col = PX_PAL[ch];
+        if (overrideW && ch === 'W') col = overrideW;
+        if (overrideR && ch === 'R') col = overrideR;
+        if (col) { cx.fillStyle = col; cx.fillRect(x, y, 1, 1); }
+      }
+      pxCache[key] = c; return c;
+    }
+    function drawPx(tctx, name, x, y, w, h, ow, or) {
+      const sp = getPxSprite(name, ow, or);
+      tctx.save(); tctx.imageSmoothingEnabled = false;
+      tctx.drawImage(sp, Math.round(x - w / 2), Math.round(y - (h || w) / 2), Math.round(w), Math.round(h || w));
+      tctx.restore();
+    }
+
     // ==================== DIAGNOSTICS ====================
     window.onerror = function (msg, url, line) {
       const box = document.getElementById('errorDiag');
@@ -1305,7 +1554,8 @@
     ];
 
     let hubGames = [];
-    let donateUrl = '';
+    const DEFAULT_DONATE_URL = 'https://send.monobank.ua/jar/763s6VyTFe';
+    let donateUrl = DEFAULT_DONATE_URL;
     let activeGameMode = null; // 'chicken_ninja' | 'ball_arena' | 'url'
 
     function loadHubData() {
@@ -1319,7 +1569,7 @@
       if (!hubGames.length) hubGames = JSON.parse(JSON.stringify(DEFAULT_GAMES));
 
       const savedUrl = safeStorage.getItem(HUB_DONATE_KEY);
-      if (savedUrl !== null) donateUrl = savedUrl;
+      if (savedUrl !== null && savedUrl.trim() !== '') donateUrl = savedUrl; else donateUrl = DEFAULT_DONATE_URL;
     }
 
     function saveHubCatalog() {
@@ -1333,45 +1583,47 @@
         if (secEl) secEl.classList.toggle('hidden', id !== sec);
         if (btnEl) btnEl.classList.toggle('active', id === sec);
       });
-      if (sec === 'donate') {
-        document.getElementById('donateUrlInput').value = donateUrl;
-        updateDonateStatusUI();
-      }
+
     }
 
-    function saveDonateUrl() {
-      const val = document.getElementById('donateUrlInput').value.trim();
-      if (val && !/^https?:\/\//i.test(val)) {
-        showToast('Посилання має починатися з https:// або http://', 'rose');
-        return;
-      }
-      donateUrl = val;
-      safeStorage.setItem(HUB_DONATE_KEY, donateUrl);
-      updateDonateStatusUI();
-      AudioSys.sfxUpgrade();
-      showToast('💛 Посилання для донатів збережено!');
-    }
 
-    function updateDonateStatusUI() {
-      const el = document.getElementById('donateStatusText');
-      if (!el) return;
-      if (donateUrl) {
-        el.innerHTML = `Активне посилання: <span style="color:#fde047;font-weight:700;">${escapeHtml(donateUrl)}</span>`;
-      } else {
-        el.textContent = 'Посилання ще не вказано — встав адресу Монобанки або Donatello вище.';
-      }
-    }
 
     function openExternalDonateLink() {
-      if (!donateUrl) {
-        switchHubSection('donate');
-        showToast('Спочатку вкажи своє посилання для донату у вкладці «Підтримати / Донат»!', 'rose');
-        return;
-      }
+      const targetUrl = (donateUrl && donateUrl.trim()) ? donateUrl.trim() : DEFAULT_DONATE_URL;
+      document.getElementById('donateModalAnchor').href = targetUrl;
+      let opened = false;
       try {
-        window.open(donateUrl, '_blank', 'noopener,noreferrer');
+        const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        if (win) opened = true;
+      } catch (e) {}
+      if (!opened) {
+        openModal('donateLinkModal');
+      }
+    }
+
+    function copyDonateUrl() {
+      const val = DEFAULT_DONATE_URL;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => {
+          showToast('📋 Посилання скопійовано!');
+        }).catch(() => {
+          fallbackCopy(val);
+        });
+      } else {
+        fallbackCopy(val);
+      }
+    }
+
+    function fallbackCopy(val) {
+      try {
+        const tmp = document.createElement('textarea');
+        tmp.value = val; tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+        document.body.appendChild(tmp); tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast('📋 Посилання скопійовано!');
       } catch (e) {
-        window.location.href = donateUrl;
+        showToast('Не вдалося скопіювати.', 'rose');
       }
     }
 
@@ -1479,6 +1731,12 @@
     // ==================== GAME THEATER LAUNCHER ====================
     function launchGame(gameId) {
       AudioSys.ensure();
+      if (!currentProfile || !currentProfile.email) {
+        pendingLaunchGameId = gameId;
+        showToast('🔐 Спочатку увійдіть у Google-профіль у меню!', 'cyan');
+        openModal('profileAuthModal');
+        return;
+      }
       const game = hubGames.find(g => g.id === gameId);
       if (!game || game.mode === 'coming_soon') return;
 
@@ -1545,7 +1803,7 @@
     }
 
     function hideChickenLiveOverlays() {
-      ['gadgetsHotbar', 'touchControls', 'roosterAssistant', 'alertBanner', 'contextPrompt'].forEach(id => {
+      ['gadgetsHotbar', 'touchControls', 'roosterAssistant', 'alertBanner', 'contextPrompt', 'minimapBox'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -1734,44 +1992,41 @@
     function renderBallArena() {
       const cw = gameCanvas.width;
       const ch = gameCanvas.height;
+      ctx.imageSmoothingEnabled = false;
       ctx.fillStyle = '#071022';
       ctx.fillRect(0, 0, cw, ch);
 
-      // Arena border
+      // Pixel grid floor
+      ctx.fillStyle = '#0b1830';
+      for (let gx = 8; gx < cw - 8; gx += 32) {
+        for (let gy = 56; gy < ch - 12; gy += 32) {
+          if (((gx + gy) / 32) % 2 === 0) ctx.fillRect(gx, gy, 32, 32);
+        }
+      }
+
       ctx.strokeStyle = '#1e3a8a';
       ctx.lineWidth = 4;
       ctx.strokeRect(8, 56, cw - 16, ch - 68);
 
-      // Targets
       for (const tg of ballArena.targets) {
-        ctx.fillStyle = tg.hp > 1 ? '#f97316' : '#fbbf24';
-        ctx.beginPath(); ctx.arc(tg.x, tg.y, tg.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = '#090e1a';
-        ctx.font = '900 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(tg.hp > 1 ? 'x' + tg.hp : '🎯', tg.x, tg.y + 4);
+        drawPx(ctx, 'ball_target', tg.x, tg.y, tg.r * 2.2, tg.r * 2.2, null, tg.hp > 1 ? '#f97316' : null);
+        if (tg.hp > 1) {
+          ctx.fillStyle = '#090e1a'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('x' + tg.hp, tg.x, tg.y + 4);
+        }
       }
 
-      // Bumpers
       for (const bmp of ballArena.bumpers) {
-        ctx.fillStyle = '#0891b2';
-        ctx.beginPath(); ctx.arc(bmp.x, bmp.y, bmp.r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#67e8f9';
-        ctx.lineWidth = 3;
-        ctx.stroke();
+        drawPx(ctx, 'ball_bumper', bmp.x, bmp.y, bmp.r * 2.2, bmp.r * 2.2);
       }
 
-      // Aim line when dragging
       const b = ballArena.ball;
       if (!b.moving && ballArena.aimStart && ballArena.aimCurr) {
         const dx = ballArena.aimStart.x - ballArena.aimCurr.x;
         const dy = ballArena.aimStart.y - ballArena.aimCurr.y;
         ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([7, 7]);
+        ctx.lineWidth = 4;
+        ctx.setLineDash([8, 8]);
         ctx.beginPath();
         ctx.moveTo(b.x, b.y);
         ctx.lineTo(b.x + dx * 1.4, b.y + dy * 1.4);
@@ -1779,16 +2034,11 @@
         ctx.setLineDash([]);
       }
 
-      // Ball
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      drawPx(ctx, 'ball', b.x, b.y, b.r * 2.4, b.r * 2.4);
 
       if (!b.moving && !ballArena.aimStart) {
         ctx.fillStyle = '#94a3b8';
-        ctx.font = '700 13px sans-serif';
+        ctx.font = 'bold 12px monospace';
         ctx.textAlign = 'center';
         ctx.fillText('Потягни і відпусти пальцем або мишкою, щоб запустити м’яч', cw / 2, ch - 26);
       }
@@ -1861,10 +2111,10 @@
 
     // ==================== CHICKEN STEALTH GAME (GAME #1) ====================
     const DIFFICULTIES = {
-      easy:      { label: 'Легка',     farmerSpeed: 88,  farmerViewDist: 175, foxInterval: 95, priceMult: 0.85, crystalsReward: 50 },
-      medium:    { label: 'Нормальна', farmerSpeed: 112, farmerViewDist: 205, foxInterval: 70, priceMult: 1.0,  crystalsReward: 150 },
-      hard:      { label: 'Хардкор',   farmerSpeed: 136, farmerViewDist: 235, foxInterval: 50, priceMult: 1.2,  crystalsReward: 400 },
-      nightmare: { label: 'Кошмар',    farmerSpeed: 162, farmerViewDist: 265, foxInterval: 36, priceMult: 1.45, crystalsReward: 1000 }
+      easy:      { label: 'Легка',     farmerSpeed: 64,  farmerViewDist: 135, foxInterval: 95, priceMult: 0.85, crystalsReward: 50 },
+      medium:    { label: 'Нормальна', farmerSpeed: 82,  farmerViewDist: 160, foxInterval: 70, priceMult: 1.0,  crystalsReward: 150 },
+      hard:      { label: 'Хардкор',   farmerSpeed: 102, farmerViewDist: 185, foxInterval: 50, priceMult: 1.2,  crystalsReward: 400 },
+      nightmare: { label: 'Кошмар',    farmerSpeed: 124, farmerViewDist: 210, foxInterval: 36, priceMult: 1.45, crystalsReward: 1000 }
     };
 
     const SKINS = [
@@ -1892,14 +2142,41 @@
     ];
 
     const DONATE_PACKS = [
-      { id: 'pack_starter',  icon: '🥚', title: 'Стартовий Кошик', desc: '+2 500 Яєць та +3 000 Монет', price: 'Ігровий набір', eggs: 2500,   coins: 3000,   crystals: 0 },
-      { id: 'pack_farmer',   icon: '🚜', title: 'Скриня Фермера',  desc: '+25 000 Яєць + 30 000 Монет + 25 💎', price: 'Ігровий набір', eggs: 25000,  coins: 30000,  crystals: 25 },
-      { id: 'pack_tycoon',   icon: '💰', title: 'Курячий Магнат',  desc: '+150 000 Яєць + 200 000 Монет + 100 💎', price: 'Ігровий набір', eggs: 150000, coins: 200000, crystals: 100 },
-      { id: 'pack_crystals', icon: '💎', title: 'Мішок Кристалів', desc: '+500 Кристалів для скінів і бустів', price: 'Ігровий набір', eggs: 0,      coins: 0,      crystals: 500 }
+      { id: 'pack_starter',  code: 'START100',   icon: '🥚', title: 'Стартовий Кошик', desc: '+2 500 Яєць та +3 000 Монет', price: '29 ₴', eggs: 2500,   coins: 3000,   crystals: 0 },
+      { id: 'pack_farmer',   code: 'FARMER200',  icon: '🚜', title: 'Скриня Фермера',  desc: '+25 000 Яєць + 30 000 Монет + 25 💎', price: '59 ₴', eggs: 25000,  coins: 30000,  crystals: 25 },
+      { id: 'pack_tycoon',   code: 'TYCOON300',  icon: '💰', title: 'Курячий Магнат',  desc: '+150 000 Яєць + 200 000 Монет + 100 💎', price: '119 ₴', eggs: 150000, coins: 200000, crystals: 100 },
+      { id: 'pack_crystals', code: 'CRYSTAL500', icon: '💎', title: 'Мішок Кристалів', desc: '+500 Кристалів для скінів і бустів', price: '79 ₴', eggs: 0,      coins: 0,      crystals: 500 }
     ];
 
-    const META_KEY = 'chicken_heist_meta_v2';
-    const SLOT_KEY_PREFIX = 'chicken_heist_slot_v2_';
+    const firebaseConfig = {
+      apiKey: "AIzaSyBrQURCYWkXsiW1-OI5DsprEtD6tipMsIM",
+      authDomain: "chiken-hun.firebaseapp.com",
+      projectId: "chiken-hun",
+      storageBucket: "chiken-hun.firebasestorage.app",
+      messagingSenderId: "471085180432",
+      appId: "1:471085180432:web:9d9b41f9cfe2f5a7d18c95",
+      measurementId: "G-RPRN78277C"
+    };
+    let fbAuth = null, fbDb = null;
+    try {
+      if (window.firebase) {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+      }
+    } catch (e) {}
+    const GOOGLE_CLIENT_ID = ''; // Вставте ваш Google OAuth Client ID для справжнього Google Sign-In на GitHub Pages
+    const PROFILE_KEY = 'kurka_hub_active_profile_v1';
+    const PROFILES_LIST_KEY = 'kurka_hub_profiles_list_v1';
+    let savedProfilesList = [];
+    let currentProfile = null; // { email, name }
+
+    function getProfileTag() {
+      if (!currentProfile || !currentProfile.email) return 'guest';
+      return currentProfile.email.toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
+    function getMetaKey() { return 'chicken_heist_meta_v2_' + getProfileTag(); }
+    function getSlotKey(idx) { return 'chicken_heist_slot_v2_' + getProfileTag() + '_' + idx; }
 
     let metaData = {
       crystals: 0,
@@ -1911,7 +2188,7 @@
 
     function loadMeta() {
       try {
-        const raw = safeStorage.getItem(META_KEY);
+        const raw = safeStorage.getItem(getMetaKey());
         if (raw) {
           const parsed = JSON.parse(raw);
           metaData = Object.assign({}, metaData, parsed);
@@ -1923,8 +2200,9 @@
     }
 
     function saveMeta() {
-      safeStorage.setItem(META_KEY, JSON.stringify(metaData));
+      safeStorage.setItem(getMetaKey(), JSON.stringify(metaData));
       updateMetaUI();
+      scheduleCloudSync();
     }
 
     function createDefaultGameState(slotIndex, difficulty) {
@@ -1997,8 +2275,8 @@
     }
 
     function getTargetFarmerCount(secLvl, difficulty) {
-      const base = difficulty === 'easy' ? 3 : difficulty === 'medium' ? 4 : difficulty === 'hard' ? 5 : 6;
-      return base + (secLvl - 1) * 2;
+      const base = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 3 : difficulty === 'hard' ? 4 : 5;
+      return base + (secLvl - 1);
     }
 
     function spawnSingleFarmer(index, secLvl) {
@@ -2018,7 +2296,7 @@
         wpIndex: (index + 1) % route.length,
         baseSpeed: diff.farmerSpeed * speedScale * (isEliteGuard ? 1.12 : 1.0),
         viewDist: diff.farmerViewDist * viewScale,
-        viewAngle: isEliteGuard ? Math.PI / 3.0 : Math.PI / 3.4,
+        viewAngle: isEliteGuard ? Math.PI / 3.6 : Math.PI / 4.2,
         chasing: false,
         chaseTimer: 0,
         hasDog,
@@ -2097,14 +2375,24 @@
       runtime.bushes = [
         { x: 670, y: 300, r: 44 }, { x: 850, y: 520, r: 48 }, { x: 1220, y: 420, r: 52 },
         { x: 1700, y: 480, r: 46 }, { x: 2150, y: 550, r: 50 }, { x: 780, y: 1020, r: 46 },
-        { x: 1320, y: 1040, r: 54 }, { x: 1820, y: 1020, r: 48 }, { x: 1280, y: 1380, r: 50 }
+        { x: 1320, y: 1040, r: 54 }, { x: 1820, y: 1020, r: 48 }, { x: 1280, y: 1380, r: 50 },
+        { x: 1060, y: 620, r: 46 }, { x: 1620, y: 1000, r: 46 }
       ];
+      runtime.haystacks = [
+        { x: 1180, y: 240, w: 56, h: 40 }, { x: 1740, y: 270, w: 60, h: 42 },
+        { x: 1220, y: 1220, w: 58, h: 40 }, { x: 1840, y: 1250, w: 60, h: 42 }
+      ];
+      runtime.river = { x: 1360, w: 72, bridges: [ { y: 260, h: 90 }, { y: 760, h: 130 }, { y: 1180, h: 90 } ] };
 
       for (let i = 0; i < 65; i++) spawnFarmEgg();
       gameState.securityLevel = computeDesiredSecurityLevel(gameState.totalEggs);
       syncFarmersWithSecurityLevel(false);
       syncWorkerEntities();
     }
+
+    const ADMIN_SECRET_CODE = 'KURKA-DEV-9X4M-2026-OMEGA-Z7Q';
+    let adminUnlocked = false;
+    const adminCheats = { invisible: false, superSpeed: false, megaMagnet: false, infCarry: false };
 
     function getHeroStats() {
       const h = gameState.hero;
@@ -2126,6 +2414,10 @@
       if (h.hasMutagen) eggMult *= 3;
 
       let magnetRadius = 28 + (h.magnetLvl - 1) * 16 + (h.hasRoboArm ? 38 : 0);
+      if (adminCheats.superSpeed) speed *= 3;
+      if (adminCheats.infCarry) capacity = 999999;
+      if (adminCheats.invisible) stealthMult = 0;
+      if (adminCheats.megaMagnet) magnetRadius = 900;
       return { speed, capacity, stealthMult, eggMult, magnetRadius };
     }
 
@@ -2156,7 +2448,7 @@
       for (let i = 1; i <= 3; i++) {
         let data = null;
         try {
-          const raw = safeStorage.getItem(SLOT_KEY_PREFIX + i);
+          const raw = safeStorage.getItem(getSlotKey(i));
           if (raw) data = JSON.parse(raw);
         } catch (e) {}
 
@@ -2210,7 +2502,7 @@
     function loadGameSlot(slotIndex) {
       AudioSys.ensure();
       try {
-        const raw = safeStorage.getItem(SLOT_KEY_PREFIX + slotIndex);
+        const raw = safeStorage.getItem(getSlotKey(slotIndex));
         if (!raw) return;
         const loaded = JSON.parse(raw);
         const def = createDefaultGameState(slotIndex, loaded.difficulty || 'medium');
@@ -2228,7 +2520,7 @@
 
     function deleteSaveSlot(slotIndex) {
       showConfirm(`Видалити збереження у Слоті #${slotIndex}?`, () => {
-        safeStorage.removeItem(SLOT_KEY_PREFIX + slotIndex);
+        safeStorage.removeItem(getSlotKey(slotIndex));
         renderSaveSlots();
         showToast(`Слот #${slotIndex} очищено.`);
       });
@@ -2236,7 +2528,8 @@
 
     function saveCurrentGame(notify = false) {
       if (!gameState) return;
-      safeStorage.setItem(SLOT_KEY_PREFIX + gameState.slotIndex, JSON.stringify(gameState));
+      safeStorage.setItem(getSlotKey(gameState.slotIndex), JSON.stringify(gameState));
+      scheduleCloudSync();
       if (notify) {
         AudioSys.sfxUpgrade();
         showToast(`💾 Збережено у Слот #${gameState.slotIndex}!`);
@@ -2246,6 +2539,7 @@
     function startChickenSession(isNew) {
       document.getElementById('ckSlotSelectScreen').classList.add('hidden');
       document.getElementById('ckHudTop').classList.remove('hidden');
+      document.getElementById('minimapBox').classList.remove('hidden');
       isChickenGameRunning = true;
       initWorldEntities();
       applyControlModeUI();
@@ -2323,42 +2617,32 @@
       const c = document.getElementById('cutsceneCanvas');
       const rect = c.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        c.width = rect.width;
-        c.height = rect.height;
+        c.width = Math.max(160, Math.floor(rect.width / 3));
+        c.height = Math.max(70, Math.floor(rect.height / 3));
       }
       const cctx = c.getContext('2d');
-      const w = c.width;
-      const h = c.height;
+      cctx.imageSmoothingEnabled = false;
+      const w = c.width, h = c.height;
       const t = performance.now() / 1000;
       const slide = cutsceneSlides[cutsceneIdx] || { scene: 'prologue1' };
 
-      cctx.fillStyle = '#090e1a';
-      cctx.fillRect(0, 0, w, h);
-      cctx.fillStyle = '#14532d';
-      cctx.fillRect(0, h * 0.68, w, h * 0.32);
+      cctx.fillStyle = '#090e1a'; cctx.fillRect(0, 0, w, h);
+      cctx.fillStyle = '#14532d'; cctx.fillRect(0, Math.floor(h * 0.68), w, Math.ceil(h * 0.32));
 
       if (slide.scene === 'prologue1') {
-        cctx.fillStyle = '#92400e';
-        cctx.beginPath(); cctx.ellipse(w * 0.3, h * 0.68, 52, 20, 0, 0, Math.PI * 2); cctx.fill();
-        cctx.fillStyle = '#fff';
-        cctx.beginPath(); cctx.arc(w * 0.3, h * 0.54 + Math.sin(t * 4) * 3, 18, 0, Math.PI * 2); cctx.fill();
+        drawPx(cctx, 'nest', w * 0.3, h * 0.68, 28, 22);
+        drawPx(cctx, 'chicken', w * 0.3, h * 0.54 + Math.sin(t * 4) * 2, 20, 20);
       } else if (slide.scene === 'prologue2') {
-        const fx = w * 0.45 + ((t * 95) % (w * 0.5));
-        cctx.fillStyle = '#2563eb';
-        cctx.beginPath(); cctx.arc(fx, h * 0.56, 18, 0, Math.PI * 2); cctx.fill();
-        cctx.fillStyle = '#fff';
-        cctx.beginPath(); cctx.arc(w * 0.22, h * 0.56 + Math.abs(Math.sin(t * 8)) * -8, 18, 0, Math.PI * 2); cctx.fill();
+        const fx = w * 0.45 + ((t * 35) % (w * 0.5));
+        drawPx(cctx, 'guard', fx, h * 0.56, 20, 20);
+        drawPx(cctx, 'chicken', w * 0.22, h * 0.56 + Math.abs(Math.sin(t * 8)) * -4, 20, 20);
       } else if (slide.scene === 'truck') {
-        cctx.fillStyle = '#334155';
-        cctx.fillRect(0, h * 0.62, w, h * 0.26);
-        const tx = ((t * 180) % (w + 200)) - 120;
-        cctx.fillStyle = '#2563eb';
-        cctx.fillRect(tx, h * 0.44, 120, 50);
-        cctx.fillStyle = '#d97706';
-        cctx.fillRect(w * 0.48, h * 0.66, 32, 32);
+        cctx.fillStyle = '#334155'; cctx.fillRect(0, Math.floor(h * 0.62), w, Math.ceil(h * 0.26));
+        const tx = ((t * 70) % (w + 80)) - 40;
+        drawPx(cctx, 'truck', tx, h * 0.54, 48, 24);
+        drawPx(cctx, 'crate', w * 0.5, h * 0.72, 16, 16);
       } else {
-        cctx.fillStyle = '#f97316';
-        cctx.beginPath(); cctx.arc(w * 0.5, h * 0.52, 26 + Math.sin(t * 8) * 3, 0, Math.PI * 2); cctx.fill();
+        drawPx(cctx, 'fox', w * 0.5, h * 0.52 + Math.sin(t * 8) * 2, 24, 24);
       }
 
       cutsceneAnimId = requestAnimationFrame(animateCutsceneCanvas);
@@ -2608,9 +2892,28 @@
       }
     }
 
+    let heroFoxAttackCd = 0;
+    let foxWarningShown = false;
+
     function updateFoxes(dt) {
       gameState.nextFoxTimer -= dt;
+      const banner = document.getElementById('alertBanner');
+
+      if (gameState.nextFoxTimer <= 20 && gameState.nextFoxTimer > 0) {
+        if (!foxWarningShown) {
+          foxWarningShown = true;
+          AudioSys.sfxAlert();
+          showToast('⚠️ Через 20 секунд атака лисиць на гніздо!', 'rose');
+        }
+        if (banner) {
+          banner.style.background = 'rgba(217, 119, 6, 0.95)';
+          banner.textContent = `⚠️ АТАКА ЛИСИЦЬ ЧЕРЕЗ ${Math.ceil(gameState.nextFoxTimer)}с!`;
+          banner.classList.remove('hidden');
+        }
+      }
+
       if (gameState.nextFoxTimer <= 0) {
+        foxWarningShown = false;
         gameState.nextFoxTimer = DIFFICULTIES[gameState.difficulty].foxInterval;
         const count = gameState.difficulty === 'nightmare' ? 3 : gameState.difficulty === 'hard' ? 2 : 1;
         for (let i = 0; i < count; i++) {
@@ -2618,8 +2921,35 @@
           runtime.foxes.push({ x: 680 + Math.random() * 140, y: 120 + Math.random() * 480, hp, maxHp: hp, speed: 78 });
         }
         AudioSys.sfxAlert();
-        document.getElementById('alertBanner').classList.remove('hidden');
-        setTimeout(() => document.getElementById('alertBanner').classList.add('hidden'), 4000);
+        if (banner) {
+          banner.style.background = 'rgba(225, 29, 72, 0.95)';
+          banner.textContent = '⚠️ УВАГА! ЛИСИЦІ НАПАДАЮТЬ НА ГНІЗДО!';
+          banner.classList.remove('hidden');
+          setTimeout(() => {
+            if (gameState && gameState.nextFoxTimer > 20) banner.classList.add('hidden');
+          }, 4000);
+        }
+      }
+
+      // Hero auto-attack foxes within 2 meters (~85px radius)
+      heroFoxAttackCd = Math.max(0, heroFoxAttackCd - dt);
+      if (heroFoxAttackCd <= 0 && runtime.foxes.length > 0 && gameState.hero) {
+        let nearest = null, bestD = 85;
+        for (const fx of runtime.foxes) {
+          const d = Math.hypot(fx.x - gameState.hero.x, fx.y - gameState.hero.y);
+          if (d <= bestD) { bestD = d; nearest = fx; }
+        }
+        if (nearest) {
+          heroFoxAttackCd = 0.36;
+          const dmg = 26 + (gameState.hero.capacityLvl - 1) * 4;
+          nearest.hp -= dmg;
+          AudioSys.sfxKick();
+          spawnParticles(nearest.x, nearest.y, '#fde047', 8);
+          runtime.projectiles.push({
+            x: gameState.hero.x, y: gameState.hero.y,
+            tx: nearest.x, ty: nearest.y, life: 0.14, color: '#fde047'
+          });
+        }
       }
 
       const d = gameState.defense;
@@ -2726,7 +3056,7 @@
         if (f.blindTimer > 0 || inSmoke) effectiveView *= 0.12;
 
         let canSeeHero = false;
-        if (!inSafeZone && !inBush && !heroInSmoke && f.blindTimer <= 0 && distToHero < effectiveView) {
+        if (!adminCheats.invisible && !inSafeZone && !inBush && !heroInSmoke && f.blindTimer <= 0 && distToHero < effectiveView) {
           const angleToHero = Math.atan2(hero.y - f.y, hero.x - f.x);
           if (Math.abs(normalizeAngle(angleToHero - f.angle)) < f.viewAngle * 0.5) canSeeHero = true;
         }
@@ -2738,21 +3068,21 @@
           f.chaseTimer -= dt;
           if (inSafeZone || inBush || heroInSmoke || f.chaseTimer <= 0) { f.chasing = false; }
           else {
-            f.angle = Math.atan2(hero.y - f.y, hero.x - f.x);
-            const chaseSpd = f.baseSpeed * (f.hasDog ? 1.38 : 1.22) * slowMult;
+            f.angle = turnTowards(f.angle, Math.atan2(hero.y - f.y, hero.x - f.x), 3.4 * dt);
+            const chaseSpd = f.baseSpeed * (f.hasDog ? 1.18 : 1.06) * slowMult;
             f.x += Math.cos(f.angle) * chaseSpd * dt;
             f.y += Math.sin(f.angle) * chaseSpd * dt;
             if (distToHero < 28) { handleChickenCaught(); break; }
           }
         } else if (f.lureTarget) {
           const dx = f.lureTarget.x - f.x, dy = f.lureTarget.y - f.y, d = Math.hypot(dx, dy);
-          if (d > 22) { f.angle = Math.atan2(dy, dx); f.x += Math.cos(f.angle) * f.baseSpeed * 1.15 * slowMult * dt; f.y += Math.sin(f.angle) * f.baseSpeed * 1.15 * slowMult * dt; }
+          if (d > 22) { f.angle = turnTowards(f.angle, Math.atan2(dy, dx), 2.8 * dt); f.x += Math.cos(f.angle) * f.baseSpeed * 1.15 * slowMult * dt; f.y += Math.sin(f.angle) * f.baseSpeed * 1.15 * slowMult * dt; }
           else f.angle += dt * 3;
           if (!runtime.traps.some(t => Math.hypot(t.x - f.lureTarget.x, t.y - f.lureTarget.y) < 10)) f.lureTarget = null;
         } else {
           const wp = f.route[f.wpIndex], dx = wp.x - f.x, dy = wp.y - f.y, d = Math.hypot(dx, dy);
           if (d < 12) f.wpIndex = (f.wpIndex + 1) % f.route.length;
-          else { f.angle = Math.atan2(dy, dx); f.x += Math.cos(f.angle) * f.baseSpeed * slowMult * dt; f.y += Math.sin(f.angle) * f.baseSpeed * slowMult * dt; }
+          else { f.angle = turnTowards(f.angle, Math.atan2(dy, dx), 2.8 * dt); f.x += Math.cos(f.angle) * f.baseSpeed * slowMult * dt; f.y += Math.sin(f.angle) * f.baseSpeed * slowMult * dt; }
         }
       }
 
@@ -2861,6 +3191,7 @@
 
     function renderChickenWorld() {
       const cw = gameCanvas.width, ch = gameCanvas.height;
+      ctx.imageSmoothingEnabled = false;
       ctx.fillStyle = '#0a101d';
       ctx.fillRect(0, 0, cw, ch);
       if (!gameState) return;
@@ -2869,13 +3200,62 @@
       camera.y = clamp(gameState.hero.y - ch / 2, 0, Math.max(0, WORLD.height - ch));
 
       ctx.save();
-      ctx.translate(-camera.x, -camera.y);
+      ctx.translate(-Math.round(camera.x), -Math.round(camera.y));
 
+      // Pixel grass tiles
       ctx.fillStyle = '#166534';
       ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+      ctx.fillStyle = '#14532d';
+      for (let gx = 0; gx < WORLD.width; gx += 64) {
+        for (let gy = 0; gy < WORLD.height; gy += 64) {
+          if (((gx + gy) / 64) % 2 === 0) ctx.fillRect(gx, gy, 64, 64);
+        }
+      }
 
+      // Farm dirt paths connecting coops
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(580, 320, 1520, 34);
+      ctx.fillRect(580, 1210, 1520, 34);
+      ctx.fillRect(1020, 320, 34, 920);
+      ctx.fillRect(1640, 320, 34, 920);
+
+      // River & Wooden Bridges
+      if (runtime.river) {
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(runtime.river.x, 0, runtime.river.w, WORLD.height);
+        ctx.fillStyle = '#38bdf8';
+        for (let wy = 20; wy < WORLD.height; wy += 64) {
+          ctx.fillRect(runtime.river.x + 14, wy, 12, 24);
+          ctx.fillRect(runtime.river.x + 44, wy + 24, 10, 20);
+        }
+        for (const br of runtime.river.bridges) {
+          ctx.fillStyle = '#92400e';
+          ctx.fillRect(runtime.river.x - 10, br.y, runtime.river.w + 20, br.h);
+          ctx.fillStyle = '#b45309';
+          for (let by = br.y + 6; by < br.y + br.h - 6; by += 16) {
+            ctx.fillRect(runtime.river.x - 6, by, runtime.river.w + 12, 10);
+          }
+        }
+      }
+
+      // Haystacks
+      if (runtime.haystacks) {
+        for (const hs of runtime.haystacks) {
+          ctx.fillStyle = '#ca8a04';
+          ctx.fillRect(hs.x, hs.y, hs.w, hs.h);
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(hs.x + 6, hs.y + 6, hs.w - 12, hs.h - 14);
+          ctx.strokeStyle = '#713f12';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(hs.x, hs.y, hs.w, hs.h);
+        }
+      }
+
+            // Pixel road
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(0, WORLD.roadY, WORLD.width, WORLD.roadH);
+      ctx.fillStyle = '#fbbf24';
+      for (let rx = 0; rx < WORLD.width; rx += 64) ctx.fillRect(rx, WORLD.roadY + WORLD.roadH / 2 - 3, 32, 6);
 
       const sz = WORLD.safeZone;
       ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
@@ -2884,61 +3264,55 @@
       ctx.lineWidth = 4;
       ctx.strokeRect(sz.x, sz.y, sz.w, sz.h);
 
-      ctx.fillStyle = '#78350f';
-      ctx.beginPath(); ctx.arc(WORLD.nest.x, WORLD.nest.y, WORLD.nest.r, 0, Math.PI * 2); ctx.fill();
+      drawPx(ctx, 'nest', WORLD.nest.x, WORLD.nest.y, WORLD.nest.r * 2.1, WORLD.nest.r * 1.7);
 
       for (const c of runtime.coops) {
         ctx.fillStyle = '#7f1d1d';
         ctx.fillRect(c.x, c.y, c.w, c.h);
+        ctx.fillStyle = '#991b1b';
+        ctx.fillRect(c.x + 8, c.y + 8, c.w - 16, 20);
         ctx.strokeStyle = '#fca5a5';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 3;
         ctx.strokeRect(c.x, c.y, c.w, c.h);
         ctx.fillStyle = '#fff';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.fillText(c.label, c.x + 8, c.y + 20);
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText(c.label, c.x + 10, c.y + 22);
       }
 
       for (const crate of gameState.activeCrates) {
-        const ev = ROAD_EVENTS.find(e => e.id === crate.eventId);
-        ctx.fillStyle = '#d97706';
-        ctx.fillRect(crate.x - 16, crate.y - 16, 32, 32);
-        ctx.font = '18px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(ev ? ev.icon : '📦', crate.x, crate.y + 6);
-        ctx.textAlign = 'left';
+        drawPx(ctx, 'crate', crate.x, crate.y, 34, 34);
       }
 
       for (const egg of runtime.eggs) {
-        ctx.fillStyle = egg.golden ? '#fbbf24' : '#fef3c7';
-        ctx.beginPath(); ctx.ellipse(egg.x, egg.y + Math.sin(egg.bob) * 2, 6, 8, 0, 0, Math.PI * 2); ctx.fill();
+        drawPx(ctx, egg.golden ? 'egg_gold' : 'egg', egg.x, egg.y + Math.sin(egg.bob) * 2, 16, 16);
       }
 
       for (let i = 0; i < runtime.workerEntities.length; i++) {
         const w = runtime.workerEntities[i];
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath(); ctx.arc(w.x, w.y, 11, 0, Math.PI * 2); ctx.fill();
+        drawPx(ctx, 'worker', w.x, w.y + Math.sin(w.anim) * 2, 26, 26);
       }
 
       const skin = SKINS.find(s => s.id === metaData.selectedSkin) || SKINS[0];
-      ctx.fillStyle = skin.color;
-      ctx.beginPath(); ctx.arc(gameState.hero.x, gameState.hero.y, 15, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = skin.comb;
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      const bob = lastHeroMove.len > 0.1 ? Math.sin(performance.now() * 0.018) * 3 : 0;
+      drawPx(ctx, 'chicken', gameState.hero.x, gameState.hero.y + bob, 34, 34, skin.color, skin.comb);
 
       for (const trap of runtime.traps) {
         if (trap.id === 'smoke_bomb') {
           ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
-          ctx.beginPath(); ctx.arc(trap.x, trap.y, trap.radius, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(trap.x - trap.radius, trap.y - trap.radius, trap.radius * 2, trap.radius * 2);
+        } else if (trap.id === 'oil_peel') {
+          drawPx(ctx, 'trap_oil', trap.x, trap.y, 28, 28);
+        } else if (trap.id === 'alarm_clock') {
+          drawPx(ctx, 'trap_alarm', trap.x, trap.y, 28, 28);
+        } else if (trap.id === 'popcorn_mine') {
+          drawPx(ctx, 'trap_popcorn', trap.x, trap.y, 28, 28);
         } else {
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath(); ctx.arc(trap.x, trap.y, 12, 0, Math.PI * 2); ctx.fill();
+          drawPx(ctx, 'trap_elec', trap.x, trap.y, 28, 28);
         }
       }
 
       for (const b of runtime.bushes) {
-        ctx.fillStyle = '#15803d';
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+        drawPx(ctx, 'bush', b.x, b.y, b.r * 2.1, b.r * 2.1);
       }
 
       const heroStats = getHeroStats();
@@ -2953,26 +3327,102 @@
           ctx.fillStyle = f.chasing ? 'rgba(239, 68, 68, 0.36)' : 'rgba(253, 224, 71, 0.25)';
           ctx.fill();
         }
-        ctx.fillStyle = f.chasing ? '#dc2626' : '#2563eb';
-        ctx.beginPath(); ctx.arc(f.x, f.y, 14, 0, Math.PI * 2); ctx.fill();
+        drawPx(ctx, f.chasing ? 'guard_chase' : 'guard', f.x, f.y, 34, 34);
+        if (f.hasDog) {
+          drawPx(ctx, 'dog', f.x - Math.cos(f.angle) * 22, f.y - Math.sin(f.angle) * 22, 22, 22);
+        }
       }
 
       for (const fox of runtime.foxes) {
-        ctx.fillStyle = '#f97316';
-        ctx.beginPath(); ctx.arc(fox.x, fox.y, 13, 0, Math.PI * 2); ctx.fill();
+        drawPx(ctx, 'fox', fox.x, fox.y, 32, 32);
+        ctx.fillStyle = '#090e1a';
+        ctx.fillRect(fox.x - 16, fox.y - 24, 32, 5);
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(fox.x - 16, fox.y - 24, Math.max(0, 32 * (fox.hp / fox.maxHp)), 5);
       }
 
       for (const tr of runtime.trucks) {
-        ctx.fillStyle = '#2563eb';
-        ctx.fillRect(tr.x, tr.y, 120, 50);
+        drawPx(ctx, 'truck', tr.x + 60, tr.y + 25, 128, 56);
       }
 
-      for (const p of runtime.particles) {
+      for (const pr of runtime.projectiles) {
+        ctx.strokeStyle = pr.color || '#fde047';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(pr.x, pr.y);
+        ctx.lineTo(pr.tx, pr.ty);
+        ctx.stroke();
+      }
+
+            for (const p of runtime.particles) {
         ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(Math.round(p.x - p.r), Math.round(p.y - p.r), Math.round(p.r * 2), Math.round(p.r * 2));
       }
 
       ctx.restore();
+      renderMinimap();
+    }
+
+    function renderMinimap() {
+      const mm = document.getElementById('minimapCanvas');
+      if (!mm || !gameState) return;
+      const mctx = mm.getContext('2d');
+      const mw = mm.width, mh = mm.height;
+      const sx = mw / WORLD.width, sy = mh / WORLD.height;
+      mctx.imageSmoothingEnabled = false;
+      mctx.fillStyle = '#0f291e';
+      mctx.fillRect(0, 0, mw, mh);
+
+      // River & Road
+      if (runtime.river) {
+        mctx.fillStyle = '#0284c7';
+        mctx.fillRect(runtime.river.x * sx, 0, Math.max(2, runtime.river.w * sx), mh);
+      }
+      mctx.fillStyle = '#334155';
+      mctx.fillRect(0, WORLD.roadY * sy, mw, Math.max(3, WORLD.roadH * sy));
+
+      // Safe zone & Nest
+      const sz = WORLD.safeZone;
+      mctx.fillStyle = 'rgba(16, 185, 129, 0.45)';
+      mctx.fillRect(sz.x * sx, sz.y * sy, sz.w * sx, sz.h * sy);
+      mctx.strokeStyle = '#10b981';
+      mctx.strokeRect(sz.x * sx, sz.y * sy, sz.w * sx, sz.h * sy);
+      mctx.fillStyle = '#fbbf24';
+      mctx.fillRect(WORLD.nest.x * sx - 2, WORLD.nest.y * sy - 2, 5, 5);
+
+      // Coops
+      mctx.fillStyle = '#991b1b';
+      for (const c of runtime.coops) {
+        mctx.fillRect(c.x * sx, c.y * sy, Math.max(4, c.w * sx), Math.max(3, c.h * sy));
+      }
+
+      // Eggs
+      for (const egg of runtime.eggs) {
+        mctx.fillStyle = egg.golden ? '#fde047' : '#e2e8f0';
+        mctx.fillRect(egg.x * sx, egg.y * sy, 2, 2);
+      }
+
+      // Workers
+      mctx.fillStyle = '#fef08a';
+      for (const w of runtime.workerEntities) {
+        mctx.fillRect(w.x * sx - 1, w.y * sy - 1, 2, 2);
+      }
+
+      // Guards
+      for (const f of runtime.farmers) {
+        mctx.fillStyle = f.chasing ? '#ef4444' : '#38bdf8';
+        mctx.fillRect(f.x * sx - 1, f.y * sy - 1, 3, 3);
+      }
+
+      // Foxes
+      mctx.fillStyle = '#f97316';
+      for (const fox of runtime.foxes) {
+        mctx.fillRect(fox.x * sx - 2, fox.y * sy - 2, 3, 3);
+      }
+
+      // Hero Chicken
+      mctx.fillStyle = '#ffffff';
+      mctx.fillRect(gameState.hero.x * sx - 2, gameState.hero.y * sy - 2, 4, 4);
     }
 
     function spawnParticles(x, y, color, count) {
@@ -3005,10 +3455,10 @@
 
       if (activeUpgradeTab === 'hero') {
         items = [
-          { title: '👟 Швидкість', lvl: `Рів. ${h.speedLvl}`, desc: 'Швидший біг по фермі.', cost: Math.round(60 * Math.pow(1.45, h.speedLvl - 1) * mult), action: () => { h.speedLvl++; } },
-          { title: '🎒 Місткість', lvl: `Рів. ${h.capacityLvl}`, desc: '+6 яєць за рівень.', cost: Math.round(50 * Math.pow(1.42, h.capacityLvl - 1) * mult), action: () => { h.capacityLvl++; } },
-          { title: '🥷 Стелс', lvl: `Рів. ${h.stealthLvl}`, desc: 'Менший огляд охорони.', cost: Math.round(90 * Math.pow(1.5, h.stealthLvl - 1) * mult), action: () => { h.stealthLvl++; } },
-          { title: '🧲 Магніт', lvl: `Рів. ${h.magnetLvl}`, desc: 'Притягує яйця здалеку.', cost: Math.round(120 * Math.pow(1.55, h.magnetLvl - 1) * mult), action: () => { h.magnetLvl++; } }
+          { title: '👟 Швидкість', lvl: `Рів. ${h.speedLvl}`, desc: 'Швидший біг по фермі.', cost: Math.round(60 * Math.pow(1.45, h.speedLvl - 1) * mult), costFn: (k) => Math.round(60 * Math.pow(1.45, (h.speedLvl - 1) + k) * mult), canMax: true, action: () => { h.speedLvl++; } },
+          { title: '🎒 Місткість', lvl: `Рів. ${h.capacityLvl}`, desc: '+6 яєць за рівень.', cost: Math.round(50 * Math.pow(1.42, h.capacityLvl - 1) * mult), costFn: (k) => Math.round(50 * Math.pow(1.42, (h.capacityLvl - 1) + k) * mult), canMax: true, action: () => { h.capacityLvl++; } },
+          { title: '🥷 Стелс', lvl: `Рів. ${h.stealthLvl}`, desc: 'Менший огляд охорони.', cost: Math.round(90 * Math.pow(1.5, h.stealthLvl - 1) * mult), costFn: (k) => Math.round(90 * Math.pow(1.5, (h.stealthLvl - 1) + k) * mult), canMax: true, action: () => { h.stealthLvl++; } },
+          { title: '🧲 Магніт', lvl: `Рів. ${h.magnetLvl}`, desc: 'Притягує яйця здалеку.', cost: Math.round(120 * Math.pow(1.55, h.magnetLvl - 1) * mult), costFn: (k) => Math.round(120 * Math.pow(1.55, (h.magnetLvl - 1) + k) * mult), canMax: true, action: () => { h.magnetLvl++; } }
         ];
       } else if (activeUpgradeTab === 'gadgets') {
         items = GADGET_DEFS.map(g => {
@@ -3024,15 +3474,15 @@
         });
       } else if (activeUpgradeTab === 'workers') {
         items = [
-          { title: '🐥 Найняти Робітника', lvl: `Є: ${w.count}`, desc: 'Сам краде яйця та несе монети.', cost: Math.round(140 * Math.pow(1.38, w.count) * mult), action: () => { w.count++; syncWorkerEntities(); } },
-          { title: '⚡ Швидкість робітників', lvl: `Рів. ${w.speedLvl}`, desc: 'Швидші рейси робітників.', cost: Math.round(180 * Math.pow(1.5, w.speedLvl - 1) * mult), action: () => { w.speedLvl++; } },
-          { title: '🧺 Рюкзаки робітників', lvl: `Рів. ${w.capacityLvl}`, desc: '+4 яйця за рейс.', cost: Math.round(160 * Math.pow(1.48, w.capacityLvl - 1) * mult), action: () => { w.capacityLvl++; } }
+          { title: '🐥 Найняти Робітника', lvl: `Є: ${w.count}`, desc: 'Сам краде яйця (+5% до ціни за кожного).', cost: Math.round(80 * Math.pow(1.05, w.count) * mult), costFn: (k) => Math.round(80 * Math.pow(1.05, w.count + k) * mult), canMax: true, action: () => { w.count++; syncWorkerEntities(); } },
+          { title: '⚡ Швидкість робітників', lvl: `Рів. ${w.speedLvl}`, desc: 'Швидші рейси (+5% до ціни за рівень).', cost: Math.round(100 * Math.pow(1.05, w.speedLvl - 1) * mult), costFn: (k) => Math.round(100 * Math.pow(1.05, (w.speedLvl - 1) + k) * mult), canMax: true, action: () => { w.speedLvl++; } },
+          { title: '🧺 Рюкзаки робітників', lvl: `Рів. ${w.capacityLvl}`, desc: '+4 яйця за рейс (+5% до ціни за рівень).', cost: Math.round(90 * Math.pow(1.05, w.capacityLvl - 1) * mult), costFn: (k) => Math.round(90 * Math.pow(1.05, (w.capacityLvl - 1) + k) * mult), canMax: true, action: () => { w.capacityLvl++; } }
         ];
       } else if (activeUpgradeTab === 'defense') {
         items = [
-          { title: '🚧 Паркан', lvl: `${d.fenceLvl}/3`, desc: 'Захищає сейф-зону від лисиць.', cost: d.fenceLvl >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl) * mult), action: () => { d.fenceLvl++; } },
-          { title: '🦢 Сторожові Гуси', lvl: `${d.geeseCount}/6`, desc: 'Б’ють лисиць біля гнізда.', cost: d.geeseCount >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount) * mult), action: () => { d.geeseCount++; } },
-          { title: '🔫 Авто-Турель', lvl: `${d.turretLvl}/5`, desc: 'Стріляє по лисицях.', cost: d.turretLvl >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl) * mult), action: () => { d.turretLvl++; } }
+          { title: '🚧 Паркан', lvl: `${d.fenceLvl}/3`, desc: 'Захищає сейф-зону від лисиць.', cost: d.fenceLvl >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl) * mult), costFn: (k) => (d.fenceLvl + k >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl + k) * mult)), canMax: d.fenceLvl < 3, action: () => { d.fenceLvl++; } },
+          { title: '🦢 Сторожові Гуси', lvl: `${d.geeseCount}/6`, desc: 'Б’ють лисиць біля гнізда.', cost: d.geeseCount >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount) * mult), costFn: (k) => (d.geeseCount + k >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount + k) * mult)), canMax: d.geeseCount < 6, action: () => { d.geeseCount++; } },
+          { title: '🔫 Авто-Турель', lvl: `${d.turretLvl}/5`, desc: 'Стріляє по лисицях.', cost: d.turretLvl >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl) * mult), costFn: (k) => (d.turretLvl + k >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl + k) * mult)), canMax: d.turretLvl < 5, action: () => { d.turretLvl++; } }
         ];
       } else if (activeUpgradeTab === 'tech') {
         if (!gameState.unlockedEvents.length) {
@@ -3048,20 +3498,53 @@
       container.innerHTML = `<div class="cards-grid">` + items.map((it, idx) => {
         const canAfford = it.cost !== null && gameState.coins >= it.cost;
         const btnText = it.customBtnText || (it.cost === null ? 'Максимум ✅' : `Купити за ${formatNum(it.cost)} 🪙`);
+        const maxInfo = it.canMax ? calcMaxUpgradeBuy(it) : { count: 0, totalCost: 0 };
         return `
           <div class="item-card">
             <div>
               <div style="display:flex;justify-content:space-between;gap:6px;">
                 <span style="font-weight:900;font-size:13px;color:#fff;">${it.title}</span>
-                <span style="font-size:10px;font-weight:800;color:#fbbf24;background:#090e1a;padding:2px 7px;border-radius:7px;">${it.lvl}</span>
+                <span style="font-size:10px;font-weight:800;color:#fbbf24;background:#090e1a;padding:2px 7px;border:2px solid #000;">${it.lvl}</span>
               </div>
               <div style="font-size:11px;color:#cbd5e1;margin-top:5px;">${it.desc}</div>
             </div>
-            <button class="btn ${it.cost === null ? 'btn-dark' : canAfford ? 'btn-gold' : 'btn-dark'}" style="width:100%;padding:8px;font-size:12px;" ${it.cost === null || !canAfford ? 'disabled' : ''} onclick="buyUpgradeItem(${idx})">${btnText}</button>
+            <div style="display:flex;gap:5px;width:100%;">
+              <button class="btn ${it.cost === null ? 'btn-dark' : canAfford ? 'btn-gold' : 'btn-dark'}" style="flex:3;padding:8px 6px;font-size:11px;" ${it.cost === null || !canAfford ? 'disabled' : ''} onclick="buyUpgradeItem(${idx})">${btnText}</button>
+              ${it.canMax ? `<button class="btn ${maxInfo.count > 0 ? 'btn-emerald' : 'btn-dark'}" style="flex:1;padding:8px 4px;font-size:10px;" ${maxInfo.count <= 0 ? 'disabled' : ''} onclick="confirmBuyMaxUpgrade(${idx})">MAX${maxInfo.count > 0 ? '<br>+' + maxInfo.count : ''}</button>` : ''}
+            </div>
           </div>
         `;
       }).join('') + `</div>`;
       window._currentUpgradeItems = items;
+    }
+
+    function calcMaxUpgradeBuy(item) {
+      if (!item || !item.costFn || !gameState) return { count: 0, totalCost: 0 };
+      let count = 0, totalCost = 0;
+      for (let k = 0; k < 500; k++) {
+        const c = item.costFn(k);
+        if (c === null || c === undefined || totalCost + c > gameState.coins) break;
+        totalCost += c;
+        count++;
+      }
+      return { count, totalCost };
+    }
+
+    function confirmBuyMaxUpgrade(idx) {
+      const item = window._currentUpgradeItems && window._currentUpgradeItems[idx];
+      if (!item) return;
+      const maxInfo = calcMaxUpgradeBuy(item);
+      if (maxInfo.count <= 0) return;
+      showConfirm(`Поліпшити «${item.title}» на +${maxInfo.count} рів. за всі доступні монети (${formatNum(maxInfo.totalCost)} 🪙 з урахуванням відсотків)?`, () => {
+        if (gameState.coins < maxInfo.totalCost) return;
+        gameState.coins -= maxInfo.totalCost;
+        for (let i = 0; i < maxInfo.count; i++) item.action();
+        AudioSys.sfxUpgrade();
+        renderUpgradesContent();
+        updateHUD();
+        saveCurrentGame(false);
+        showToast(`✅ ${item.title}: +${maxInfo.count} рів.!`);
+      });
     }
 
     function buyUpgradeItem(idx) {
@@ -3126,17 +3609,102 @@
       saveMeta(); renderCrystalsShop();
     }
 
+    const MONOBANK_WORKER_URL = ''; // Опціонально: URL вашого Cloudflare Worker для 100% банківської перевірки
+    const pendingPacks = {};
+    let pendingTimerId = null;
+
     function renderDonateShop() {
-      document.getElementById('donateGrid').innerHTML = `<div class="cards-grid">` + DONATE_PACKS.map(pk => `
-        <div class="item-card" style="border-color:var(--purple);">
+      const now = Date.now();
+      document.getElementById('donateGrid').innerHTML = `<div class="cards-grid">` + DONATE_PACKS.map(pk => {
+        const order = pendingPacks[pk.id];
+        const leftSec = order ? Math.max(0, Math.ceil((order.unlockAt - now) / 1000)) : 0;
+        return `
+        <div class="item-card" style="border-color:${order ? 'var(--gold)' : 'var(--purple)'};">
           <div>
-            <div style="font-size:24px;">${pk.icon}</div>
-            <div style="font-weight:900;font-size:14px;color:#fff;margin-top:3px;">${pk.title}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:24px;">${pk.icon}</span>
+              <span style="font-size:11px;font-weight:900;color:#fde047;background:#090e1a;padding:3px 8px;border:2px solid #000;">${pk.price}</span>
+            </div>
+            <div style="font-weight:900;font-size:14px;color:#fff;margin-top:4px;">${pk.title}</div>
             <div style="font-size:11px;color:#e879f9;">${pk.desc}</div>
           </div>
-          <button class="btn btn-purple" style="width:100%;padding:8px;font-size:12px;" onclick="claimDonatePack('${pk.id}')">Отримати (${pk.price})</button>
-        </div>
-      `).join('') + `</div>`;
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button class="btn btn-purple" style="width:100%;padding:8px;font-size:12px;" onclick="buyPackViaMonobank('${pk.id}')">💳 Оплатити на Monobank (${pk.price})</button>
+            ${order ? `
+              <div style="background:#090e1a;border:2px solid var(--gold);padding:7px;font-size:10px;color:#cbd5e1;line-height:1.35;">
+                Коментар до переказу: <strong style="color:#fde047;">${order.orderCode}</strong>
+              </div>
+              <input id="receiptInput_${pk.id}" type="text" class="field-input" style="padding:7px;font-size:11px;" placeholder="Останні 4 цифри картки або ПІБ з чека..." />
+              <button id="checkBtn_${pk.id}" class="btn ${leftSec > 0 ? 'btn-dark' : 'btn-emerald'}" style="width:100%;padding:8px;font-size:11px;" ${leftSec > 0 ? 'disabled' : ''} onclick="confirmPaidPack('${pk.id}')">
+                ${leftSec > 0 ? '⏳ Перевірка оплати (' + leftSec + 'с)...' : '🔍 Перевірити оплату і забрати'}
+              </button>
+            ` : ''}
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+
+    function buyPackViaMonobank(packId) {
+      const orderCode = 'KURKA-' + Math.floor(1000 + Math.random() * 9000);
+      pendingPacks[packId] = { orderCode, unlockAt: Date.now() + 20000 };
+      renderDonateShop();
+      if (!pendingTimerId) {
+        pendingTimerId = setInterval(() => {
+          const modal = document.getElementById('donateModal');
+          if (!modal || modal.classList.contains('hidden')) return;
+          const keys = Object.keys(pendingPacks);
+          if (keys.length === 0) {
+            clearInterval(pendingTimerId); pendingTimerId = null; return;
+          }
+          const now = Date.now();
+          keys.forEach(pid => {
+            const btn = document.getElementById('checkBtn_' + pid);
+            if (!btn) return;
+            const left = Math.max(0, Math.ceil((pendingPacks[pid].unlockAt - now) / 1000));
+            btn.disabled = left > 0;
+            btn.className = 'btn ' + (left > 0 ? 'btn-dark' : 'btn-emerald');
+            btn.textContent = left > 0 ? '⏳ Перевірка оплати (' + left + 'с)...' : '🔍 Перевірити оплату і забрати';
+          });
+        }, 1000);
+      }
+      const pk = DONATE_PACKS.find(p => p.id === packId);
+      if (pk) showToast('💳 Перекажіть ' + pk.price + ' з коментарем ' + orderCode);
+      openExternalDonateLink();
+    }
+
+    async function confirmPaidPack(packId) {
+      const order = pendingPacks[packId];
+      if (!order) return;
+      if (Date.now() < order.unlockAt) {
+        showToast('⏳ Спочатку завершіть оплату на Monobank!', 'rose');
+        return;
+      }
+      const inp = document.getElementById('receiptInput_' + packId);
+      const proof = inp ? inp.value.trim() : '';
+      if (proof.length < 3) {
+        showToast('Введіть останні 4 цифри картки або ім’я з квитанції!', 'rose');
+        return;
+      }
+
+      if (MONOBANK_WORKER_URL) {
+        try {
+          const pk = DONATE_PACKS.find(p => p.id === packId);
+          const minUah = parseInt(pk ? pk.price : '1', 10) || 1;
+          const res = await fetch(`${MONOBANK_WORKER_URL}?code=${encodeURIComponent(order.orderCode)}&amount=${minUah}`);
+          const data = await res.json();
+          if (!data || !data.paid) {
+            showToast('❌ Платіж з кодом ' + order.orderCode + ' ще не знайдено в банку!', 'rose');
+            return;
+          }
+        } catch (e) {
+          showToast('Помилка перевірки платежу. Спробуйте ще раз.', 'rose');
+          return;
+        }
+      }
+
+      delete pendingPacks[packId];
+      claimDonatePack(packId);
+      renderDonateShop();
     }
 
     function claimDonatePack(packId) {
@@ -3157,11 +3725,14 @@
       if (id === 'upgradesModal') renderUpgradesContent();
       if (id === 'crystalsModal') renderCrystalsShop();
       if (id === 'donateModal') renderDonateShop();
+      if (id === 'adminModal') renderAdminPanel();
+      if (id === 'profileAuthModal') renderProfileModal();
       if (id === 'settingsModal') {
         document.getElementById('settingControlMode').value = metaData.settings.controlMode;
         document.getElementById('settingSoundVol').value = metaData.settings.soundVol;
         document.getElementById('soundVolLabel').textContent = metaData.settings.soundVol + '%';
         document.getElementById('settingAssistant').checked = metaData.settings.assistant;
+        const pe = document.getElementById('profileEmailInput'); if (pe) pe.value = metaData.profileEmail || '';
       }
     }
 
@@ -3233,6 +3804,11 @@
 
     function formatNum(n) { return Math.floor(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
     function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function turnTowards(current, target, maxStep) {
+      const diff = normalizeAngle(target - current);
+      if (Math.abs(diff) <= maxStep) return target;
+      return normalizeAngle(current + Math.sign(diff) * maxStep);
+    }
     function normalizeAngle(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -3260,7 +3836,7 @@
         updateChickenSimulation(dt);
         renderChickenWorld();
         autoSaveTimer += dt;
-        if (autoSaveTimer >= 15) { autoSaveTimer = 0; saveCurrentGame(false); }
+        if (autoSaveTimer >= 5) { autoSaveTimer = 0; saveCurrentGame(false); }
       } else if (activeGameMode === 'ball_arena') {
         updateBallArena(dt);
         renderBallArena();
@@ -3268,11 +3844,464 @@
       requestAnimationFrame(mainLoop);
     }
 
+
+    function unlockAdminPanel() {
+      const inp = document.getElementById('adminPromoInput');
+      if (!inp) return;
+      if (inp.value.trim() === ADMIN_SECRET_CODE) {
+        adminUnlocked = true;
+        inp.value = '';
+        const btn = document.getElementById('adminHudBtn');
+        if (btn) btn.classList.remove('hidden');
+        closeModal('settingsModal');
+        AudioSys.sfxUpgrade();
+        showToast('🛠️ ПАНЕЛЬ АДМІНА РОЗБЛОКОВАНО!');
+        openModal('adminModal');
+      } else {
+        AudioSys.sfxAlert();
+        showToast('❌ Невірний секретний код!', 'rose');
+      }
+    }
+
+    function renderAdminPanel() {
+      if (!gameState) return;
+      const body = document.getElementById('adminModalBody');
+      if (!body) return;
+      const h = gameState.hero;
+      body.innerHTML = `
+        <div style="background:#090e1a;border:2px solid var(--border);padding:10px;font-size:11px;color:#cbd5e1;display:flex;flex-wrap:wrap;gap:12px;">
+          <span>🐔 X:<b>${Math.round(h.x)}</b> Y:<b>${Math.round(h.y)}</b></span>
+          <span>🥚 <b>${formatNum(gameState.totalEggs)}</b></span>
+          <span>🪙 <b>${formatNum(gameState.coins)}</b></span>
+          <span>💎 <b>${formatNum(metaData.crystals)}</b></span>
+          <span>🦊 Лисиць: <b>${runtime.foxes.length}</b></span>
+          <span>👮 Охоронців: <b>${runtime.farmers.length}</b></span>
+          <span>🐥 Робітників: <b>${runtime.workerEntities.length}</b></span>
+          <span>⏳ До лисиць: <b>${Math.ceil(gameState.nextFoxTimer)}с</b></span>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:900;color:var(--gold);margin-bottom:6px;">💰 РЕСУРСИ ТА ПРОГРЕС</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn btn-gold" style="padding:7px 10px;font-size:11px;" onclick="admEggs(1000)">+1 000 🥚</button>
+            <button class="btn btn-gold" style="padding:7px 10px;font-size:11px;" onclick="admEggs(50000)">+50 000 🥚</button>
+            <button class="btn btn-gold" style="padding:7px 10px;font-size:11px;" onclick="admEggs(1000000)">+1 000 000 🥚</button>
+            <button class="btn btn-dark" style="padding:7px 10px;font-size:11px;" onclick="admResetEggs()">Обнулити 🥚</button>
+            <button class="btn btn-emerald" style="padding:7px 10px;font-size:11px;" onclick="admCoins(10000)">+10 000 🪙</button>
+            <button class="btn btn-emerald" style="padding:7px 10px;font-size:11px;" onclick="admCoins(1000000)">+1 000 000 🪙</button>
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="admCrystals(500)">+500 💎</button>
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="admCrystals(5000)">+5 000 💎</button>
+            <button class="btn btn-purple" style="padding:7px 10px;font-size:11px;" onclick="admUnlockAllSkins()">🎭 Всі скіни + бусти</button>
+            <button class="btn btn-purple" style="padding:7px 10px;font-size:11px;" onclick="admGiveAllTech()">🦾 Всі спец-вантажі</button>
+            <button class="btn btn-gold" style="padding:7px 10px;font-size:11px;" onclick="admFillTraps()">💣 Пастки x99</button>
+            <button class="btn btn-emerald" style="padding:7px 10px;font-size:11px;" onclick="admWorkers(5)">+5 🐥 Робітників</button>
+            <button class="btn btn-emerald" style="padding:7px 10px;font-size:11px;" onclick="admMaxDefense()">🛡️ Макс. Захист</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:900;color:#fb7185;margin-bottom:6px;">🦊 СПАВН ВОРОГІВ, ЛИСИЦЬ ТА ПОДІЙ</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn btn-rose" style="padding:7px 10px;font-size:11px;" onclick="admSpawnFoxes(1)">+1 🦊 Лисиця</button>
+            <button class="btn btn-rose" style="padding:7px 10px;font-size:11px;" onclick="admSpawnFoxes(5)">+5 🦊 Лисів</button>
+            <button class="btn btn-rose" style="padding:7px 10px;font-size:11px;" onclick="admSpawnFoxes(15)">💀 БОС-хвиля (15 Лисів)</button>
+            <button class="btn btn-emerald" style="padding:7px 10px;font-size:11px;" onclick="admKillFoxes()">💥 Вбити всіх лисиць</button>
+            <button class="btn btn-gold" style="padding:7px 10px;font-size:11px;" onclick="admFoxTimer21()">⏳ Таймер лисиць = 21с</button>
+            <button class="btn btn-dark" style="padding:7px 10px;font-size:11px;" onclick="admSpawnGuard()">+1 👮 Охоронець</button>
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="admStunGuards()">⚡ Оглушити охорону (15с)</button>
+            <button class="btn btn-dark" style="padding:7px 10px;font-size:11px;" onclick="admClearGuards()">🧹 Прибрати охорону</button>
+            <button class="btn btn-gold" style="padding:7px 10px;font-size:11px;" onclick="admSpawnGoldenEggs(50)">🥚 +50 Золотих яєць</button>
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="triggerNextRoadEventManual()">🚚 Викликати вантажівку</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:900;color:#67e8f9;margin-bottom:6px;">⚡ ЧІТИ ГЕРОЯ, ТЕЛЕПОРТИ ТА СИМУЛЯЦІЯ</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button class="btn ${adminCheats.invisible ? 'btn-emerald' : 'btn-dark'}" style="padding:7px 10px;font-size:11px;" onclick="admToggleCheat('invisible')">👻 Невидимість: ${adminCheats.invisible ? 'ВКЛ' : 'ВИМК'}</button>
+            <button class="btn ${adminCheats.superSpeed ? 'btn-emerald' : 'btn-dark'}" style="padding:7px 10px;font-size:11px;" onclick="admToggleCheat('superSpeed')">⚡ Супер-швидкість x3: ${adminCheats.superSpeed ? 'ВКЛ' : 'ВИМК'}</button>
+            <button class="btn ${adminCheats.megaMagnet ? 'btn-emerald' : 'btn-dark'}" style="padding:7px 10px;font-size:11px;" onclick="admToggleCheat('megaMagnet')">🧲 Мега-магніт: ${adminCheats.megaMagnet ? 'ВКЛ' : 'ВИМК'}</button>
+            <button class="btn ${adminCheats.infCarry ? 'btn-emerald' : 'btn-dark'}" style="padding:7px 10px;font-size:11px;" onclick="admToggleCheat('infCarry')">🎒 Безкінечний дзьоб: ${adminCheats.infCarry ? 'ВКЛ' : 'ВИМК'}</button>
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="admTeleport(340, 340)">🏠 ТП: Сейф-зона</button>
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="admTeleport(1400, 500)">🌾 ТП: Ферма</button>
+            <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="admTeleport(1000, 820)">🛣️ ТП: Траса</button>
+            <button class="btn btn-purple" style="padding:7px 10px;font-size:11px;" onclick="closeModal('adminModal');playPrologueCutscene();">🎬 Тест Прологу</button>
+            <button class="btn btn-purple" style="padding:7px 10px;font-size:11px;" onclick="closeModal('adminModal');gameState.completedEnding=false;triggerEndingCutscene();">🏆 Тест Фіналу</button>
+            <button class="btn btn-gold" style="padding:7px 10px;font-size:11px;" onclick="setGameSpeed(10);renderAdminPanel();">⏩ Швидкість 10x</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function admEggs(n) { gameState.totalEggs += n; syncFarmersWithSecurityLevel(true); updateHUD(); renderAdminPanel(); }
+    function admResetEggs() { gameState.totalEggs = 0; gameState.completedEnding = false; updateHUD(); renderAdminPanel(); }
+    function admCoins(n) { gameState.coins += n; updateHUD(); renderAdminPanel(); }
+    function admCrystals(n) { metaData.crystals += n; saveMeta(); updateHUD(); renderAdminPanel(); }
+    function admUnlockAllSkins() {
+      metaData.unlockedSkins = SKINS.map(x => x.id);
+      Object.keys(metaData.permUpgrades).forEach(k => metaData.permUpgrades[k] = true);
+      saveMeta(); AudioSys.sfxUpgrade(); renderAdminPanel();
+    }
+    function admGiveAllTech() {
+      const h = gameState.hero;
+      h.hasRoboArm = h.hasJetBoots = h.hasMutagen = h.hasStealthCloak = h.hasExoskeleton = true;
+      AudioSys.sfxUpgrade(); renderAdminPanel();
+    }
+    function admFillTraps() {
+      GADGET_DEFS.forEach(g => {
+        if (!gameState.gadgets.unlocked.includes(g.id)) gameState.gadgets.unlocked.push(g.id);
+        gameState.gadgets.ammo[g.id] = 99;
+      });
+      renderGadgetsHotbar(); AudioSys.sfxUpgrade(); renderAdminPanel();
+    }
+    function admWorkers(n) { gameState.workers.count += n; syncWorkerEntities(); renderAdminPanel(); }
+    function admMaxDefense() {
+      gameState.defense.fenceLvl = 3; gameState.defense.geeseCount = 6;
+      gameState.defense.turretLvl = 5; gameState.defense.plasmaTurretLvl = 3;
+      AudioSys.sfxUpgrade(); renderAdminPanel();
+    }
+    function admSpawnFoxes(n) {
+      for (let i = 0; i < n; i++) {
+        const hp = 80 + Math.floor(gameState.totalEggs / 15000) * 25;
+        runtime.foxes.push({ x: gameState.hero.x + 140 + (Math.random() - 0.5) * 120, y: gameState.hero.y + (Math.random() - 0.5) * 120, hp, maxHp: hp, speed: 78 });
+      }
+      AudioSys.sfxAlert(); renderAdminPanel();
+    }
+    function admKillFoxes() { runtime.foxes = []; AudioSys.sfxPopcorn(); renderAdminPanel(); }
+    function admFoxTimer21() { gameState.nextFoxTimer = 21; foxWarningShown = false; renderAdminPanel(); }
+    function admSpawnGuard() { spawnSingleFarmer(runtime.farmers.length, gameState.securityLevel || 1); renderAdminPanel(); }
+    function admStunGuards() { runtime.farmers.forEach(f => { f.stunTimer = 15; f.chasing = false; }); AudioSys.sfxTurret(); renderAdminPanel(); }
+    function admClearGuards() { runtime.farmers = []; renderAdminPanel(); }
+    function admSpawnGoldenEggs(n) {
+      for (let i = 0; i < n; i++) {
+        runtime.eggs.push({ x: clamp(gameState.hero.x + (Math.random() - 0.5) * 320, 620, WORLD.width - 40), y: clamp(gameState.hero.y + (Math.random() - 0.5) * 320, 120, WORLD.height - 40), value: 25, golden: true, bob: Math.random() * 6 });
+      }
+      AudioSys.sfxEgg(); renderAdminPanel();
+    }
+    function admToggleCheat(key) { adminCheats[key] = !adminCheats[key]; AudioSys.sfxUpgrade(); renderAdminPanel(); }
+    function admTeleport(x, y) { gameState.hero.x = x; gameState.hero.y = y; closeModal('adminModal'); AudioSys.sfxKick(); }
+
+
+    function saveProfileEmail() {
+      const inp = document.getElementById('profileEmailInput');
+      if (!inp) return;
+      metaData.profileEmail = inp.value.trim();
+      saveMeta();
+      showToast('☁️ Профіль збережено: ' + (metaData.profileEmail || 'Локальний'));
+    }
+
+    function exportSaveBackup() {
+      saveCurrentGame(false);
+      const payload = { meta: metaData, slots: {} };
+      for (let i = 1; i <= 3; i++) {
+        const r = safeStorage.getItem(getSlotKey(i));
+        if (r) payload.slots[i] = JSON.parse(r);
+      }
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast('📋 Код збереження скопійовано!')).catch(() => fallbackCopy(code));
+      } else { fallbackCopy(code); }
+    }
+
+    function importSaveBackupPrompt() {
+      const inp = document.getElementById('importBackupInput');
+      if (inp) { inp.classList.remove('hidden'); inp.focus(); }
+    }
+
+    function applyImportBackup() {
+      const inp = document.getElementById('importBackupInput');
+      if (!inp || !inp.value.trim()) return;
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(inp.value.trim()))));
+        if (data.meta) { metaData = Object.assign({}, metaData, data.meta); saveMeta(); }
+        if (data.slots) {
+          Object.keys(data.slots).forEach(k => safeStorage.setItem(getSlotKey(k), JSON.stringify(data.slots[k])));
+        }
+        inp.value = ''; inp.classList.add('hidden');
+        AudioSys.sfxUpgrade();
+        showToast('✅ Прогрес відновлено! Перезавантажте слот.');
+      } catch (e) {
+        showToast('❌ Невірний код бекапу!', 'rose');
+      }
+    }
+
+
+    let pendingLaunchGameId = null;
+
+    function loadProfileState() {
+      try {
+        const raw = safeStorage.getItem(PROFILE_KEY);
+        if (raw) currentProfile = JSON.parse(raw);
+        const rawList = safeStorage.getItem(PROFILES_LIST_KEY);
+        if (rawList) {
+          const arr = JSON.parse(rawList);
+          if (Array.isArray(arr)) savedProfilesList = arr;
+        }
+      } catch (e) {}
+      updateProfileHeaderBtn();
+    }
+
+    function saveProfileToList(prof) {
+      if (!prof || !prof.email) return;
+      savedProfilesList = savedProfilesList.filter(p => p.email.toLowerCase() !== prof.email.toLowerCase());
+      savedProfilesList.unshift({ email: prof.email, name: prof.name });
+      if (savedProfilesList.length > 6) savedProfilesList.length = 6;
+      safeStorage.setItem(PROFILES_LIST_KEY, JSON.stringify(savedProfilesList));
+    }
+
+    function quickSignInProfile(email) {
+      const found = savedProfilesList.find(p => p.email === email);
+      if (!found) return;
+      currentProfile = { email: found.email, name: found.name };
+      saveProfileToList(currentProfile);
+      safeStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile));
+      loadMeta();
+      updateMetaUI();
+      updateProfileHeaderBtn();
+      closeModal('profileAuthModal');
+      AudioSys.sfxUpgrade();
+      showToast('✅ Вхід виконано: ' + currentProfile.name);
+      if (pendingLaunchGameId) {
+        const gid = pendingLaunchGameId;
+        pendingLaunchGameId = null;
+        launchGame(gid);
+      }
+    }
+
+    function removeSavedProfile(email) {
+      savedProfilesList = savedProfilesList.filter(p => p.email !== email);
+      safeStorage.setItem(PROFILES_LIST_KEY, JSON.stringify(savedProfilesList));
+      renderProfileModal();
+    }
+
+    function updateProfileHeaderBtn() {
+      const btn = document.getElementById('hubProfileBtn');
+      if (!btn) return;
+      if (currentProfile && currentProfile.email) {
+        btn.textContent = '👤 ' + (currentProfile.name || currentProfile.email.split('@')[0]);
+        btn.style.borderColor = 'var(--emerald)';
+        btn.style.color = '#34d399';
+      } else {
+        btn.textContent = '👤 Увійти (Google)';
+        btn.style.borderColor = 'var(--cyan)';
+        btn.style.color = '#67e8f9';
+      }
+    }
+
+    function renderProfileModal() {
+      const body = document.getElementById('profileAuthBody');
+      if (!body) return;
+      if (currentProfile && currentProfile.email) {
+        const letter = (currentProfile.name || currentProfile.email)[0].toUpperCase();
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;gap:12px;background:#090e1a;border:2px solid var(--emerald);padding:12px;">
+            <div style="width:38px;height:38px;background:#10b981;color:#042f2e;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${escapeHtml(letter)}</div>
+            <div style="min-width:0;">
+              <div style="font-size:14px;font-weight:900;color:#fff;">${escapeHtml(currentProfile.name)}</div>
+              <div style="font-size:11px;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(currentProfile.email)}</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#94a3b8;line-height:1.45;">
+            Усі ваші 3 слоти, яйця, кристали та скіни автоматично зберігаються для цього акаунта.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-emerald" style="flex:1;padding:9px;font-size:12px;" onclick="exportSaveBackup()">📋 Копіювати бекап</button>
+            <button class="btn btn-rose" style="flex:1;padding:9px;font-size:12px;" onclick="logoutProfile()">🚪 Вийти</button>
+          </div>
+        `;
+      } else {
+        const listHtml = savedProfilesList.map(p => {
+          const letter = (p.name || p.email)[0].toUpperCase();
+          return `
+            <div style="display:flex;align-items:center;border-bottom:1px solid var(--border);padding:8px 0;gap:8px;">
+              <button onclick="quickSignInProfile('${escapeHtml(p.email)}')" style="flex:1;display:flex;align-items:center;gap:12px;background:none;border:none;color:inherit;cursor:pointer;text-align:left;padding:4px 0;">
+                <span style="width:32px;height:32px;background:#7c2d12;color:#fff;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #000;">${escapeHtml(letter)}</span>
+                <span style="min-width:0;">
+                  <div style="font-size:13px;font-weight:800;color:#fff;">${escapeHtml(p.name)}</div>
+                  <div style="font-size:11px;color:#94a3b8;">${escapeHtml(p.email)}</div>
+                </span>
+              </button>
+              <button class="btn btn-dark" style="padding:4px 8px;font-size:10px;" onclick="removeSavedProfile('${escapeHtml(p.email)}')" title="Прибрати">✕</button>
+            </div>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div>
+            <div style="font-size:20px;font-weight:900;color:#fff;">Оберіть акаунт</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Перехід у додаток <span style="color:#67e8f9;">«КУРКА-ХАБ»</span></div>
+          </div>
+          <button class="btn" style="width:100%;padding:11px 14px;font-size:13px;background:#fff;color:#090e1a;margin:4px 0;" onclick="signInWithGoogleFirebase()">
+            <span style="color:#4285f4;font-weight:900;font-size:15px;">G</span>
+            <span>Увійти через акаунт Google</span>
+          </button>
+          <div style="border-top:1px solid var(--border);">
+            ${listHtml}
+            <button onclick="toggleOtherAccountForm()" style="width:100%;display:flex;align-items:center;gap:12px;background:none;border:none;border-bottom:1px solid var(--border);color:#e2e8f0;cursor:pointer;padding:10px 0;text-align:left;font-size:13px;font-weight:700;">
+              <span style="width:32px;height:32px;border:2px solid #94a3b8;color:#94a3b8;display:inline-flex;align-items:center;justify-content:center;">👤</span>
+              <span>Використати інший акаунт</span>
+            </button>
+          </div>
+          <div id="otherAccountForm" class="${savedProfilesList.length > 0 ? 'hidden' : ''}" style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
+            <input id="authEmailInput" type="email" class="field-input" placeholder="yourname@gmail.com" />
+            <input id="authNameInput" type="text" class="field-input" placeholder="Ім’я (наприклад: Luka)" />
+            <button class="btn btn-cyan" style="width:100%;padding:10px;font-size:12px;" onclick="signInWithProfile()">Далі ➡️</button>
+          </div>
+        `;
+
+      }
+    }
+
+
+    async function signInWithGoogleFirebase() {
+      const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+      if (!isHttp || !fbAuth) {
+        const f = document.getElementById('otherAccountForm');
+        if (f) f.classList.remove('hidden');
+        showToast('ℹ️ Офіційний Google-вхід запрацює на GitHub Pages (https://). Зараз увійдіть нижче!', 'cyan');
+        return;
+      }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        const res = await fbAuth.signInWithPopup(provider);
+        if (res && res.user) await applyFirebaseUser(res.user);
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+          try { await fbAuth.signInWithRedirect(provider); } catch (e2) {
+            showToast('Помилка Google-входу (перевірте Authorized domains у Firebase): ' + (e2.message || ''), 'rose');
+          }
+        } else {
+          showToast('Не вдалося увійти через Google: ' + (err && err.message ? err.message : 'перевірте домен у Firebase'), 'rose');
+        }
+      }
+    }
+
+    async function applyFirebaseUser(user) {
+      if (!user || !user.email) return;
+      currentProfile = {
+        uid: user.uid,
+        email: user.email,
+        name: user.displayName || user.email.split('@')[0]
+      };
+      saveProfileToList(currentProfile);
+      safeStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile));
+      await loadCloudSaveForUser(user.uid);
+      loadMeta(); updateMetaUI(); updateProfileHeaderBtn();
+      closeModal('profileAuthModal');
+      AudioSys.sfxUpgrade();
+      showToast('✅ Google Вхід: ' + currentProfile.name);
+      if (pendingLaunchGameId) {
+        const gid = pendingLaunchGameId;
+        pendingLaunchGameId = null;
+        launchGame(gid);
+      }
+    }
+
+    async function loadCloudSaveForUser(uid) {
+      if (!fbDb || !uid) return;
+      try {
+        const doc = await fbDb.collection('saves').doc(uid).get();
+        if (doc.exists) {
+          const data = doc.data();
+          if (data && data.meta) safeStorage.setItem(getMetaKey(), JSON.stringify(data.meta));
+          if (data && data.slots) {
+            Object.keys(data.slots).forEach(k => safeStorage.setItem(getSlotKey(k), JSON.stringify(data.slots[k])));
+          }
+        }
+      } catch (e) {}
+    }
+
+    let cloudSyncTimer = null;
+    function scheduleCloudSync() {
+      if (!fbDb || !currentProfile || !currentProfile.uid) return;
+      if (cloudSyncTimer) return;
+      cloudSyncTimer = setTimeout(async () => {
+        cloudSyncTimer = null;
+        try {
+          const slots = {};
+          for (let i = 1; i <= 3; i++) {
+            const raw = safeStorage.getItem(getSlotKey(i));
+            if (raw) slots[i] = JSON.parse(raw);
+          }
+          await fbDb.collection('saves').doc(currentProfile.uid).set({
+            email: currentProfile.email,
+            meta: metaData,
+            slots,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {}
+      }, 2000);
+    }
+
+    function toggleOtherAccountForm() {
+      const el = document.getElementById('otherAccountForm');
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function handleGoogleCredentialResponse(resp) {
+      try {
+        const base64 = resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const payload = JSON.parse(decodeURIComponent(escape(atob(base64))));
+        if (payload && payload.email) {
+          currentProfile = { email: payload.email, name: payload.name || payload.email.split('@')[0] };
+          saveProfileToList(currentProfile);
+          safeStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile));
+          loadMeta(); updateMetaUI(); updateProfileHeaderBtn();
+          closeModal('profileAuthModal');
+          AudioSys.sfxUpgrade();
+          showToast('✅ Google Вхід: ' + currentProfile.name);
+          if (pendingLaunchGameId) { const gid = pendingLaunchGameId; pendingLaunchGameId = null; launchGame(gid); }
+        }
+      } catch (e) { showToast('Помилка Google авторизації', 'rose'); }
+    }
+
+    function signInWithProfile() {
+      const emailEl = document.getElementById('authEmailInput');
+      const nameEl = document.getElementById('authNameInput');
+      const email = emailEl ? emailEl.value.trim() : '';
+      if (!email || !email.includes('@')) {
+        showToast('Введіть коректний Google email (наприклад, name@gmail.com)!', 'rose');
+        return;
+      }
+      const name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : email.split('@')[0];
+      currentProfile = { email, name };
+      saveProfileToList(currentProfile);
+      safeStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile));
+      loadMeta();
+      updateMetaUI();
+      updateProfileHeaderBtn();
+      closeModal('profileAuthModal');
+      AudioSys.sfxUpgrade();
+      showToast('✅ Вітаємо, ' + name + '! Профіль активовано.');
+      if (pendingLaunchGameId) {
+        const gid = pendingLaunchGameId;
+        pendingLaunchGameId = null;
+        launchGame(gid);
+      }
+    }
+
+    function logoutProfile() {
+      if (isChickenGameRunning) exitGameTheater();
+      try { if (fbAuth) fbAuth.signOut(); } catch (e) {}
+      currentProfile = null;
+      safeStorage.removeItem(PROFILE_KEY);
+      updateProfileHeaderBtn();
+      renderProfileModal();
+      showToast('Ви вийшли з профілю.', 'cyan');
+    }
+
     function bootHub() {
+      if (GOOGLE_CLIENT_ID && !document.getElementById('googleGsiScript')) {
+        const sc = document.createElement('script');
+        sc.id = 'googleGsiScript'; sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+        document.head.appendChild(sc);
+      }
       loadHubData();
+      loadProfileState();
+      try { if (fbAuth) { fbAuth.onAuthStateChanged(u => { if (u && (!currentProfile || currentProfile.uid !== u.uid)) applyFirebaseUser(u); }); } } catch (e) {}
       loadMeta();
       renderGamesCatalog();
-      updateDonateStatusUI();
       updateMetaUI();
       resizeTheaterCanvas();
       lastFrameTime = performance.now();
