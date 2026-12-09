@@ -733,15 +733,16 @@
     <div class="hub-nav-inner">
       <div class="brand-mark" onclick="switchHubSection('games')">
         <span style="font-size:24px;">🐔</span>
-        <span>КУРКА-ХАБ</span>
-        <span style="font-size:10px;background:rgba(34,211,238,0.16);color:#67e8f9;border:1px solid rgba(34,211,238,0.4);padding:2px 7px;border-radius:99px;">СТУДІЯ ІГОР</span>
+        <span data-i18n="brand_name">CHICKEN-HUB</span>
+        <span style="font-size:10px;background:rgba(34,211,238,0.16);color:#67e8f9;border:1px solid rgba(34,211,238,0.4);padding:2px 7px;border-radius:99px;" data-i18n="brand_studio">GAME STUDIO</span>
       </div>
 
       <nav class="nav-tabs">
-        <button id="hubTab_games" class="nav-tab-btn active" onclick="switchHubSection('games')">🎮 Усі ігри</button>
-        <button id="hubTab_donate" class="nav-tab-btn" onclick="switchHubSection('donate')">💛 Підтримати / Донат</button>
-        <button id="hubTab_add" class="nav-tab-btn" onclick="switchHubSection('add')">➕ Додати гру</button>
-        <button id="hubProfileBtn" class="nav-tab-btn" style="border-color:var(--cyan);color:#67e8f9;" onclick="openModal('profileAuthModal')">👤 Увійти (Google)</button>
+        <button id="hubTab_games" class="nav-tab-btn active" onclick="switchHubSection('games')" data-i18n="nav_games">🎮 All Games</button>
+        <button id="hubTab_donate" class="nav-tab-btn" onclick="switchHubSection('donate')" data-i18n="nav_donate">💛 Support / Donate</button>
+        <button id="hubTab_add" class="nav-tab-btn" onclick="switchHubSection('add')" data-i18n="nav_add">➕ Add Game</button>
+        <button id="hubProfileBtn" class="nav-tab-btn" style="border-color:var(--cyan);color:#67e8f9;" onclick="openModal('profileAuthModal')" data-i18n="nav_login">👤 Sign in (Google)</button>
+        <button id="hubSettingsBtn" class="nav-tab-btn" onclick="openModal('settingsModal')" title="Settings">⚙️</button>
       </nav>
     </div>
   </header>
@@ -751,18 +752,18 @@
     <!-- Hero -->
     <section class="hero-banner">
       <div>
-        <span class="pill-badge">🚀 Веб-платформа для iPhone, Android та ПК</span>
-        <h1 class="hero-title">Твій ігровий сайт: «Операція: Курка-Ніндзя» та нові ігри разом</h1>
+        <span class="pill-badge" data-i18n="hero_badge">🚀 Web platform for iPhone, Android & PC</span>
+        <h1 class="hero-title" data-i18n="hero_title">Your Game Hub: «Operation: Chicken Ninja» & New Games Together</h1>
         <p class="hero-desc">
-          Запускай ігри прямо в браузері без скачування, додавай нові проєкти до каталогу, які ми робимо разом, та керуй своїм посиланням на донати.
+          <span data-i18n="hero_desc">Play games right in your browser with no downloads, add new projects we build together to the catalog, and manage your donate link.</span>
         </p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button class="btn btn-gold" style="padding:11px 16px;font-size:13px;" onclick="launchGame('chicken_ninja')">
-          🐔 Грати в Курку-Ніндзя
+          <span data-i18n="hero_play">🐔 Play Chicken Ninja</span>
         </button>
         <button class="btn btn-cyan" style="padding:11px 16px;font-size:13px;" onclick="switchHubSection('donate')">
-          💛 Донат і Картка
+          <span data-i18n="hero_donate">💛 Donate & Card</span>
         </button>
       </div>
     </section>
@@ -770,8 +771,8 @@
     <!-- SECTION 1: ALL GAMES CATALOG -->
     <section id="section_games">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <h2 style="margin:0;font-size:18px;font-weight:900;color:#fff;">🕹️ Каталог ігор студії</h2>
-        <span style="font-size:12px;color:var(--muted);">Оберіть гру для запуску в повноекранному плеєрі</span>
+        <h2 style="margin:0;font-size:18px;font-weight:900;color:#fff;" data-i18n="catalog_title">🕹️ Studio Game Catalog</h2>
+        <span style="font-size:12px;color:var(--muted);" data-i18n="catalog_sub">Pick a game to launch in fullscreen player</span>
       </div>
       <div id="gamesCatalogGrid" class="games-grid"></div>
     </section>
@@ -779,23 +780,23 @@
     <!-- SECTION 2: DONATE & CARD LINK -->
     <section id="section_donate" class="hidden">
       <div class="panel-box" style="border-color:var(--gold);">
-        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:var(--gold);">💛 Підтримати проєкт (Monobank)</h2>
+        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:var(--gold);" data-i18n="donate_sec_title">💛 Support Project (Monobank)</h2>
         <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;">
-          Підтримати розробку або придбати ігрові набори можна напряму через захищену сторінку Monobank (картка Visa/Mastercard, Apple Pay, Google Pay).
+          <span data-i18n="donate_sec_desc">Support development or buy in-game packs directly via the secure Monobank page (Visa/Mastercard, Apple Pay, Google Pay).</span>
         </p>
 
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;">
           <a href="https://send.monobank.ua/jar/763s6VyTFe" target="_blank" rel="noopener noreferrer"
             class="btn btn-gold" style="padding:11px 18px;font-size:13px;text-decoration:none;">
-            💳 Відкрити Monobank
+            <span data-i18n="donate_open_mono">💳 Open Monobank</span>
           </a>
           <button class="btn btn-cyan" style="padding:11px 16px;font-size:13px;" onclick="copyDonateUrl()">
-            📋 Копіювати посилання
+            <span data-i18n="donate_copy_link">📋 Copy Link</span>
           </button>
         </div>
 
         <div style="background:rgba(15,23,42,0.8);border:1px solid var(--border);padding:12px;font-size:12px;color:#94a3b8;line-height:1.45;">
-          <strong style="color:#fff;">Безпека:</strong> Усі платежі проходять на захищеній сторінці Monobank. Посилання закріплене в коді й не може бути змінене відвідувачами.
+          <span data-i18n-html="donate_sec_safe"><strong style="color:#fff;">Security:</strong> All payments go through the secure Monobank page. The link is locked in code and cannot be changed by visitors.</span>
         </div>
       </div>
     </section>
@@ -803,22 +804,22 @@
     <!-- SECTION 3: ADD NEW GAME TO CATALOG -->
     <section id="section_add" class="hidden">
       <div class="panel-box" style="border-color:var(--cyan);">
-        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#67e8f9;">➕ Додати нову гру до каталогу «КУРКА-ХАБ»</h2>
+        <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#67e8f9;" data-i18n="add_title">➕ Add a New Game to «CHICKEN-HUB»</h2>
         <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;">
-          Коли ми з тобою зробимо нову гру або ти захочеш додати гру за посиланням — додай її сюди, і вона з’явиться на головному екрані сайту.
+          <span data-i18n="add_desc">When we make a new game together or you want to add one by URL — add it here and it will appear on the main page.</span>
         </p>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:12px;">
           <div>
-            <label class="field-label" for="newGameTitle">Назва гри *</label>
+            <label class="field-label" for="newGameTitle" data-i18n="add_name_lbl">Game Title *</label>
             <input id="newGameTitle" type="text" class="field-input" placeholder="Наприклад: Курка-Гонщик 2D" />
           </div>
           <div>
-            <label class="field-label" for="newGameIcon">Іконка (емодзі)</label>
+            <label class="field-label" for="newGameIcon" data-i18n="add_icon_lbl">Icon (emoji)</label>
             <input id="newGameIcon" type="text" class="field-input" value="🎮" maxlength="4" />
           </div>
           <div>
-            <label class="field-label" for="newGameBadge">Мітка / Бейдж</label>
+            <label class="field-label" for="newGameBadge" data-i18n="add_badge_lbl">Tag / Badge</label>
             <select id="newGameBadge" class="field-select">
               <option value="Новинка">Новинка</option>
               <option value="Аркада">Аркада</option>
@@ -827,7 +828,7 @@
             </select>
           </div>
           <div>
-            <label class="field-label" for="newGameMode">Тип запуску</label>
+            <label class="field-label" for="newGameMode" data-i18n="add_mode_lbl">Launch Type</label>
             <select id="newGameMode" class="field-select" onchange="toggleNewGameUrlField()">
               <option value="ball_arena">Вбудована міні-гра: Удар М'ячем</option>
               <option value="chicken_ninja">Вбудована гра: Курка-Ніндзя</option>
@@ -838,21 +839,21 @@
         </div>
 
         <div id="newGameUrlWrap" class="hidden" style="margin-bottom:12px;">
-          <label class="field-label" for="newGameUrl">Посилання на гру (https://...)</label>
+          <label class="field-label" for="newGameUrl" data-i18n="add_url_lbl">Game URL (https://...)</label>
           <input id="newGameUrl" type="url" class="field-input" placeholder="https://example.com/my-game" />
         </div>
 
         <div style="margin-bottom:14px;">
-          <label class="field-label" for="newGameDesc">Опис гри</label>
+          <label class="field-label" for="newGameDesc" data-i18n="add_desc_lbl">Game Description</label>
           <textarea id="newGameDesc" rows="2" class="field-textarea" placeholder="Короткий опис геймплею та керування..."></textarea>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button class="btn btn-cyan" style="padding:10px 18px;font-size:13px;" onclick="addCustomGameToHub()">
-            ✅ Додати в каталог
+            <span data-i18n="add_btn">✅ Add to Catalog</span>
           </button>
           <button class="btn btn-dark" style="padding:10px 14px;font-size:12px;" onclick="resetCatalogToDefault()">
-            🔄 Відновити стандартний список ігор
+            <span data-i18n="add_reset_btn">🔄 Restore Default Games</span>
           </button>
         </div>
       </div>
@@ -864,7 +865,7 @@
     <div class="theater-topbar">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;">
         <button class="btn btn-dark" style="padding:7px 12px;font-size:12px;" onclick="exitGameTheater()">
-          ⬅️ Назад до каталогу
+          <span data-i18n="back_to_hub">⬅️ Back to Catalog</span>
         </button>
         <span id="theaterGameTitle" style="font-weight:900;font-size:14px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
           Гра
@@ -872,10 +873,10 @@
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
         <button id="theaterDonateBtn" class="btn btn-purple" style="padding:6px 10px;font-size:11px;" onclick="openExternalDonateLink()">
-          💛 Донат
+          <span data-i18n="btn_donate_short">💛 Donate</span>
         </button>
         <button id="theaterMenuBtn" class="btn btn-dark hidden" style="padding:6px 10px;font-size:11px;" onclick="returnToChickenSlots()">
-          💾 Слоти
+          <span data-i18n="btn_slots_short">💾 Slots</span>
         </button>
       </div>
     </div>
@@ -894,7 +895,7 @@
           <div class="stat-pill" style="border-color:#fbbf24;">
             <span style="font-size:16px;">🥚</span>
             <div>
-              <div class="stat-label">Яйця</div>
+              <div class="stat-label" data-i18n="hud_eggs">Eggs</div>
               <div class="stat-val"><span id="hudTotalEggs">0</span><span style="color:#94a3b8;font-weight:600;">/1M</span></div>
               <div class="progress-track"><div id="hudEggProgress" class="progress-fill"></div></div>
             </div>
@@ -903,7 +904,7 @@
           <div class="stat-pill" style="border-color:#10b981;">
             <span style="font-size:15px;">🎒</span>
             <div>
-              <div class="stat-label">Дзьоб</div>
+              <div class="stat-label" data-i18n="hud_beak">Beak</div>
               <div class="stat-val"><span id="hudCarry">0</span>/<span id="hudMaxCarry">5</span></div>
             </div>
           </div>
@@ -911,7 +912,7 @@
           <div class="stat-pill" style="border-color:#eab308;">
             <span style="font-size:15px;">🪙</span>
             <div>
-              <div class="stat-label">Монети</div>
+              <div class="stat-label" data-i18n="hud_coins">Coins</div>
               <div id="hudCoins" class="stat-val" style="color:#fde047;">0</div>
             </div>
           </div>
@@ -919,7 +920,7 @@
           <div class="stat-pill" style="border-color:#f43f5e;">
             <span style="font-size:15px;">🚨</span>
             <div>
-              <div class="stat-label">Охорона</div>
+              <div class="stat-label" data-i18n="hud_sec">Security</div>
               <div class="stat-val" style="color:#fb7185;">Рів. <span id="hudSecurityLvl">1</span>/10</div>
             </div>
           </div>
@@ -927,18 +928,18 @@
           <div class="stat-pill" style="border-color:#22d3ee;">
             <span style="font-size:15px;">💎</span>
             <div>
-              <div class="stat-label">Кристали</div>
+              <div class="stat-label" data-i18n="hud_crystals">Crystals</div>
               <div id="hudCrystals" class="stat-val" style="color:#67e8f9;">0</div>
             </div>
           </div>
         </div>
 
         <div class="ck-hud-group">
-          <button class="btn btn-gold" style="padding:6px 10px;font-size:11px;" onclick="openModal('upgradesModal')">🛠️ Поліпшення</button>
-          <button class="btn btn-rose" style="padding:6px 10px;font-size:11px;" onclick="openUpgradesAtTab('gadgets')">💣 Пастки</button>
-          <button class="btn btn-cyan" style="padding:6px 9px;font-size:11px;" onclick="openModal('crystalsModal')">💎 Скіни</button>
-          <button class="btn btn-purple" style="padding:6px 9px;font-size:11px;" onclick="openModal('donateModal')">👑 Бонуси</button>
-          <button id="adminHudBtn" class="btn btn-rose hidden" style="padding:6px 8px;font-size:11px;" onclick="openModal('adminModal')" title="Панель Адміна">🛠️ АДМІН</button>
+          <button class="btn btn-gold" style="padding:6px 10px;font-size:11px;" onclick="openModal('upgradesModal')" data-i18n="hud_upgrades">🛠️ Upgrades</button>
+          <button class="btn btn-rose" style="padding:6px 10px;font-size:11px;" onclick="openUpgradesAtTab('gadgets')" data-i18n="hud_traps">💣 Traps</button>
+          <button class="btn btn-cyan" style="padding:6px 9px;font-size:11px;" onclick="openModal('crystalsModal')" data-i18n="hud_skins">💎 Skins</button>
+          <button class="btn btn-purple" style="padding:6px 9px;font-size:11px;" onclick="openModal('donateModal')" data-i18n="hud_bonuses">👑 Bonuses</button>
+          <button id="adminHudBtn" class="btn btn-rose hidden" style="padding:6px 8px;font-size:11px;" onclick="openModal('adminModal')" data-i18n="hud_admin">🛠️ ADMIN</button>
           <button class="btn btn-dark" style="padding:6px 8px;font-size:12px;" onclick="openModal('settingsModal')" title="Налаштування">⚙️</button>
           <button class="btn btn-emerald" style="padding:6px 8px;font-size:12px;" onclick="saveCurrentGame(true)" title="Зберегти">💾</button>
         </div>
@@ -948,18 +949,18 @@
         <div style="font-size:22px;background:#f59e0b;border-radius:11px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🐓</div>
         <div style="flex:1;min-width:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:10px;font-weight:900;color:#fbbf24;text-transform:uppercase;">Півень-Інструктор</span>
+            <span style="font-size:10px;font-weight:900;color:#fbbf24;text-transform:uppercase;" data-i18n="rooster_name">Rooster Instructor</span>
             <button onclick="hideAssistant()" style="background:none;border:none;color:#94a3b8;font-weight:900;cursor:pointer;padding:0 3px;">✕</button>
           </div>
           <div id="assistantText" style="font-size:11px;color:#e2e8f0;margin-top:2px;line-height:1.3;">
-            Кради яйця з курників та неси у гніздо. Використовуй пастки [1-5] проти охорони!
+            <span data-i18n="rooster_default">Steal eggs from coops and bring them to the nest. Use traps [1-5] against guards!</span>
           </div>
         </div>
       </div>
           <div id="minimapBox" class="hidden"><canvas id="minimapCanvas" width="132" height="88"></canvas></div>
         </div>
       </div>
-      <div id="alertBanner" class="hidden">⚠️ УВАГА! ЛИСИЦІ НАПАДАЮТЬ НА ГНІЗДО!</div>
+      <div id="alertBanner" class="hidden" data-i18n="fox_attack_banner">⚠️ WARNING! FOXES ARE ATTACKING THE NEST!</div>
 
       <div id="gadgetsHotbar" class="hidden"></div>
 
@@ -970,11 +971,11 @@
         <div class="touch-actions">
           <button id="btnTouchAction" class="touch-btn" style="background:#10b981;color:#042f2e;">
             <span style="font-size:17px;">⚡</span>
-            <span>ДІЯ/КУП</span>
+            <span data-i18n="touch_act">ACT/BUY</span>
           </button>
           <button id="btnTouchSneak" class="touch-btn" style="background:#4f46e5;color:#fff;">
             <span style="font-size:17px;">🥷</span>
-            <span>СТЕЛС</span>
+            <span data-i18n="touch_sneak">SNEAK</span>
           </button>
         </div>
       </div>
@@ -991,17 +992,17 @@
         <div style="width:100%;max-width:720px;background:rgba(15,23,42,0.96);border:2px solid var(--gold);border-radius:22px;padding:18px;margin:auto 0;">
           <div style="text-align:center;margin-bottom:12px;">
             <span class="pill-badge">GTA 1 TOP-DOWN STEALTH</span>
-            <h2 style="margin:6px 0 4px;font-size:24px;font-weight:900;color:var(--gold);">🐔 ОПЕРАЦІЯ: КУРКА-НІНДЗЯ</h2>
-            <p style="margin:0;font-size:12px;color:#cbd5e1;">Обери слот збереження або почни нову гру. Мета: <strong>1 000 000 яєць</strong>!</p>
+            <h2 style="margin:6px 0 4px;font-size:24px;font-weight:900;color:var(--gold);" data-i18n="ck_title">🐔 OPERATION: CHICKEN NINJA</h2>
+            <p style="margin:0;font-size:12px;color:#cbd5e1;"><span data-i18n-html="ck_subtitle">Choose a save slot or start a new game. Goal: <strong>1,000,000 eggs</strong>!</span></p>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
             <div class="stat-pill" style="border-color:#22d3ee;">
               <span>💎</span>
-              <span style="font-size:12px;color:#cbd5e1;">Кристали:</span>
+              <span style="font-size:12px;color:#cbd5e1;" data-i18n="lbl_crystals">Crystals:</span>
               <span id="menuCrystals" style="font-size:14px;font-weight:900;color:#67e8f9;">0</span>
             </div>
-            <button class="btn btn-cyan" style="padding:8px 13px;font-size:12px;" onclick="openModal('crystalsModal')">💎 Скіни та Бусти</button>
-            <button class="btn btn-purple" style="padding:8px 13px;font-size:12px;" onclick="openModal('donateModal')">👑 Ігрові Набори</button>
+            <button class="btn btn-cyan" style="padding:8px 13px;font-size:12px;" onclick="openModal('crystalsModal')"><span data-i18n="btn_skins_boosts">💎 Skins & Boosts</span></button>
+            <button class="btn btn-purple" style="padding:8px 13px;font-size:12px;" onclick="openModal('donateModal')"><span data-i18n="btn_packs">👑 Game Packs</span></button>
           </div>
           <div id="saveSlotsContainer" class="slots-grid"></div>
         </div>
@@ -1013,14 +1014,14 @@
           <div class="stat-pill" style="border-color:#fbbf24;">
             <span>⚽</span>
             <div>
-              <div class="stat-label">Рахунок / Рівень</div>
+              <div class="stat-label" data-i18n="ball_score_lvl">Score / Level</div>
               <div class="stat-val"><span id="ballScore">0</span> · Рів. <span id="ballLevel">1</span></div>
             </div>
           </div>
           <div class="stat-pill" style="border-color:#10b981;">
             <span>🪙</span>
             <div>
-              <div class="stat-label">Монети арени</div>
+              <div class="stat-label" data-i18n="ball_coins">Arena Coins</div>
               <div id="ballCoins" class="stat-val" style="color:#fde047;">0</div>
             </div>
           </div>
@@ -1039,7 +1040,7 @@
   <div id="newGameModal" class="overlay-backdrop hidden">
     <div class="modal-card" style="max-width:500px;">
       <div class="modal-header">
-        <div style="font-size:16px;font-weight:900;color:var(--gold);">🚀 Нова гра (Слот <span id="newGameSlotNum">1</span>)</div>
+        <div style="font-size:16px;font-weight:900;color:var(--gold);"><span data-i18n="new_game_title">🚀 New Game (Slot</span> <span id="newGameSlotNum">1</span>)</div>
         <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('newGameModal')">✕</button>
       </div>
       <div class="modal-body scroll-box">
@@ -1047,39 +1048,39 @@
           <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
             <input type="radio" name="difficulty" value="easy" checked style="accent-color:#10b981;width:18px;height:18px;">
             <div style="flex:1;">
-              <div style="font-weight:900;color:#34d399;font-size:13px;">🌱 Легка</div>
-              <div style="font-size:11px;color:#cbd5e1;">Спокійні патрулі, легший старт.</div>
+              <div style="font-weight:900;color:#34d399;font-size:13px;" data-i18n="diff_easy">🌱 Easy</div>
+              <div style="font-size:11px;color:#cbd5e1;" data-i18n="diff_easy_desc">Calm patrols, easier start.</div>
             </div>
             <span style="font-weight:900;color:#67e8f9;font-size:12px;">+50 💎</span>
           </label>
           <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
             <input type="radio" name="difficulty" value="medium" style="accent-color:#fbbf24;width:18px;height:18px;">
             <div style="flex:1;">
-              <div style="font-weight:900;color:#fbbf24;font-size:13px;">🐔 Нормальна</div>
-              <div style="font-size:11px;color:#cbd5e1;">Класичний баланс стелсу та рейдів.</div>
+              <div style="font-weight:900;color:#fbbf24;font-size:13px;" data-i18n="diff_medium">🐔 Medium</div>
+              <div style="font-size:11px;color:#cbd5e1;" data-i18n="diff_medium_desc">Classic stealth & raid balance.</div>
             </div>
             <span style="font-weight:900;color:#67e8f9;font-size:12px;">+150 💎</span>
           </label>
           <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
             <input type="radio" name="difficulty" value="hard" style="accent-color:#fb923c;width:18px;height:18px;">
             <div style="flex:1;">
-              <div style="font-weight:900;color:#fb923c;font-size:13px;">🔥 Хардкор</div>
-              <div style="font-size:11px;color:#cbd5e1;">Швидка охорона, собаки та часті лисиці.</div>
+              <div style="font-weight:900;color:#fb923c;font-size:13px;" data-i18n="diff_hard">🔥 Hard</div>
+              <div style="font-size:11px;color:#cbd5e1;" data-i18n="diff_hard_desc">Fast guards, dogs & frequent foxes.</div>
             </div>
             <span style="font-weight:900;color:#67e8f9;font-size:12px;">+400 💎</span>
           </label>
           <label class="slot-card" style="cursor:pointer;flex-direction:row;align-items:center;">
             <input type="radio" name="difficulty" value="nightmare" style="accent-color:#f43f5e;width:18px;height:18px;">
             <div style="flex:1;">
-              <div style="font-weight:900;color:#fb7185;font-size:13px;">💀 Кошмар</div>
-              <div style="font-size:11px;color:#cbd5e1;">Максимальна складність і нагорода.</div>
+              <div style="font-weight:900;color:#fb7185;font-size:13px;" data-i18n="diff_nightmare">💀 Nightmare</div>
+              <div style="font-size:11px;color:#cbd5e1;" data-i18n="diff_nightmare_desc">Maximum difficulty and reward.</div>
             </div>
             <span style="font-weight:900;color:#67e8f9;font-size:12px;">+1000 💎</span>
           </label>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button class="btn btn-dark" style="padding:9px 14px;font-size:12px;" onclick="closeModal('newGameModal')">Скасувати</button>
-          <button class="btn btn-gold" style="padding:9px 16px;font-size:12px;" onclick="confirmStartNewGame()">Почати ➡️</button>
+          <button class="btn btn-dark" style="padding:9px 14px;font-size:12px;" onclick="closeModal('newGameModal')" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn btn-gold" style="padding:9px 16px;font-size:12px;" onclick="confirmStartNewGame()" data-i18n="btn_start">Start ➡️</button>
         </div>
       </div>
     </div>
@@ -1090,7 +1091,7 @@
     <div class="modal-card" style="max-width:620px;">
       <div class="modal-header">
         <span id="cutsceneBadge" style="font-size:11px;font-weight:900;color:var(--gold);text-transform:uppercase;">🎬 КАТСЦЕНА</span>
-        <button class="btn btn-dark" style="padding:5px 10px;font-size:11px;" onclick="skipCutscene()">Пропустити ⏭️</button>
+        <button class="btn btn-dark" style="padding:5px 10px;font-size:11px;" onclick="skipCutscene()" data-i18n="btn_skip">Skip ⏭️</button>
       </div>
       <canvas id="cutsceneCanvas"></canvas>
       <div class="modal-body scroll-box">
@@ -1098,7 +1099,7 @@
         <p id="cutsceneDesc" style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.45;"></p>
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <div id="cutsceneDots" style="display:flex;gap:6px;"></div>
-          <button id="cutsceneNextBtn" class="btn btn-gold" style="padding:9px 16px;font-size:12px;" onclick="nextCutsceneSlide()">Далі ➡️</button>
+          <button id="cutsceneNextBtn" class="btn btn-gold" style="padding:9px 16px;font-size:12px;" onclick="nextCutsceneSlide()" data-i18n="btn_next">Next ➡️</button>
         </div>
       </div>
     </div>
@@ -1108,7 +1109,7 @@
   <div id="upgradesModal" class="overlay-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <div style="font-size:15px;font-weight:900;color:var(--gold);">🛠️ Штаб Поліпшень та Пасток</div>
+        <div style="font-size:15px;font-weight:900;color:var(--gold);"><span data-i18n="upg_modal_title">🛠️ Upgrades & Traps HQ</span></div>
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="background:#090e1a;border:1px solid #eab308;color:#fde047;font-weight:900;font-size:12px;padding:4px 9px;border-radius:9px;">
             🪙 <span id="modalCoinsDisplay">0</span>
@@ -1117,11 +1118,11 @@
         </div>
       </div>
       <div class="tabs-bar">
-        <button id="tabBtn_hero" class="tab-btn active" onclick="switchUpgradeTab('hero')">🐔 Курка-Герой</button>
-        <button id="tabBtn_gadgets" class="tab-btn" onclick="switchUpgradeTab('gadgets')">💣 Пастки</button>
-        <button id="tabBtn_workers" class="tab-btn" onclick="switchUpgradeTab('workers')">🐥 Робітники</button>
-        <button id="tabBtn_defense" class="tab-btn" onclick="switchUpgradeTab('defense')">🛡️ Захист</button>
-        <button id="tabBtn_tech" class="tab-btn" onclick="switchUpgradeTab('tech')">🦾 Спец-Вантажі</button>
+        <button id="tabBtn_hero" class="tab-btn active" onclick="switchUpgradeTab('hero')" data-i18n="tab_hero">🐔 Hero Chicken</button>
+        <button id="tabBtn_gadgets" class="tab-btn" onclick="switchUpgradeTab('gadgets')" data-i18n="tab_gadgets">💣 Traps</button>
+        <button id="tabBtn_workers" class="tab-btn" onclick="switchUpgradeTab('workers')" data-i18n="tab_workers">🐥 Workers</button>
+        <button id="tabBtn_defense" class="tab-btn" onclick="switchUpgradeTab('defense')" data-i18n="tab_defense">🛡️ Defense</button>
+        <button id="tabBtn_tech" class="tab-btn" onclick="switchUpgradeTab('tech')" data-i18n="tab_tech">🦾 Special Cargo</button>
       </div>
       <div id="upgradesContent" class="modal-body scroll-box"></div>
     </div>
@@ -1131,7 +1132,7 @@
   <div id="crystalsModal" class="overlay-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header" style="border-color:var(--cyan);">
-        <div style="font-size:15px;font-weight:900;color:#67e8f9;">💎 Кристальний Магазин</div>
+        <div style="font-size:15px;font-weight:900;color:#67e8f9;"><span data-i18n="crystals_title">💎 Crystal Shop</span></div>
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="background:#090e1a;border:1px solid var(--cyan);color:#67e8f9;font-weight:900;font-size:12px;padding:4px 9px;border-radius:9px;">
             💎 <span id="modalCrystalsDisplay">0</span>
@@ -1141,12 +1142,12 @@
       </div>
       <div class="modal-body scroll-box">
         <div style="background:rgba(34,211,238,0.12);border:2px solid var(--cyan);padding:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-          <div style="font-size:12px;color:#e2e8f0;">Купити кристали або підтримати гру через Monobank:</div>
-          <button class="btn btn-cyan" style="padding:7px 12px;font-size:11px;" onclick="openExternalDonateLink()">💳 Monobank (Кристали)</button>
+          <div style="font-size:12px;color:#e2e8f0;"><span data-i18n="crystals_mono_hint">Buy crystals or support the game via Monobank:</span></div>
+          <button class="btn btn-cyan" style="padding:7px 12px;font-size:11px;" onclick="openExternalDonateLink()"><span data-i18n="crystals_mono_btn">💳 Monobank (Crystals)</span></button>
         </div>
-        <div style="font-size:12px;font-weight:900;color:#fde047;text-transform:uppercase;margin-bottom:8px;">🎭 Скіни Курки</div>
+        <div style="font-size:12px;font-weight:900;color:#fde047;text-transform:uppercase;margin-bottom:8px;"><span data-i18n="skins_hdr">🎭 Chicken Skins</span></div>
         <div id="skinsGrid" class="cards-grid"></div>
-        <div style="font-size:12px;font-weight:900;color:#67e8f9;text-transform:uppercase;margin:10px 0 8px;">⚡ Постійні Поліпшення</div>
+        <div style="font-size:12px;font-weight:900;color:#67e8f9;text-transform:uppercase;margin:10px 0 8px;"><span data-i18n="perm_hdr">⚡ Permanent Upgrades</span></div>
         <div id="permUpgradesGrid" class="cards-grid"></div>
       </div>
     </div>
@@ -1156,16 +1157,16 @@
   <div id="donateModal" class="overlay-backdrop hidden">
     <div class="modal-card" style="max-width:640px;border-color:var(--purple);">
       <div class="modal-header">
-        <div style="font-size:15px;font-weight:900;color:#e879f9;">👑 Ігрові Набори та Підтримка</div>
+        <div style="font-size:15px;font-weight:900;color:#e879f9;"><span data-i18n="donate_modal_title">👑 Game Packs & Support</span></div>
         <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('donateModal')">✕</button>
       </div>
       <div class="modal-body scroll-box">
         <div style="background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.4);border-radius:14px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
           <div style="font-size:12px;color:#e2e8f0;">
-            Хочеш підтримати автора на зовнішній сторінці оплати?
+            <span data-i18n="donate_modal_hint">Want to support the creator on the external payment page?</span>
           </div>
           <button class="btn btn-purple" style="padding:8px 14px;font-size:12px;" onclick="openExternalDonateLink()">
-            💳 Відкрити посилання донату
+            <span data-i18n="donate_modal_open">💳 Open Donate Link</span>
           </button>
         </div>
         <div id="donateGrid"></div>
@@ -1177,12 +1178,20 @@
   <div id="settingsModal" class="overlay-backdrop hidden">
     <div class="modal-card" style="max-width:440px;">
       <div class="modal-header">
-        <div style="font-size:15px;font-weight:900;color:#fff;">⚙️ Налаштування Гри</div>
+        <div style="font-size:15px;font-weight:900;color:#fff;"><span data-i18n="settings_title">⚙️ Settings</span></div>
         <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('settingsModal')">✕</button>
       </div>
       <div class="modal-body scroll-box" style="display:flex;flex-direction:column;gap:12px;">
         <div>
-          <label class="field-label" for="settingControlMode">Режим управління</label>
+          <label class="field-label" for="settingLanguage" data-i18n="set_lang_lbl">🌐 Language / Мова / Язык</label>
+          <select id="settingLanguage" class="field-select" onchange="changeLanguage(this.value)">
+            <option value="en">🇬🇧 English</option>
+            <option value="uk">🇺🇦 Українська</option>
+            <option value="ru">🇷🇺 Русский</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="settingControlMode" data-i18n="set_ctrl_lbl">Control Mode</label>
           <select id="settingControlMode" class="field-select" onchange="updateSettings()">
             <option value="auto">🔄 Автоматично</option>
             <option value="mobile">📱 Телефон (Джойстик + кнопки)</option>
@@ -1191,7 +1200,7 @@
         </div>
 
         <div>
-          <label class="field-label">Швидкість симуляції</label>
+          <label class="field-label" data-i18n="set_speed_lbl">Simulation Speed</label>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
             <button id="speedBtn_1" class="btn btn-gold" style="padding:8px;font-size:12px;" onclick="setGameSpeed(1)">1x</button>
             <button id="speedBtn_2" class="btn btn-dark" style="padding:8px;font-size:12px;" onclick="setGameSpeed(2)">2x</button>
@@ -1201,36 +1210,36 @@
 
         <div>
           <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">
-            <span>🔊 Гучність звуку</span>
+            <span data-i18n="set_vol_lbl">🔊 Sound Volume</span>
             <span id="soundVolLabel">70%</span>
           </div>
           <input type="range" id="settingSoundVol" min="0" max="100" value="70" oninput="updateSettings()" style="width:100%;accent-color:#fbbf24;">
         </div>
 
         <label class="slot-card" style="flex-direction:row;align-items:center;justify-content:space-between;cursor:pointer;">
-          <span style="font-size:12px;font-weight:800;">🐓 Підказки Півня-Інструктора</span>
+          <span style="font-size:12px;font-weight:800;"> data-i18n="set_rooster_lbl">🐓 Rooster Instructor Tips</span>
           <input type="checkbox" id="settingAssistant" checked onchange="updateSettings()" style="width:18px;height:18px;accent-color:#fbbf24;">
         </label>
 
         <button class="btn btn-cyan" style="padding:9px;font-size:12px;" onclick="triggerNextRoadEventManual()">
-          🚚 Викликати вантажівку зі спец-технікою
+          <span data-i18n="set_truck_btn">🚚 Call Special Cargo Truck</span>
         </button>
 
         <div style="border-top:2px solid var(--border);padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:6px;">
-          <div style="font-size:11px;font-weight:900;color:#67e8f9;">☁️ АВТОЗБЕРЕЖЕННЯ ТА БЕКАП ПРОФІЛЮ</div>
+          <div style="font-size:11px;font-weight:900;color:#67e8f9;"><span data-i18n="set_backup_hdr">☁️ AUTO-SAVE & PROFILE BACKUP</span></div>
           <div style="display:flex;gap:6px;">
             <input id="profileEmailInput" type="email" class="field-input" style="flex:1;font-size:11px;" placeholder="Ваш Google email (профіль)..." />
             <button class="btn btn-cyan" style="padding:7px 10px;font-size:11px;" onclick="saveProfileEmail()">OK</button>
           </div>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-emerald" style="flex:1;padding:7px;font-size:11px;" onclick="exportSaveBackup()">📋 Копіювати бекап</button>
-            <button class="btn btn-gold" style="flex:1;padding:7px;font-size:11px;" onclick="importSaveBackupPrompt()">📥 Відновити</button>
+            <button class="btn btn-emerald" style="flex:1;padding:7px;font-size:11px;" onclick="exportSaveBackup()"><span data-i18n="btn_copy_backup">📋 Copy Backup</span></button>
+            <button class="btn btn-gold" style="flex:1;padding:7px;font-size:11px;" onclick="importSaveBackupPrompt()"><span data-i18n="btn_restore_backup">📥 Restore</span></button>
           </div>
           <input id="importBackupInput" type="text" class="field-input hidden" style="font-size:10px;" placeholder="Вставте код бекапу та натисніть Enter..." onkeydown="if(event.key==='Enter')applyImportBackup()" />
         </div>
 
         <div style="border-top:2px solid var(--border);padding-top:10px;margin-top:4px;">
-          <label class="field-label" for="adminPromoInput">🔐 Секретний промокод розробника</label>
+          <label class="field-label" for="adminPromoInput" data-i18n="set_promo_lbl">🔐 Developer Secret Promo Code</label>
           <div style="display:flex;gap:6px;">
             <input id="adminPromoInput" type="text" class="field-input" style="flex:1;font-size:11px;" placeholder="Введіть секретний код..." />
             <button class="btn btn-rose" style="padding:8px 12px;font-size:11px;" onclick="unlockAdminPanel()">OK</button>
@@ -1244,7 +1253,7 @@
   <div id="adminModal" class="overlay-backdrop hidden" style="z-index:80;">
     <div class="modal-card" style="max-width:780px;border-color:var(--rose);">
       <div class="modal-header">
-        <div style="font-size:15px;font-weight:900;color:#fb7185;">🛠️ ПАНЕЛЬ АДМІНА / ТЕСТ-ЛАБОРАТОРІЯ</div>
+        <div style="font-size:15px;font-weight:900;color:#fb7185;"><span data-i18n="admin_title">🛠️ ADMIN PANEL / TEST LAB</span></div>
         <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('adminModal')">✕</button>
       </div>
       <div id="adminModalBody" class="modal-body scroll-box" style="display:flex;flex-direction:column;gap:14px;"></div>
@@ -1255,7 +1264,7 @@
   <div id="profileAuthModal" class="overlay-backdrop hidden" style="z-index:82;">
     <div class="modal-card" style="max-width:440px;border-color:var(--cyan);">
       <div class="modal-header">
-        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#e2e8f0;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;color:#4285f4;font-weight:900;">G</span> Вхід через акаунт Google</div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#e2e8f0;"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;color:#4285f4;font-weight:900;">G</span> <span data-i18n="auth_hdr">Sign in with Google</span></div>
         <button class="btn btn-dark" style="padding:5px 10px;" onclick="closeModal('profileAuthModal')">✕</button>
       </div>
       <div id="profileAuthBody" class="modal-body scroll-box" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -1266,13 +1275,13 @@
   <div id="customConfirmModal" class="overlay-backdrop hidden" style="z-index:85;">
     <div class="modal-card" style="max-width:360px;">
       <div class="modal-header">
-        <div style="font-size:15px;font-weight:900;color:var(--gold);">Підтвердження</div>
+        <div style="font-size:15px;font-weight:900;color:var(--gold);"><span data-i18n="confirm_title">Confirmation</span></div>
       </div>
       <div class="modal-body">
         <p id="confirmMessage" style="margin:0 0 14px;font-size:13px;color:#e2e8f0;line-height:1.4;"></p>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button class="btn btn-dark" style="padding:8px 14px;font-size:12px;" onclick="resolveConfirm(false)">Скасувати</button>
-          <button class="btn btn-rose" style="padding:8px 14px;font-size:12px;" onclick="resolveConfirm(true)">Так</button>
+          <button class="btn btn-dark" style="padding:8px 14px;font-size:12px;" onclick="resolveConfirm(false)" data-i18n="btn_cancel">Cancel</button>
+          <button class="btn btn-rose" style="padding:8px 14px;font-size:12px;" onclick="resolveConfirm(true)" data-i18n="btn_yes">Yes</button>
         </div>
       </div>
     </div>
@@ -1303,6 +1312,582 @@
   </div>
 
   <script>
+
+    // ==================== I18N (EN DEFAULT, UK, RU) ====================
+    const LANG_STORAGE_KEY = 'kurka_hub_lang_v1';
+    let currentLang = 'en';
+
+    const I18N = {
+      en: {
+        page_title: 'CHICKEN-HUB | Game Studio & Chicken Ninja',
+        brand_name: 'CHICKEN-HUB',
+        brand_studio: 'GAME STUDIO',
+        nav_games: '🎮 All Games',
+        nav_donate: '💛 Support / Donate',
+        nav_add: '➕ Add Game',
+        nav_login: '👤 Sign in (Google)',
+        hero_badge: '🚀 Web platform for iPhone, Android & PC',
+        hero_title: 'Your Game Hub: «Operation: Chicken Ninja» & New Games Together',
+        hero_desc: 'Play games right in your browser with no downloads, add new projects we build together to the catalog, and manage your donate link.',
+        hero_play: '🐔 Play Chicken Ninja',
+        hero_donate: '💛 Donate & Card',
+        catalog_title: '🕹️ Studio Game Catalog',
+        catalog_sub: 'Pick a game to launch in fullscreen player',
+        donate_sec_title: '💛 Support Project (Monobank)',
+        donate_sec_desc: 'Support development or buy in-game packs directly via the secure Monobank page (Visa/Mastercard, Apple Pay, Google Pay).',
+        donate_open_mono: '💳 Open Monobank',
+        donate_copy_link: '📋 Copy Link',
+        donate_sec_safe: '<strong style="color:#fff;">Security:</strong> All payments go through the secure Monobank page. The link is locked in code and cannot be changed by visitors.',
+        add_title: '➕ Add a New Game to «CHICKEN-HUB»',
+        add_desc: 'When we make a new game together or you want to add one by URL — add it here and it will appear on the main page.',
+        add_name_lbl: 'Game Title *',
+        add_icon_lbl: 'Icon (emoji)',
+        add_badge_lbl: 'Tag / Badge',
+        add_mode_lbl: 'Launch Type',
+        add_url_lbl: 'Game URL (https://...)',
+        add_desc_lbl: 'Game Description',
+        add_btn: '✅ Add to Catalog',
+        add_reset_btn: '🔄 Restore Default Games',
+        back_to_hub: '⬅️ Back to Catalog',
+        btn_donate_short: '💛 Donate',
+        btn_slots_short: '💾 Slots',
+        hud_eggs: 'Eggs',
+        hud_beak: 'Beak',
+        hud_coins: 'Coins',
+        hud_sec: 'Security',
+        hud_crystals: 'Crystals',
+        hud_upgrades: '🛠️ Upgrades',
+        hud_traps: '💣 Traps',
+        hud_skins: '💎 Skins',
+        hud_bonuses: '👑 Bonuses',
+        hud_admin: '🛠️ ADMIN',
+        lvl_short: 'Lvl.',
+        rooster_name: 'Rooster Instructor',
+        rooster_default: 'Steal eggs from coops and bring them to the nest. Use traps [1-5] against guards!',
+        fox_attack_banner: '⚠️ WARNING! FOXES ARE ATTACKING THE NEST!',
+        fox_warning: '🦊 Fox attacks in {s}s!',
+        touch_act: 'ACT/BUY',
+        touch_sneak: 'SNEAK',
+        ck_title: '🐔 OPERATION: CHICKEN NINJA',
+        ck_subtitle: 'Choose a save slot or start a new game. Goal: <strong>1,000,000 eggs</strong>!',
+        lbl_crystals: 'Crystals:',
+        btn_skins_boosts: '💎 Skins & Boosts',
+        btn_packs: '👑 Game Packs',
+        ball_score_lvl: 'Score / Level',
+        ball_coins: 'Arena Coins',
+        new_game_title: '🚀 New Game (Slot',
+        diff_easy: '🌱 Easy',
+        diff_easy_desc: 'Calm patrols, easier start.',
+        diff_medium: '🐔 Medium',
+        diff_medium_desc: 'Classic stealth & raid balance.',
+        diff_hard: '🔥 Hard',
+        diff_hard_desc: 'Fast guards, dogs & frequent foxes.',
+        diff_nightmare: '💀 Nightmare',
+        diff_nightmare_desc: 'Maximum difficulty and reward.',
+        btn_cancel: 'Cancel',
+        btn_start: 'Start ➡️',
+        btn_skip: 'Skip ⏭️',
+        btn_next: 'Next ➡️',
+        btn_yes: 'Yes',
+        upg_modal_title: '🛠️ Upgrades & Traps HQ',
+        tab_hero: '🐔 Hero Chicken',
+        tab_gadgets: '💣 Traps',
+        tab_workers: '🐥 Workers',
+        tab_defense: '🛡️ Defense',
+        tab_tech: '🦾 Special Cargo',
+        crystals_title: '💎 Crystal Shop',
+        crystals_mono_hint: 'Buy crystals or support the game via Monobank:',
+        crystals_mono_btn: '💳 Monobank (Crystals)',
+        skins_hdr: '🎭 Chicken Skins',
+        perm_hdr: '⚡ Permanent Upgrades',
+        donate_modal_title: '👑 Game Packs & Support',
+        donate_modal_hint: 'Want to support the creator on the external payment page?',
+        donate_modal_open: '💳 Open Donate Link',
+        settings_title: '⚙️ Settings',
+        set_lang_lbl: '🌐 Language / Мова / Язык',
+        set_ctrl_lbl: 'Control Mode',
+        set_ctrl_auto: '🔄 Auto',
+        set_ctrl_mobile: '📱 Phone (Joystick + buttons)',
+        set_ctrl_pc: '⌨️ PC (WASD / Arrows)',
+        set_speed_lbl: 'Simulation Speed',
+        set_vol_lbl: '🔊 Sound Volume',
+        set_rooster_lbl: '🐓 Rooster Instructor Tips',
+        set_truck_btn: '🚚 Call Special Cargo Truck',
+        set_backup_hdr: '☁️ AUTO-SAVE & PROFILE BACKUP',
+        btn_copy_backup: '📋 Copy Backup',
+        btn_restore_backup: '📥 Restore',
+        set_promo_lbl: '🔐 Developer Secret Promo Code',
+        admin_title: '🛠️ ADMIN PANEL / TEST LAB',
+        auth_hdr: 'Sign in with Google',
+        confirm_title: 'Confirmation',
+        play_btn: '▶️ Play Now',
+        soon_btn: '⏳ Coming Soon',
+        slot_lbl: 'Slot',
+        slot_empty: 'Empty Slot',
+        slot_new_btn: '➕ New Game',
+        slot_load_btn: '▶️ Continue',
+        buy_for: 'Buy for {cost} 🪙',
+        maxed: 'Maxed ✅',
+        unlock_pack: 'Unlock (+3) — {cost} 🪙',
+        buy_ammo: '+3 pcs for {cost} 🪙',
+        equipped: 'Equipped ✅',
+        equip: 'Equip',
+        activated: 'Activated ✅',
+        buy_crystals: 'Buy ({cost} 💎)',
+        cargo_pending_t: 'Special cargo is still on the way',
+        cargo_pending_d: 'Collect 400 eggs or press the button in Settings.',
+        available: 'Available',
+        done: 'Done',
+        upg_speed_t: '👟 Speed', upg_speed_d: 'Faster running across the farm.',
+        upg_cap_t: '🎒 Capacity', upg_cap_d: '+6 eggs per level.',
+        upg_stealth_t: '🥷 Stealth', upg_stealth_d: 'Smaller guard detection cone.',
+        upg_magnet_t: '🧲 Magnet', upg_magnet_d: 'Pulls nearby eggs.',
+        upg_whire_t: '🐥 Hire Worker', upg_whire_d: 'Steals eggs automatically (+5% price each).',
+        upg_wspd_t: '⚡ Worker Speed', upg_wspd_d: 'Faster runs (+5% price per level).',
+        upg_wcap_t: '🧺 Worker Backpacks', upg_wcap_d: '+4 eggs per run (+5% price per level).',
+        upg_fence_t: '🚧 Fence', upg_fence_d: 'Protects the safe zone from foxes.',
+        upg_geese_t: '🦢 Guard Geese', upg_geese_d: 'Attack foxes near the nest.',
+        upg_turret_t: '🔫 Auto-Turret', upg_turret_d: 'Shoots at foxes.',
+        confirm_max_upg: 'Upgrade «{title}» by +{count} lvl for {cost} 🪙 (with scaling)?',
+        crate_buy_hero: 'Buy for yourself: {name} ({cost} 🪙)',
+        crate_buy_worker: '1 worker ({cur}/{tot}) — {cost} 🪙',
+        crate_all_done: 'All equipped ({cur}/{tot}) ✅',
+        crate_mutagen_buy: 'For all (you + workers): {name} ({cost} 🪙)',
+        crate_mutagen_done: 'Active for all (you + workers) ✅',
+        auth_pick: 'Choose an account',
+        auth_sub: 'Continue to «CHICKEN-HUB»',
+        auth_google_btn: 'Sign in with Google',
+        auth_other: 'Use another account',
+        auth_next: 'Continue ➡️',
+        auth_saved_note: 'All 3 slots, eggs, crystals, and skins are automatically saved to this account.',
+        auth_cloud: '☁️ Cloud:',
+        auth_local_warn: '⚠️ Local mode — sign in with Google button for cloud save.',
+        auth_sync_btn: '☁️ Sync Now',
+        auth_logout: '🚪 Sign out'
+      },
+      uk: {
+        page_title: 'КУРКА-ХАБ | Студія Ігор та Курка-Ніндзя',
+        brand_name: 'КУРКА-ХАБ',
+        brand_studio: 'СТУДІЯ ІГОР',
+        nav_games: '🎮 Усі ігри',
+        nav_donate: '💛 Підтримати / Донат',
+        nav_add: '➕ Додати гру',
+        nav_login: '👤 Увійти (Google)',
+        hero_badge: '🚀 Веб-платформа для iPhone, Android та ПК',
+        hero_title: 'Твій ігровий сайт: «Операція: Курка-Ніндзя» та нові ігри разом',
+        hero_desc: 'Запускай ігри прямо в браузері без скачування, додавай нові проєкти до каталогу, які ми робимо разом, та керуй своїм посиланням на донати.',
+        hero_play: '🐔 Грати в Курку-Ніндзя',
+        hero_donate: '💛 Донат і Картка',
+        catalog_title: '🕹️ Каталог ігор студії',
+        catalog_sub: 'Оберіть гру для запуску в повноекранному плеєрі',
+        donate_sec_title: '💛 Підтримати проєкт (Monobank)',
+        donate_sec_desc: 'Підтримати розробку або придбати ігрові набори можна напряму через захищену сторінку Monobank (картка Visa/Mastercard, Apple Pay, Google Pay).',
+        donate_open_mono: '💳 Відкрити Monobank',
+        donate_copy_link: '📋 Копіювати посилання',
+        donate_sec_safe: '<strong style="color:#fff;">Безпека:</strong> Усі платежі проходять на захищеній сторінці Monobank. Посилання закріплене в коді й не може бути змінене відвідувачами.',
+        add_title: '➕ Додати нову гру до каталогу «КУРКА-ХАБ»',
+        add_desc: 'Коли ми з тобою зробимо нову гру або ти захочеш додати гру за посиланням — додай її сюди, і вона з’явиться на головному екрані сайту.',
+        add_name_lbl: 'Назва гри *',
+        add_icon_lbl: 'Іконка (емодзі)',
+        add_badge_lbl: 'Мітка / Бейдж',
+        add_mode_lbl: 'Тип запуску',
+        add_url_lbl: 'Посилання на гру (https://...)',
+        add_desc_lbl: 'Опис гри',
+        add_btn: '✅ Додати в каталог',
+        add_reset_btn: '🔄 Відновити стандартний список ігор',
+        back_to_hub: '⬅️ Назад до каталогу',
+        btn_donate_short: '💛 Донат',
+        btn_slots_short: '💾 Слоти',
+        hud_eggs: 'Яйця',
+        hud_beak: 'Дзьоб',
+        hud_coins: 'Монети',
+        hud_sec: 'Охорона',
+        hud_crystals: 'Кристали',
+        hud_upgrades: '🛠️ Поліпшення',
+        hud_traps: '💣 Пастки',
+        hud_skins: '💎 Скіни',
+        hud_bonuses: '👑 Бонуси',
+        hud_admin: '🛠️ АДМІН',
+        lvl_short: 'Рів.',
+        rooster_name: 'Півень-Інструктор',
+        rooster_default: 'Кради яйця з курників та неси у гніздо. Використовуй пастки [1-5] проти охорони!',
+        fox_attack_banner: '⚠️ УВАГА! ЛИСИЦІ НАПАДАЮТЬ НА ГНІЗДО!',
+        fox_warning: '🦊 Лис нападе через {s}с!',
+        touch_act: 'ДІЯ/КУП',
+        touch_sneak: 'СТЕЛС',
+        ck_title: '🐔 ОПЕРАЦІЯ: КУРКА-НІНДЗЯ',
+        ck_subtitle: 'Обери слот збереження або почни нову гру. Мета: <strong>1 000 000 яєць</strong>!',
+        lbl_crystals: 'Кристали:',
+        btn_skins_boosts: '💎 Скіни та Бусти',
+        btn_packs: '👑 Ігрові Набори',
+        ball_score_lvl: 'Рахунок / Рівень',
+        ball_coins: 'Монети арени',
+        new_game_title: '🚀 Нова гра (Слот',
+        diff_easy: '🌱 Легка',
+        diff_easy_desc: 'Спокійні патрулі, легший старт.',
+        diff_medium: '🐔 Нормальна',
+        diff_medium_desc: 'Класичний баланс стелсу та рейдів.',
+        diff_hard: '🔥 Хардкор',
+        diff_hard_desc: 'Швидка охорона, собаки та часті лисиці.',
+        diff_nightmare: '💀 Кошмар',
+        diff_nightmare_desc: 'Максимальна складність і нагорода.',
+        btn_cancel: 'Скасувати',
+        btn_start: 'Почати ➡️',
+        btn_skip: 'Пропустити ⏭️',
+        btn_next: 'Далі ➡️',
+        btn_yes: 'Так',
+        upg_modal_title: '🛠️ Штаб Поліпшень та Пасток',
+        tab_hero: '🐔 Курка-Герой',
+        tab_gadgets: '💣 Пастки',
+        tab_workers: '🐥 Робітники',
+        tab_defense: '🛡️ Захист',
+        tab_tech: '🦾 Спец-Вантажі',
+        crystals_title: '💎 Кристальний Магазин',
+        crystals_mono_hint: 'Купити кристали або підтримати гру через Monobank:',
+        crystals_mono_btn: '💳 Monobank (Кристали)',
+        skins_hdr: '🎭 Скіни Курки',
+        perm_hdr: '⚡ Постійні Поліпшення',
+        donate_modal_title: '👑 Ігрові Набори та Підтримка',
+        donate_modal_hint: 'Хочеш підтримати автора на зовнішній сторінці оплати?',
+        donate_modal_open: '💳 Відкрити посилання донату',
+        settings_title: '⚙️ Налаштування Гри',
+        set_lang_lbl: '🌐 Мова / Language / Язык',
+        set_ctrl_lbl: 'Режим управління',
+        set_ctrl_auto: '🔄 Автоматично',
+        set_ctrl_mobile: '📱 Телефон (Джойстик + кнопки)',
+        set_ctrl_pc: '⌨️ Комп’ютер (WASD / Стрілки)',
+        set_speed_lbl: 'Швидкість симуляції',
+        set_vol_lbl: '🔊 Гучність звуку',
+        set_rooster_lbl: '🐓 Підказки Півня-Інструктора',
+        set_truck_btn: '🚚 Викликати вантажівку зі спец-технікою',
+        set_backup_hdr: '☁️ АВТОЗБЕРЕЖЕННЯ ТА БЕКАП ПРОФІЛЮ',
+        btn_copy_backup: '📋 Копіювати бекап',
+        btn_restore_backup: '📥 Відновити',
+        set_promo_lbl: '🔐 Секретний промокод розробника',
+        admin_title: '🛠️ ПАНЕЛЬ АДМІНА / ТЕСТ-ЛАБОРАТОРІЯ',
+        auth_hdr: 'Вхід через акаунт Google',
+        confirm_title: 'Підтвердження',
+        play_btn: '▶️ Грати зараз',
+        soon_btn: '⏳ Незабаром',
+        slot_lbl: 'Слот',
+        slot_empty: 'Порожній слот',
+        slot_new_btn: '➕ Нова гра',
+        slot_load_btn: '▶️ Продовжити',
+        buy_for: 'Купити за {cost} 🪙',
+        maxed: 'Максимум ✅',
+        unlock_pack: 'Відкрити (+3 шт) — {cost} 🪙',
+        buy_ammo: '+3 шт за {cost} 🪙',
+        equipped: 'Одягнено ✅',
+        equip: 'Одягнути',
+        activated: 'Активовано ✅',
+        buy_crystals: 'Купити ({cost} 💎)',
+        cargo_pending_t: 'Спец-вантажі ще в дорозі',
+        cargo_pending_d: 'Збери 400 яєць або натисни кнопку в Налаштуваннях.',
+        available: 'Доступно',
+        done: 'Готово',
+        upg_speed_t: '👟 Швидкість', upg_speed_d: 'Швидший біг по фермі.',
+        upg_cap_t: '🎒 Місткість', upg_cap_d: '+6 яєць за рівень.',
+        upg_stealth_t: '🥷 Стелс', upg_stealth_d: 'Менший огляд охорони.',
+        upg_magnet_t: '🧲 Магніт', upg_magnet_d: 'Притягує яйця здалеку.',
+        upg_whire_t: '🐥 Найняти Робітника', upg_whire_d: 'Сам краде яйця (+5% до ціни за кожного).',
+        upg_wspd_t: '⚡ Швидкість робітників', upg_wspd_d: 'Швидші рейси (+5% до ціни за рівень).',
+        upg_wcap_t: '🧺 Рюкзаки робітників', upg_wcap_d: '+4 яйця за рейс (+5% до ціни за рівень).',
+        upg_fence_t: '🚧 Паркан', upg_fence_d: 'Захищає сейф-зону від лисиць.',
+        upg_geese_t: '🦢 Сторожові Гуси', upg_geese_d: 'Б’ють лисиць біля гнізда.',
+        upg_turret_t: '🔫 Авто-Турель', upg_turret_d: 'Стріляє по лисицях.',
+        confirm_max_upg: 'Поліпшити «{title}» на +{count} рів. за {cost} 🪙 (з урахуванням відсотків)?',
+        crate_buy_hero: 'Купити собі: {name} ({cost} 🪙)',
+        crate_buy_worker: '1 робітникові ({cur}/{tot}) — {cost} 🪙',
+        crate_all_done: 'Усі забезпечені ({cur}/{tot}) ✅',
+        crate_mutagen_buy: 'Для всіх (ти + робітники): {name} ({cost} 🪙)',
+        crate_mutagen_done: 'Діє на всіх (ти + робітники) ✅',
+        auth_pick: 'Оберіть акаунт',
+        auth_sub: 'Перехід у додаток «КУРКА-ХАБ»',
+        auth_google_btn: 'Увійти через акаунт Google',
+        auth_other: 'Використати інший акаунт',
+        auth_next: 'Далі ➡️',
+        auth_saved_note: 'Усі ваші 3 слоти, яйця, кристали та скіни автоматично зберігаються для цього акаунта.',
+        auth_cloud: '☁️ Хмара:',
+        auth_local_warn: '⚠️ Локальний режим — увійдіть через кнопку Google для хмарного збереження.',
+        auth_sync_btn: '☁️ Синхронізувати',
+        auth_logout: '🚪 Вийти'
+      },
+      ru: {
+        page_title: 'КУРКА-ХАБ | Студия Игр и Курица-Ниндзя',
+        brand_name: 'КУРКА-ХАБ',
+        brand_studio: 'СТУДИЯ ИГР',
+        nav_games: '🎮 Все игры',
+        nav_donate: '💛 Поддержать / Донат',
+        nav_add: '➕ Добавить игру',
+        nav_login: '👤 Войти (Google)',
+        hero_badge: '🚀 Веб-платформа для iPhone, Android и ПК',
+        hero_title: 'Твой игровой сайт: «Операция: Курица-Ниндзя» и новые игры вместе',
+        hero_desc: 'Запускай игры прямо в браузере без скачивания, добавляй новые проекты в каталог, которые мы делаем вместе, и управляй ссылкой на донаты.',
+        hero_play: '🐔 Играть в Курицу-Ниндзя',
+        hero_donate: '💛 Донат и Карта',
+        catalog_title: '🕹️ Каталог игр студии',
+        catalog_sub: 'Выберите игру для запуска в полноэкранном плеере',
+        donate_sec_title: '💛 Поддержать проект (Monobank)',
+        donate_sec_desc: 'Поддержать разработку или купить игровые наборы можно напрямую через защищённую страницу Monobank (карта Visa/Mastercard, Apple Pay, Google Pay).',
+        donate_open_mono: '💳 Открыть Monobank',
+        donate_copy_link: '📋 Копировать ссылку',
+        donate_sec_safe: '<strong style="color:#fff;">Безопасность:</strong> Все платежи проходят на защищённой странице Monobank. Ссылка закреплена в коде и не может быть изменена посетителями.',
+        add_title: '➕ Добавить новую игру в каталог «КУРКА-ХАБ»',
+        add_desc: 'Когда мы сделаем новую игру или ты захочешь добавить игру по ссылке — добавь её сюда, и она появится на главном экране.',
+        add_name_lbl: 'Название игры *',
+        add_icon_lbl: 'Иконка (эмодзи)',
+        add_badge_lbl: 'Метка / Бейдж',
+        add_mode_lbl: 'Тип запуска',
+        add_url_lbl: 'Ссылка на игру (https://...)',
+        add_desc_lbl: 'Описание игры',
+        add_btn: '✅ Добавить в каталог',
+        add_reset_btn: '🔄 Восстановить стандартный список игр',
+        back_to_hub: '⬅️ Назад в каталог',
+        btn_donate_short: '💛 Донат',
+        btn_slots_short: '💾 Слоты',
+        hud_eggs: 'Яйца',
+        hud_beak: 'Клюв',
+        hud_coins: 'Монеты',
+        hud_sec: 'Охрана',
+        hud_crystals: 'Кристаллы',
+        hud_upgrades: '🛠️ Улучшения',
+        hud_traps: '💣 Ловушки',
+        hud_skins: '💎 Скины',
+        hud_bonuses: '👑 Бонусы',
+        hud_admin: '🛠️ АДМИН',
+        lvl_short: 'Ур.',
+        rooster_name: 'Петух-Инструктор',
+        rooster_default: 'Воруй яйца из курятников и неси в гнездо. Используй ловушки [1-5] против охраны!',
+        fox_attack_banner: '⚠️ ВНИМАНИЕ! ЛИСЫ НАПАДАЮТ НА ГНЕЗДО!',
+        fox_warning: '🦊 Лиса нападёт через {s}с!',
+        touch_act: 'ДЕЙСТ/КУП',
+        touch_sneak: 'СТЕЛС',
+        ck_title: '🐔 ОПЕРАЦИЯ: КУРИЦА-НИНДЗЯ',
+        ck_subtitle: 'Выбери слот сохранения или начни новую игру. Цель: <strong>1 000 000 яиц</strong>!',
+        lbl_crystals: 'Кристаллы:',
+        btn_skins_boosts: '💎 Скины и Бусты',
+        btn_packs: '👑 Игровые Наборы',
+        ball_score_lvl: 'Счёт / Уровень',
+        ball_coins: 'Монеты арены',
+        new_game_title: '🚀 Новая игра (Слот',
+        diff_easy: '🌱 Лёгкая',
+        diff_easy_desc: 'Спокойные патрули, лёгкий старт.',
+        diff_medium: '🐔 Нормальная',
+        diff_medium_desc: 'Классический баланс стелса и рейдов.',
+        diff_hard: '🔥 Хардкор',
+        diff_hard_desc: 'Быстрая охрана, собаки и частые лисы.',
+        diff_nightmare: '💀 Кошмар',
+        diff_nightmare_desc: 'Максимальная сложность и награда.',
+        btn_cancel: 'Отмена',
+        btn_start: 'Начать ➡️',
+        btn_skip: 'Пропустить ⏭️',
+        btn_next: 'Далее ➡️',
+        btn_yes: 'Да',
+        upg_modal_title: '🛠️ Штаб Улучшений и Ловушек',
+        tab_hero: '🐔 Курица-Герой',
+        tab_gadgets: '💣 Ловушки',
+        tab_workers: '🐥 Рабочие',
+        tab_defense: '🛡️ Защита',
+        tab_tech: '🦾 Спец-Грузы',
+        crystals_title: '💎 Кристальный Магазин',
+        crystals_mono_hint: 'Купить кристаллы или поддержать игру через Monobank:',
+        crystals_mono_btn: '💳 Monobank (Кристаллы)',
+        skins_hdr: '🎭 Скины Курицы',
+        perm_hdr: '⚡ Постоянные Улучшения',
+        donate_modal_title: '👑 Игровые Наборы и Поддержка',
+        donate_modal_hint: 'Хочешь поддержать автора на внешней странице оплаты?',
+        donate_modal_open: '💳 Открыть ссылку доната',
+        settings_title: '⚙️ Настройки Игры',
+        set_lang_lbl: '🌐 Язык / Language / Мова',
+        set_ctrl_lbl: 'Режим управления',
+        set_ctrl_auto: '🔄 Автоматически',
+        set_ctrl_mobile: '📱 Телефон (Джойстик + кнопки)',
+        set_ctrl_pc: '⌨️ Компьютер (WASD / Стрелки)',
+        set_speed_lbl: 'Скорость симуляции',
+        set_vol_lbl: '🔊 Громкость звука',
+        set_rooster_lbl: '🐓 Подсказки Петуха-Инструктора',
+        set_truck_btn: '🚚 Вызвать грузовик со спец-техникой',
+        set_backup_hdr: '☁️ АВТОСОХРАНЕНИЕ И БЭКАП ПРОФИЛЯ',
+        btn_copy_backup: '📋 Копировать бэкап',
+        btn_restore_backup: '📥 Восстановить',
+        set_promo_lbl: '🔐 Секретный промокод разработчика',
+        admin_title: '🛠️ ПАНЕЛЬ АДМИНА / ТЕСТ-ЛАБОРАТОРИЯ',
+        auth_hdr: 'Вход через аккаунт Google',
+        confirm_title: 'Подтверждение',
+        play_btn: '▶️ Играть сейчас',
+        soon_btn: '⏳ Скоро',
+        slot_lbl: 'Слот',
+        slot_empty: 'Пустой слот',
+        slot_new_btn: '➕ Новая игра',
+        slot_load_btn: '▶️ Продолжить',
+        buy_for: 'Купить за {cost} 🪙',
+        maxed: 'Максимум ✅',
+        unlock_pack: 'Открыть (+3 шт) — {cost} 🪙',
+        buy_ammo: '+3 шт за {cost} 🪙',
+        equipped: 'Надето ✅',
+        equip: 'Надеть',
+        activated: 'Активировано ✅',
+        buy_crystals: 'Купить ({cost} 💎)',
+        cargo_pending_t: 'Спец-грузы ещё в пути',
+        cargo_pending_d: 'Собери 400 яиц или нажми кнопку в Настройках.',
+        available: 'Доступно',
+        done: 'Готово',
+        upg_speed_t: '👟 Скорость', upg_speed_d: 'Быстрый бег по ферме.',
+        upg_cap_t: '🎒 Вместимость', upg_cap_d: '+6 яиц за уровень.',
+        upg_stealth_t: '🥷 Стелс', upg_stealth_d: 'Меньше обзор охраны.',
+        upg_magnet_t: '🧲 Магнит', upg_magnet_d: 'Притягивает яйца издалека.',
+        upg_whire_t: '🐥 Нанять Рабочего', upg_whire_d: 'Сам ворует яйца (+5% к цене за каждого).',
+        upg_wspd_t: '⚡ Скорость рабочих', upg_wspd_d: 'Быстрые рейсы (+5% к цене за уровень).',
+        upg_wcap_t: '🧺 Рюкзаки рабочих', upg_wcap_d: '+4 яйца за рейс (+5% к цене за уровень).',
+        upg_fence_t: '🚧 Забор', upg_fence_d: 'Защищает сейф-зону от лис.',
+        upg_geese_t: '🦢 Сторожевые Гуси', upg_geese_d: 'Бьют лис возле гнезда.',
+        upg_turret_t: '🔫 Авто-Турель', upg_turret_d: 'Стреляет по лисам.',
+        confirm_max_upg: 'Улучшить «{title}» на +{count} ур. за {cost} 🪙 (с учётом процентов)?',
+        crate_buy_hero: 'Купить себе: {name} ({cost} 🪙)',
+        crate_buy_worker: '1 рабочему ({cur}/{tot}) — {cost} 🪙',
+        crate_all_done: 'Все обеспечены ({cur}/{tot}) ✅',
+        crate_mutagen_buy: 'Для всех (ты + рабочие): {name} ({cost} 🪙)',
+        crate_mutagen_done: 'Действует на всех (ты + рабочие) ✅',
+        auth_pick: 'Выберите аккаунт',
+        auth_sub: 'Переход в приложение «КУРКА-ХАБ»',
+        auth_google_btn: 'Войти через аккаунт Google',
+        auth_other: 'Использовать другой аккаунт',
+        auth_next: 'Далее ➡️',
+        auth_saved_note: 'Все ваши 3 слота, яйца, кристаллы и скины автоматически сохраняются для этого аккаунта.',
+        auth_cloud: '☁️ Облако:',
+        auth_local_warn: '⚠️ Локальный режим — войдите через кнопку Google для облачного сохранения.',
+        auth_sync_btn: '☁️ Синхронизировать',
+        auth_logout: '🚪 Выйти'
+      }
+    };
+
+    const ITEM_I18N = {
+      en: {
+        chicken_ninja: { title: 'Operation: Chicken Ninja', badge: 'Hub Hit · Stealth', desc: 'GTA 1 style 2D stealth: steal eggs from coops to your safe nest, set traps for guards, hire workers, unlock special cargo & reach 1,000,000 eggs!' },
+        swipe_ball_arena: { title: 'Ball Strike: Swipe Arena', badge: 'Arcade · Swipe', desc: 'Pull and launch the ball by swipe or mouse at targets and bumpers, earn coins, and upgrade power & bounce on iPhone or PC.' },
+        slot_future_1: { title: 'Chicken Racer: Track #2', badge: 'Soon', desc: 'Upcoming studio game! You can already add your own games via the "Add Game" tab.' },
+        classic: { name: 'Classic Hen', bonusText: 'Standard' },
+        ninja: { name: 'Chicken Ninja', bonusText: '+25% Stealth, +10% Speed' },
+        golden: { name: 'Golden Layer', bonusText: '+30% Egg Income' },
+        cyber: { name: 'Cyber Chicken', bonusText: '+20% Speed, +20% Eggs' },
+        boss: { name: 'Rooster Boss', bonusText: '+35% to all stats!' },
+        oil_peel: { name: 'Banana Peel', desc: 'Guard slips and falls for 4.5s.' },
+        alarm_clock: { name: 'Decoy Alarm', desc: 'Rings for 8.5s and lures guards.' },
+        smoke_bomb: { name: 'Smoke Bomb', desc: 'Smoke cloud blocks flashlights for 7s.' },
+        popcorn_mine: { name: 'Popcorn Popper', desc: 'Blinds and slows guards for 5s.' },
+        fake_egg: { name: 'Electro-Egg', desc: 'Lures and shocks a guard for 6s.' },
+        robo_arm: { name: 'Robo-Arm', desc: '+150% egg capacity & auto-pickup. First for you, then per worker.' },
+        jet_boots: { name: 'Turbo Boots', desc: '+55% move speed. First for you, then per worker.' },
+        mutagen: { name: 'Egg Mutagen X-9', desc: 'Every egg brings x3 for you AND ALL workers (one purchase)!' },
+        stealth_cloak: { name: 'Stealth Cloak', desc: '-60% flashlight detection range. First for you, then workers.' },
+        exoskeleton: { name: 'Titan Exoskeleton', desc: '+400% egg capacity. First for you, then per worker.' },
+        pack_starter: { title: 'Starter Basket', desc: '+2,500 Eggs & +3,000 Coins' },
+        pack_farmer: { title: 'Farmer Chest', desc: '+25,000 Eggs + 30,000 Coins + 25 💎' },
+        pack_tycoon: { title: 'Chicken Tycoon', desc: '+150,000 Eggs + 200,000 Coins + 100 💎' },
+        pack_crystals: { title: 'Crystal Bag', desc: '+500 Crystals for skins & boosts' }
+      },
+      uk: {
+        chicken_ninja: { title: 'Операція: Курка-Ніндзя', badge: 'Хіт Хабу · Стелс', desc: '2D стелс у стилі GTA 1: кради яйця з курників у безпечне гніздо, став пастки охороні, наймай робітників, відкривай спец-вантажі та збери 1 000 000 яєць!' },
+        swipe_ball_arena: { title: "Удар М'ячем: Свайп-Арена", badge: 'Аркада · Свайп', desc: 'Натягуй і запускай м’яч свайпом або мишкою по мішенях і бамперах, заробляй монети та прокачуй силу удару і відскоки на iPhone чи ПК.' },
+        slot_future_1: { title: 'Курка-Гонщик: Траса №2', badge: 'Скоро', desc: 'Майбутня гра студії! Ти вже можеш додати сюди власну гру через вкладку «Додати гру».' },
+        classic: { name: 'Класична Квочка', bonusText: 'Стандарт' },
+        ninja: { name: 'Курка-Ніндзя', bonusText: '+25% Стелс, +10% Швидкість' },
+        golden: { name: 'Золота Несучка', bonusText: '+30% Дохід за яйця' },
+        cyber: { name: 'Кібер-Курка', bonusText: '+20% Швидкість, +20% Яєць' },
+        boss: { name: 'Півень-Бос', bonusText: '+35% до всіх характеристик!' },
+        oil_peel: { name: 'Слизька Шкірка', desc: 'Охоронець підсковзується та падає на 4.5 сек.' },
+        alarm_clock: { name: 'Будильник-Приманка', desc: 'Дзвонить 8.5 сек і приманює охоронців до себе.' },
+        smoke_bomb: { name: 'Димова Бомба', desc: 'Хмара диму на 7 сек блокує огляд ліхтарів.' },
+        popcorn_mine: { name: 'Хлопавка з Попкорном', desc: 'Засліплює та сповільнює охоронців на 5 сек.' },
+        fake_egg: { name: 'Електро-Яйце', desc: 'Приманює та б’є струмом охоронця на 6 сек.' },
+        robo_arm: { name: 'Роборука-Маніпулятор', desc: '+150% місткості яєць та авто-підбір. Спочатку собі, далі по одній робітникам.' },
+        jet_boots: { name: 'Турбо-Черевики', desc: '+55% швидкості пересування. Спочатку собі, потім по одній робітникам.' },
+        mutagen: { name: 'Яєчний Мутаген X-9', desc: 'Кожне принесене яйце потроюється (x3) для тебе та ВСІХ робітників (одна покупка)!' },
+        stealth_cloak: { name: 'Плащ-Невидимка', desc: '-60% дальності виявлення ліхтарями. Спочатку собі, потім робітникам.' },
+        exoskeleton: { name: 'Екзоскелет Титан', desc: '+400% місткості яєць. Спочатку собі, далі по одній робітникам.' },
+        pack_starter: { title: 'Стартовий Кошик', desc: '+2 500 Яєць та +3 000 Монет' },
+        pack_farmer: { title: 'Скриня Фермера', desc: '+25 000 Яєць + 30 000 Монет + 25 💎' },
+        pack_tycoon: { title: 'Курячий Магнат', desc: '+150 000 Яєць + 200 000 Монет + 100 💎' },
+        pack_crystals: { title: 'Мішок Кристалів', desc: '+500 Кристалів для скінів і бустів' }
+      },
+      ru: {
+        chicken_ninja: { title: 'Операция: Курица-Ниндзя', badge: 'Хит Хаба · Стелс', desc: '2D стелс в стиле GTA 1: воруй яйца из курятников в безопасное гнездо, ставь ловушки охране, нанимай рабочих, открывай спец-грузы и собери 1 000 000 яиц!' },
+        swipe_ball_arena: { title: 'Удар Мячом: Свайп-Арена', badge: 'Аркада · Свайп', desc: 'Натягивай и запускай мяч свайпом или мышкой по мишеням и бамперам, зарабатывай монеты и прокачивай силу удара и отскоки на iPhone или ПК.' },
+        slot_future_1: { title: 'Курица-Гонщик: Трасса №2', badge: 'Скоро', desc: 'Будущая игра студии! Ты уже можешь добавить сюда свою игру через вкладку «Добавить игру».' },
+        classic: { name: 'Классическая Наседка', bonusText: 'Стандарт' },
+        ninja: { name: 'Курица-Ниндзя', bonusText: '+25% Стелс, +10% Скорость' },
+        golden: { name: 'Золотая Несушка', bonusText: '+30% Доход за яйца' },
+        cyber: { name: 'Кибер-Курица', bonusText: '+20% Скорость, +20% Яиц' },
+        boss: { name: 'Петух-Босс', bonusText: '+35% ко всем характеристикам!' },
+        oil_peel: { name: 'Скользкая Кожура', desc: 'Охранник поскальзывается и падает на 4.5 сек.' },
+        alarm_clock: { name: 'Будильник-Приманка', desc: 'Звонит 8.5 сек и приманивает охрану к себе.' },
+        smoke_bomb: { name: 'Дымовая Бомба', desc: 'Облако дыма на 7 сек блокирует обзор фонарей.' },
+        popcorn_mine: { name: 'Хлопушка с Попкорном', desc: 'Ослепляет и замедляет охрану на 5 сек.' },
+        fake_egg: { name: 'Электро-Яйцо', desc: 'Приманивает и бьёт током охранника на 6 сек.' },
+        robo_arm: { name: 'Роборука-Манипулятор', desc: '+150% вместимости яиц и авто-подбор. Сначала себе, далее по одной рабочим.' },
+        jet_boots: { name: 'Турбо-Ботинки', desc: '+55% скорости передвижения. Сначала себе, потом по одной рабочим.' },
+        mutagen: { name: 'Яичный Мутаген X-9', desc: 'Каждое принесённое яйцо утраивается (x3) для тебя и ВСЕХ рабочих (одна покупка)!' },
+        stealth_cloak: { name: 'Плащ-Невидимка', desc: '-60% дальности обнаружения фонарями. Сначала себе, потом рабочим.' },
+        exoskeleton: { name: 'Экзоскелет Титан', desc: '+400% вместимости яиц. Сначала себе, далее по одной рабочим.' },
+        pack_starter: { title: 'Стартовая Корзина', desc: '+2 500 Яиц и +3 000 Монет' },
+        pack_farmer: { title: 'Сундук Фермера', desc: '+25 000 Яиц + 30 000 Монет + 25 💎' },
+        pack_tycoon: { title: 'Куриный Магнат', desc: '+150 000 Яиц + 200 000 Монет + 100 💎' },
+        pack_crystals: { title: 'Мешок Кристаллов', desc: '+500 Кристаллов для скинов и бустов' }
+      }
+    };
+
+    function t(key, vars) {
+      const dict = I18N[currentLang] || I18N.en;
+      let str = (dict && dict[key]) || I18N.en[key] || key;
+      if (vars) {
+        Object.keys(vars).forEach(k => { str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]); });
+      }
+      return str;
+    }
+
+    function lItem(id, field, fallback) {
+      const d = (ITEM_I18N[currentLang] && ITEM_I18N[currentLang][id]) || (ITEM_I18N.en && ITEM_I18N.en[id]);
+      return (d && d[field]) ? d[field] : fallback;
+    }
+
+    function changeLanguage(lang) {
+      if (!I18N[lang]) lang = 'en';
+      currentLang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+      if (typeof metaData !== 'undefined' && metaData.settings) {
+        metaData.settings.lang = lang;
+        if (typeof saveMeta === 'function') saveMeta();
+      }
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.title = t('page_title');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        el.innerHTML = t(el.getAttribute('data-i18n-html'));
+      });
+      const sel = document.getElementById('settingLanguage');
+      if (sel) sel.value = currentLang;
+      const ctrlSel = document.getElementById('settingControlMode');
+      if (ctrlSel && ctrlSel.options.length >= 3) {
+        ctrlSel.options[0].textContent = t('set_ctrl_auto');
+        ctrlSel.options[1].textContent = t('set_ctrl_mobile');
+        ctrlSel.options[2].textContent = t('set_ctrl_pc');
+      }
+      if (typeof updateProfileHeaderBtn === 'function') updateProfileHeaderBtn();
+      if (typeof renderGamesCatalog === 'function') renderGamesCatalog();
+      if (typeof renderSaveSlots === 'function') renderSaveSlots();
+      if (typeof renderProfileModal === 'function') renderProfileModal();
+      if (typeof updateHUD === 'function' && typeof gameState !== 'undefined' && gameState) updateHUD();
+      if (typeof renderUpgradesContent === 'function' && typeof gameState !== 'undefined' && gameState) renderUpgradesContent();
+      if (typeof renderCrystalsShop === 'function') renderCrystalsShop();
+      if (typeof renderDonateShop === 'function') renderDonateShop();
+    }
+
     // ==================== PIXEL SPRITE ENGINE ====================
     const PX_PAL = {
       K: '#090e1a', W: '#ffffff', G: '#94a3b8', D: '#475569',
@@ -1704,24 +2289,27 @@
           ? 'background:rgba(251,191,36,0.24);color:#fde047;'
           : 'background:rgba(34,211,238,0.2);color:#67e8f9;';
 
+        const gTitle = lItem(g.id, 'title', g.title);
+        const gBadge = lItem(g.id, 'badge', g.badge || 'Game');
+        const gDesc = lItem(g.id, 'desc', g.desc || '');
         return `
           <article class="game-card ${g.featured ? 'featured' : ''}">
             <div>
               <div class="game-thumb" style="background:${thumbBg};">
-                <span class="game-tag" style="${badgeStyle}">${escapeHtml(g.badge)}</span>
+                <span class="game-tag" style="${badgeStyle}">${escapeHtml(gBadge)}</span>
                 <span>${escapeHtml(g.icon)}</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:12px;">
-                <h3 style="margin:0;font-size:16px;font-weight:900;color:#fff;">${escapeHtml(g.title)}</h3>
-                ${isCustom ? `<button onclick="deleteCustomGame('${g.id}')" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:13px;" title="Видалити">🗑️</button>` : ''}
+                <h3 style="margin:0;font-size:16px;font-weight:900;color:#fff;">${escapeHtml(gTitle)}</h3>
+                ${isCustom ? `<button onclick="deleteCustomGame('${g.id}')" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:13px;" title="Delete">🗑️</button>` : ''}
               </div>
-              <p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">${escapeHtml(g.desc)}</p>
+              <p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">${escapeHtml(gDesc)}</p>
             </div>
             <button class="btn ${isComing ? 'btn-dark' : g.featured ? 'btn-gold' : 'btn-cyan'}"
               style="width:100%;padding:10px;font-size:13px;"
               ${isComing ? 'disabled' : ''}
               onclick="launchGame('${g.id}')">
-              ${isComing ? '⏳ Незабаром' : '▶️ Грати зараз'}
+              ${isComing ? t('soon_btn') : t('play_btn')}
             </button>
           </article>
         `;
@@ -2136,7 +2724,7 @@
     const ROAD_EVENTS = [
       { id: 'robo_arm',      triggerEggs: 400,    name: 'Роборука-Маніпулятор', icon: '🦾', heroCost: 500,    workerUnitCost: 350,   truckLabel: 'CYBER-AGRO', desc: '+150% місткості яєць та авто-підбір. Спочатку собі, далі по одній робітникам.', cutsceneTitle: 'Вантажівка загубила ящик із Роборуками!', cutsceneText: 'По трасі біля ферми промчала вантажівка «CYBER-AGRO» і загубила ящик із роборуками! Купи першу собі, а потім по одній робітникам.' },
       { id: 'jet_boots',     triggerEggs: 3500,   name: 'Турбо-Черевики',       icon: '🚀', heroCost: 2800,   workerUnitCost: 1800,  truckLabel: 'TURBO-FARM', desc: '+55% швидкості пересування. Спочатку собі, потім по одній робітникам.', cutsceneTitle: 'Фургон «TURBO-FARM» загубив Турбо-Черевики!', cutsceneText: 'З фургона випав контейнер із Турбо-Черевиками! Тікати від фермерів стане набагато легше.' },
-      { id: 'mutagen',       triggerEggs: 18000,  name: 'Яєчний Мутаген X-9',    icon: '🧪', heroCost: 12000,  workerUnitCost: 8500,  truckLabel: 'BIO-LABS',   desc: 'Кожне принесене яйце потроюється (x3)! Спочатку собі, потім робітникам.', cutsceneTitle: 'Конвой «BIO-LABS» загубив капсулу!', cutsceneText: 'З броньованого авто випала колба з Мутагеном X-9! Тепер кожне яйце приносить у 3 рази більше!' },
+      { id: 'mutagen',       triggerEggs: 18000,  name: 'Яєчний Мутаген X-9',    icon: '🧪', heroCost: 50000,  workerUnitCost: 50000, truckLabel: 'BIO-LABS',   desc: 'Кожне принесене яйце потроюється (x3) для тебе та ВСІХ робітників (одна покупка)!', cutsceneTitle: 'Конвой «BIO-LABS» загубив капсулу!', cutsceneText: 'З броньованого авто випала колба з Мутагеном X-9! Одна покупка активує x3 для тебе і всіх курок!' },
       { id: 'stealth_cloak', triggerEggs: 75000,  name: 'Плащ-Невидимка',       icon: '👻', heroCost: 45000,  workerUnitCost: 30000, truckLabel: 'SPEC-OPS',   desc: '-60% дальності виявлення ліхтарями. Спочатку собі, потім робітникам.', cutsceneTitle: 'Спецгруз «SPEC-OPS» на узбіччі!', cutsceneText: 'Військова вантажівка загубила ящик зі стелс-плащами! Охорона тепер гірше помічає курок.' },
       { id: 'exoskeleton',   triggerEggs: 250000, name: 'Екзоскелет Титан',     icon: '🤖', heroCost: 140000, workerUnitCost: 95000, truckLabel: 'MECH-CORP',  desc: '+400% місткості яєць. Спочатку собі, далі по одній робітникам.', cutsceneTitle: 'Тягач «MECH-CORP» скинув контейнер!', cutsceneText: 'З тягача випав Екзоскелет «Титан» — фінальний ривок до 1 000 000 яєць!' }
     ];
@@ -2183,7 +2771,7 @@
       unlockedSkins: ['classic'],
       selectedSkin: 'classic',
       permUpgrades: { permSpeed: false, permCapacity: false, permStartCoins: false, permDefense: false },
-      settings: { controlMode: 'auto', soundVol: 70, assistant: true }
+      settings: { lang: 'en', controlMode: 'auto', soundVol: 70, assistant: true }
     };
 
     function loadMeta() {
@@ -2197,6 +2785,8 @@
         }
       } catch (e) {}
       AudioSys.volume = (metaData.settings.soundVol || 70) / 100;
+      const storedLang = safeStorage.getItem(LANG_STORAGE_KEY);
+      currentLang = (metaData.settings.lang && I18N[metaData.settings.lang]) ? metaData.settings.lang : (storedLang && I18N[storedLang] ? storedLang : 'en');
     }
 
     function saveMeta() {
@@ -2425,7 +3015,7 @@
       const w = gameState.workers;
       const hasRobo = index < w.roboArms;
       const hasBoots = index < w.jetBoots;
-      const hasMutagen = index < w.mutagens;
+      const hasMutagen = gameState.hero.hasMutagen || index < w.mutagens;
       const hasCloak = index < w.stealthCloaks;
       const hasExo = index < w.exoskeletons;
 
@@ -2458,25 +3048,24 @@
         if (!data) {
           card.innerHTML = `
             <div>
-              <div style="font-size:10px;font-weight:800;color:#94a3b8;text-transform:uppercase;">Слот #${i}</div>
-              <div style="font-size:15px;font-weight:900;color:#cbd5e1;margin-top:3px;">Порожній слот</div>
+              <div style="font-size:10px;font-weight:800;color:#94a3b8;text-transform:uppercase;">${t('slot_lbl')} #${i}</div>
+              <div style="font-size:15px;font-weight:900;color:#cbd5e1;margin-top:3px;">${t('slot_empty')}</div>
             </div>
-            <button class="btn btn-gold" style="width:100%;padding:8px;font-size:12px;" onclick="openNewGameModal(${i})">➕ Нова гра</button>
+            <button class="btn btn-gold" style="width:100%;padding:8px;font-size:12px;" onclick="openNewGameModal(${i})">${t('slot_new_btn')}</button>
           `;
         } else {
-          const diffInfo = DIFFICULTIES[data.difficulty] || DIFFICULTIES.medium;
           const pct = Math.min(100, (data.totalEggs / 1000000) * 100).toFixed(1);
           card.style.borderColor = '#fbbf24';
           card.innerHTML = `
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:10px;font-weight:900;color:#fbbf24;">СЛОТ #${i} (${diffInfo.label})</span>
+                <span style="font-size:10px;font-weight:900;color:#fbbf24;">${t('slot_lbl').toUpperCase()} #${i} (${t('diff_' + (data.difficulty || 'medium'))})</span>
                 <button onclick="deleteSaveSlot(${i})" style="background:none;border:none;color:#94a3b8;font-size:12px;cursor:pointer;">🗑️</button>
               </div>
               <div style="font-size:13px;font-weight:900;color:#fff;margin-top:4px;">🥚 ${formatNum(data.totalEggs)} (${pct}%)</div>
-              <div style="font-size:11px;font-weight:700;color:#fde047;">🪙 ${formatNum(data.coins)} монет</div>
+              <div style="font-size:11px;font-weight:700;color:#fde047;">🪙 ${formatNum(data.coins)} ${t('hud_coins').toLowerCase()}</div>
             </div>
-            <button class="btn btn-emerald" style="width:100%;padding:8px;font-size:12px;" onclick="loadGameSlot(${i})">▶️ Продовжити</button>
+            <button class="btn btn-emerald" style="width:100%;padding:8px;font-size:12px;" onclick="loadGameSlot(${i})">${t('slot_load_btn')}</button>
           `;
         }
         container.appendChild(card);
@@ -3165,15 +3754,23 @@
         exoskeleton:   { heroOwned: h.hasExoskeleton,  wCount: w.exoskeletons,  buyHero: () => { h.hasExoskeleton = true; },  buyWorker: () => { w.exoskeletons++; } }
       };
       const entry = map[ev.id];
+      const evName = lItem(ev.id, 'name', ev.name);
+      if (ev.id === 'mutagen') {
+        if (!entry.heroOwned) {
+          const cost = Math.round(ev.heroCost * mult);
+          return { canBuy: true, cost, label: t('crate_mutagen_buy', { name: evName, cost: formatNum(cost) }), execute: entry.buyHero };
+        }
+        return { canBuy: false, cost: 0, label: t('crate_mutagen_done'), execute: null };
+      }
       if (!entry.heroOwned) {
         const cost = Math.round(ev.heroCost * mult);
-        return { canBuy: true, cost, label: `Купити собі: ${ev.name} (${formatNum(cost)} 🪙)`, execute: entry.buyHero };
+        return { canBuy: true, cost, label: t('crate_buy_hero', { name: evName, cost: formatNum(cost) }), execute: entry.buyHero };
       }
       if (entry.wCount < w.count) {
-        const cost = Math.round(ev.workerUnitCost * Math.pow(1.22, entry.wCount) * mult);
-        return { canBuy: true, cost, label: `1 робітникові (${entry.wCount}/${w.count}) — ${formatNum(cost)} 🪙`, execute: entry.buyWorker };
+        const cost = Math.round(ev.workerUnitCost * Math.pow(1.05, entry.wCount) * mult);
+        return { canBuy: true, cost, label: t('crate_buy_worker', { cur: entry.wCount, tot: w.count, cost: formatNum(cost) }), execute: entry.buyWorker };
       }
-      return { canBuy: false, cost: 0, label: `Усі забезпечені (${entry.wCount}/${w.count}) ✅`, execute: null };
+      return { canBuy: false, cost: 0, label: t('crate_all_done', { cur: entry.wCount, tot: w.count }), execute: null };
     }
 
     function triggerContextAction() {
@@ -3456,49 +4053,51 @@
 
       if (activeUpgradeTab === 'hero') {
         items = [
-          { title: '👟 Швидкість', lvl: `Рів. ${h.speedLvl}`, desc: 'Швидший біг по фермі.', cost: Math.round(60 * Math.pow(1.45, h.speedLvl - 1) * mult), costFn: (k) => Math.round(60 * Math.pow(1.45, (h.speedLvl - 1) + k) * mult), canMax: true, action: () => { h.speedLvl++; } },
-          { title: '🎒 Місткість', lvl: `Рів. ${h.capacityLvl}`, desc: '+6 яєць за рівень.', cost: Math.round(50 * Math.pow(1.42, h.capacityLvl - 1) * mult), costFn: (k) => Math.round(50 * Math.pow(1.42, (h.capacityLvl - 1) + k) * mult), canMax: true, action: () => { h.capacityLvl++; } },
-          { title: '🥷 Стелс', lvl: `Рів. ${h.stealthLvl}`, desc: 'Менший огляд охорони.', cost: Math.round(90 * Math.pow(1.5, h.stealthLvl - 1) * mult), costFn: (k) => Math.round(90 * Math.pow(1.5, (h.stealthLvl - 1) + k) * mult), canMax: true, action: () => { h.stealthLvl++; } },
-          { title: '🧲 Магніт', lvl: `Рів. ${h.magnetLvl}`, desc: 'Притягує яйця здалеку.', cost: Math.round(120 * Math.pow(1.55, h.magnetLvl - 1) * mult), costFn: (k) => Math.round(120 * Math.pow(1.55, (h.magnetLvl - 1) + k) * mult), canMax: true, action: () => { h.magnetLvl++; } }
+          { title: t('upg_speed_t'), lvl: `${t('lvl_short')} ${h.speedLvl}`, desc: t('upg_speed_d'), cost: Math.round(60 * Math.pow(1.45, h.speedLvl - 1) * mult), costFn: (k) => Math.round(60 * Math.pow(1.45, (h.speedLvl - 1) + k) * mult), canMax: true, action: () => { h.speedLvl++; } },
+          { title: t('upg_cap_t'), lvl: `${t('lvl_short')} ${h.capacityLvl}`, desc: t('upg_cap_d'), cost: Math.round(50 * Math.pow(1.42, h.capacityLvl - 1) * mult), costFn: (k) => Math.round(50 * Math.pow(1.42, (h.capacityLvl - 1) + k) * mult), canMax: true, action: () => { h.capacityLvl++; } },
+          { title: t('upg_stealth_t'), lvl: `${t('lvl_short')} ${h.stealthLvl}`, desc: t('upg_stealth_d'), cost: Math.round(90 * Math.pow(1.5, h.stealthLvl - 1) * mult), costFn: (k) => Math.round(90 * Math.pow(1.5, (h.stealthLvl - 1) + k) * mult), canMax: true, action: () => { h.stealthLvl++; } },
+          { title: t('upg_magnet_t'), lvl: `${t('lvl_short')} ${h.magnetLvl}`, desc: t('upg_magnet_d'), cost: Math.round(120 * Math.pow(1.55, h.magnetLvl - 1) * mult), costFn: (k) => Math.round(120 * Math.pow(1.55, (h.magnetLvl - 1) + k) * mult), canMax: true, action: () => { h.magnetLvl++; } }
         ];
       } else if (activeUpgradeTab === 'gadgets') {
         items = GADGET_DEFS.map(g => {
           const unlocked = gameState.gadgets.unlocked.includes(g.id);
           const ammo = gameState.gadgets.ammo[g.id] || 0;
+          const gName = lItem(g.id, 'name', g.name);
+          const gDesc = lItem(g.id, 'desc', g.desc);
           if (!unlocked) {
             const cost = Math.round(g.unlockCost * mult);
-            return { title: `${g.icon} ${g.name}`, lvl: `[${g.keyNum}]`, desc: g.desc, cost, customBtnText: `Відкрити (+3 шт) — ${formatNum(cost)} 🪙`, action: () => { gameState.gadgets.unlocked.push(g.id); gameState.gadgets.ammo[g.id] = 3; renderGadgetsHotbar(); } };
+            return { title: `${g.icon} ${gName}`, lvl: `[${g.keyNum}]`, desc: gDesc, cost, customBtnText: t('unlock_pack', { cost: formatNum(cost) }), action: () => { gameState.gadgets.unlocked.push(g.id); gameState.gadgets.ammo[g.id] = 3; renderGadgetsHotbar(); } };
           }
           const isFull = ammo >= g.maxAmmo;
           const packCost = Math.round(g.ammoCost * 2 * mult);
-          return { title: `${g.icon} ${g.name}`, lvl: `${ammo}/${g.maxAmmo}`, desc: g.desc, cost: isFull ? null : packCost, customBtnText: isFull ? 'Максимум ✅' : `+3 шт за ${formatNum(packCost)} 🪙`, action: () => { gameState.gadgets.ammo[g.id] = Math.min(g.maxAmmo, ammo + 3); renderGadgetsHotbar(); } };
+          return { title: `${g.icon} ${gName}`, lvl: `${ammo}/${g.maxAmmo}`, desc: gDesc, cost: isFull ? null : packCost, customBtnText: isFull ? t('maxed') : t('buy_ammo', { cost: formatNum(packCost) }), action: () => { gameState.gadgets.ammo[g.id] = Math.min(g.maxAmmo, ammo + 3); renderGadgetsHotbar(); } };
         });
       } else if (activeUpgradeTab === 'workers') {
         items = [
-          { title: '🐥 Найняти Робітника', lvl: `Є: ${w.count}`, desc: 'Сам краде яйця (+5% до ціни за кожного).', cost: Math.round(80 * Math.pow(1.05, w.count) * mult), costFn: (k) => Math.round(80 * Math.pow(1.05, w.count + k) * mult), canMax: true, action: () => { w.count++; syncWorkerEntities(); } },
-          { title: '⚡ Швидкість робітників', lvl: `Рів. ${w.speedLvl}`, desc: 'Швидші рейси (+5% до ціни за рівень).', cost: Math.round(100 * Math.pow(1.05, w.speedLvl - 1) * mult), costFn: (k) => Math.round(100 * Math.pow(1.05, (w.speedLvl - 1) + k) * mult), canMax: true, action: () => { w.speedLvl++; } },
-          { title: '🧺 Рюкзаки робітників', lvl: `Рів. ${w.capacityLvl}`, desc: '+4 яйця за рейс (+5% до ціни за рівень).', cost: Math.round(90 * Math.pow(1.05, w.capacityLvl - 1) * mult), costFn: (k) => Math.round(90 * Math.pow(1.05, (w.capacityLvl - 1) + k) * mult), canMax: true, action: () => { w.capacityLvl++; } }
+          { title: t('upg_whire_t'), lvl: `${w.count}`, desc: t('upg_whire_d'), cost: Math.round(80 * Math.pow(1.05, w.count) * mult), costFn: (k) => Math.round(80 * Math.pow(1.05, w.count + k) * mult), canMax: true, action: () => { w.count++; syncWorkerEntities(); } },
+          { title: t('upg_wspd_t'), lvl: `${t('lvl_short')} ${w.speedLvl}`, desc: t('upg_wspd_d'), cost: Math.round(100 * Math.pow(1.05, w.speedLvl - 1) * mult), costFn: (k) => Math.round(100 * Math.pow(1.05, (w.speedLvl - 1) + k) * mult), canMax: true, action: () => { w.speedLvl++; } },
+          { title: t('upg_wcap_t'), lvl: `${t('lvl_short')} ${w.capacityLvl}`, desc: t('upg_wcap_d'), cost: Math.round(90 * Math.pow(1.05, w.capacityLvl - 1) * mult), costFn: (k) => Math.round(90 * Math.pow(1.05, (w.capacityLvl - 1) + k) * mult), canMax: true, action: () => { w.capacityLvl++; } }
         ];
       } else if (activeUpgradeTab === 'defense') {
         items = [
-          { title: '🚧 Паркан', lvl: `${d.fenceLvl}/3`, desc: 'Захищає сейф-зону від лисиць.', cost: d.fenceLvl >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl) * mult), costFn: (k) => (d.fenceLvl + k >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl + k) * mult)), canMax: d.fenceLvl < 3, action: () => { d.fenceLvl++; } },
-          { title: '🦢 Сторожові Гуси', lvl: `${d.geeseCount}/6`, desc: 'Б’ють лисиць біля гнізда.', cost: d.geeseCount >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount) * mult), costFn: (k) => (d.geeseCount + k >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount + k) * mult)), canMax: d.geeseCount < 6, action: () => { d.geeseCount++; } },
-          { title: '🔫 Авто-Турель', lvl: `${d.turretLvl}/5`, desc: 'Стріляє по лисицях.', cost: d.turretLvl >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl) * mult), costFn: (k) => (d.turretLvl + k >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl + k) * mult)), canMax: d.turretLvl < 5, action: () => { d.turretLvl++; } }
+          { title: t('upg_fence_t'), lvl: `${d.fenceLvl}/3`, desc: t('upg_fence_d'), cost: d.fenceLvl >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl) * mult), costFn: (k) => (d.fenceLvl + k >= 3 ? null : Math.round(220 * Math.pow(2.4, d.fenceLvl + k) * mult)), canMax: d.fenceLvl < 3, action: () => { d.fenceLvl++; } },
+          { title: t('upg_geese_t'), lvl: `${d.geeseCount}/6`, desc: t('upg_geese_d'), cost: d.geeseCount >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount) * mult), costFn: (k) => (d.geeseCount + k >= 6 ? null : Math.round(250 * Math.pow(1.65, d.geeseCount + k) * mult)), canMax: d.geeseCount < 6, action: () => { d.geeseCount++; } },
+          { title: t('upg_turret_t'), lvl: `${d.turretLvl}/5`, desc: t('upg_turret_d'), cost: d.turretLvl >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl) * mult), costFn: (k) => (d.turretLvl + k >= 5 ? null : Math.round(450 * Math.pow(1.9, d.turretLvl + k) * mult)), canMax: d.turretLvl < 5, action: () => { d.turretLvl++; } }
         ];
       } else if (activeUpgradeTab === 'tech') {
         if (!gameState.unlockedEvents.length) {
-          container.innerHTML = `<div class="item-card" style="text-align:center;padding:20px;"><div style="font-weight:900;color:#fbbf24;">Спец-вантажі ще в дорозі</div><div style="font-size:12px;color:#cbd5e1;">Збери 400 яєць або натисни кнопку в Налаштуваннях.</div></div>`;
+          container.innerHTML = `<div class="item-card" style="text-align:center;padding:20px;"><div style="font-weight:900;color:#fbbf24;">${t('cargo_pending_t')}</div><div style="font-size:12px;color:#cbd5e1;">${t('cargo_pending_d')}</div></div>`;
           return;
         }
         items = ROAD_EVENTS.filter(ev => gameState.unlockedEvents.includes(ev.id)).map(ev => {
           const info = getCratePurchaseInfo(ev);
-          return { title: `${ev.icon} ${ev.name}`, lvl: info.canBuy ? 'Доступно' : 'Готово', desc: ev.desc, cost: info.canBuy ? info.cost : null, customBtnText: info.label, action: info.execute };
+          return { title: `${ev.icon} ${lItem(ev.id, 'name', ev.name)}`, lvl: info.canBuy ? t('available') : t('done'), desc: lItem(ev.id, 'desc', ev.desc), cost: info.canBuy ? info.cost : null, customBtnText: info.label, action: info.execute };
         });
       }
 
       container.innerHTML = `<div class="cards-grid">` + items.map((it, idx) => {
         const canAfford = it.cost !== null && gameState.coins >= it.cost;
-        const btnText = it.customBtnText || (it.cost === null ? 'Максимум ✅' : `Купити за ${formatNum(it.cost)} 🪙`);
+        const btnText = it.customBtnText || (it.cost === null ? t('maxed') : t('buy_for', { cost: formatNum(it.cost) }));
         const maxInfo = it.canMax ? calcMaxUpgradeBuy(it) : { count: 0, totalCost: 0 };
         return `
           <div class="item-card">
@@ -3536,7 +4135,7 @@
       if (!item) return;
       const maxInfo = calcMaxUpgradeBuy(item);
       if (maxInfo.count <= 0) return;
-      showConfirm(`Поліпшити «${item.title}» на +${maxInfo.count} рів. за всі доступні монети (${formatNum(maxInfo.totalCost)} 🪙 з урахуванням відсотків)?`, () => {
+      showConfirm(t('confirm_max_upg', { title: item.title, count: maxInfo.count, cost: formatNum(maxInfo.totalCost) }), () => {
         if (gameState.coins < maxInfo.totalCost) return;
         gameState.coins -= maxInfo.totalCost;
         for (let i = 0; i < maxInfo.count; i++) item.action();
@@ -3564,11 +4163,11 @@
           <div class="item-card" style="border-color:${selected ? '#fbbf24' : 'var(--border)'};">
             <div>
               <div style="font-size:22px;">${s.icon}</div>
-              <div style="font-weight:900;font-size:13px;color:#fff;margin-top:3px;">${s.name}</div>
-              <div style="font-size:11px;color:#67e8f9;">${s.bonusText}</div>
+              <div style="font-weight:900;font-size:13px;color:#fff;margin-top:3px;">${lItem(s.id, 'name', s.name)}</div>
+              <div style="font-size:11px;color:#67e8f9;">${lItem(s.id, 'bonusText', s.bonusText)}</div>
             </div>
             <button class="btn ${selected ? 'btn-emerald' : unlocked ? 'btn-dark' : 'btn-cyan'}" style="width:100%;padding:8px;font-size:11px;" ${!unlocked && metaData.crystals < s.cost ? 'disabled' : ''} onclick="handleSkinClick('${s.id}')">
-              ${selected ? 'Одягнено ✅' : unlocked ? 'Одягнути' : `Купити (${s.cost} 💎)`}
+              ${selected ? t('equipped') : unlocked ? t('equip') : t('buy_crystals', { cost: s.cost })}
             </button>
           </div>
         `;
@@ -3589,7 +4188,7 @@
               <div style="font-size:11px;color:#cbd5e1;margin-top:3px;">${p.desc}</div>
             </div>
             <button class="btn ${owned ? 'btn-emerald' : 'btn-cyan'}" style="width:100%;padding:8px;font-size:11px;" ${owned || metaData.crystals < p.cost ? 'disabled' : ''} onclick="buyPermUpgrade('${p.key}', ${p.cost})">
-              ${owned ? 'Активовано ✅' : `Купити (${p.cost} 💎)`}
+              ${owned ? t('activated') : t('buy_crystals', { cost: p.cost })}
             </button>
           </div>
         `;
@@ -3626,8 +4225,8 @@
               <span style="font-size:24px;">${pk.icon}</span>
               <span style="font-size:11px;font-weight:900;color:#fde047;background:#090e1a;padding:3px 8px;border:2px solid #000;">${pk.price}</span>
             </div>
-            <div style="font-weight:900;font-size:14px;color:#fff;margin-top:4px;">${pk.title}</div>
-            <div style="font-size:11px;color:#e879f9;">${pk.desc}</div>
+            <div style="font-weight:900;font-size:14px;color:#fff;margin-top:4px;">${lItem(pk.id, 'title', pk.title)}</div>
+            <div style="font-size:11px;color:#e879f9;">${lItem(pk.id, 'desc', pk.desc)}</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;">
             <button class="btn btn-purple" style="width:100%;padding:8px;font-size:12px;" onclick="buyPackViaMonobank('${pk.id}')">💳 Оплатити на Monobank (${pk.price})</button>
@@ -4083,7 +4682,7 @@
         btn.style.borderColor = 'var(--emerald)';
         btn.style.color = '#34d399';
       } else {
-        btn.textContent = '👤 Увійти (Google)';
+        btn.textContent = t('nav_login');
         btn.style.borderColor = 'var(--cyan)';
         btn.style.color = '#67e8f9';
       }
@@ -4103,13 +4702,13 @@
             </div>
           </div>
           <div style="font-size:11px;color:#94a3b8;line-height:1.45;">
-            Усі ваші 3 слоти, яйця, кристали та скіни автоматично зберігаються для цього акаунта.
-            ${currentProfile.uid ? `<div style="margin-top:4px;color:#67e8f9;">☁️ Хмара: ${escapeHtml(cloudSyncStatusText)}</div>` : `<div style="margin-top:4px;color:#fbbf24;">⚠️ Локальний режим — увійдіть через кнопку Google для хмарного збереження.</div>`}
+            ${t('auth_saved_note')}
+            ${currentProfile.uid ? `<div style="margin-top:4px;color:#67e8f9;">${t('auth_cloud')} ${escapeHtml(cloudSyncStatusText)}</div>` : `<div style="margin-top:4px;color:#fbbf24;">${t('auth_local_warn')}</div>`}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${currentProfile.uid ? `<button class="btn btn-cyan" style="flex:1;padding:9px;font-size:12px;" onclick="manualCloudSyncBtn()">☁️ Синхронізувати</button>` : ''}
-            <button class="btn btn-emerald" style="flex:1;padding:9px;font-size:12px;" onclick="exportSaveBackup()">📋 Копіювати бекап</button>
-            <button class="btn btn-rose" style="flex:1;padding:9px;font-size:12px;" onclick="logoutProfile()">🚪 Вийти</button>
+            ${currentProfile.uid ? `<button class="btn btn-cyan" style="flex:1;padding:9px;font-size:12px;" onclick="manualCloudSyncBtn()">${t('auth_sync_btn')}</button>` : ''}
+            <button class="btn btn-emerald" style="flex:1;padding:9px;font-size:12px;" onclick="exportSaveBackup()">${t('btn_copy_backup')}</button>
+            <button class="btn btn-rose" style="flex:1;padding:9px;font-size:12px;" onclick="logoutProfile()">${t('auth_logout')}</button>
           </div>
         `;
       } else {
@@ -4131,24 +4730,24 @@
 
         body.innerHTML = `
           <div>
-            <div style="font-size:20px;font-weight:900;color:#fff;">Оберіть акаунт</div>
-            <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Перехід у додаток <span style="color:#67e8f9;">«КУРКА-ХАБ»</span></div>
+            <div style="font-size:20px;font-weight:900;color:#fff;">${t('auth_pick')}</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:3px;">${t('auth_sub')}</div>
           </div>
           <button class="btn" style="width:100%;padding:11px 14px;font-size:13px;background:#fff;color:#090e1a;margin:4px 0;" onclick="signInWithGoogleFirebase()">
             <span style="color:#4285f4;font-weight:900;font-size:15px;">G</span>
-            <span>Увійти через акаунт Google</span>
+            <span>${t('auth_google_btn')}</span>
           </button>
           <div style="border-top:1px solid var(--border);">
             ${listHtml}
             <button onclick="toggleOtherAccountForm()" style="width:100%;display:flex;align-items:center;gap:12px;background:none;border:none;border-bottom:1px solid var(--border);color:#e2e8f0;cursor:pointer;padding:10px 0;text-align:left;font-size:13px;font-weight:700;">
               <span style="width:32px;height:32px;border:2px solid #94a3b8;color:#94a3b8;display:inline-flex;align-items:center;justify-content:center;">👤</span>
-              <span>Використати інший акаунт</span>
+              <span>${t('auth_other')}</span>
             </button>
           </div>
           <div id="otherAccountForm" class="${savedProfilesList.length > 0 ? 'hidden' : ''}" style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
             <input id="authEmailInput" type="email" class="field-input" placeholder="yourname@gmail.com" />
             <input id="authNameInput" type="text" class="field-input" placeholder="Ім’я (наприклад: Luka)" />
-            <button class="btn btn-cyan" style="width:100%;padding:10px;font-size:12px;" onclick="signInWithProfile()">Далі ➡️</button>
+            <button class="btn btn-cyan" style="width:100%;padding:10px;font-size:12px;" onclick="signInWithProfile()">${t('auth_next')}</button>
           </div>
         `;
 
@@ -4367,7 +4966,7 @@
         }
       } catch (e) {}
       loadMeta();
-      renderGamesCatalog();
+      applyLanguage();
       updateMetaUI();
       resizeTheaterCanvas();
       lastFrameTime = performance.now();
