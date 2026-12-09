@@ -2522,6 +2522,7 @@
       showConfirm(`Видалити збереження у Слоті #${slotIndex}?`, () => {
         safeStorage.removeItem(getSlotKey(slotIndex));
         renderSaveSlots();
+        scheduleCloudSync(true);
         showToast(`Слот #${slotIndex} очищено.`);
       });
     }
@@ -2529,7 +2530,7 @@
     function saveCurrentGame(notify = false) {
       if (!gameState) return;
       safeStorage.setItem(getSlotKey(gameState.slotIndex), JSON.stringify(gameState));
-      scheduleCloudSync();
+      scheduleCloudSync(notify);
       if (notify) {
         AudioSys.sfxUpgrade();
         showToast(`💾 Збережено у Слот #${gameState.slotIndex}!`);
@@ -4103,8 +4104,10 @@
           </div>
           <div style="font-size:11px;color:#94a3b8;line-height:1.45;">
             Усі ваші 3 слоти, яйця, кристали та скіни автоматично зберігаються для цього акаунта.
+            ${currentProfile.uid ? `<div style="margin-top:4px;color:#67e8f9;">☁️ Хмара: ${escapeHtml(cloudSyncStatusText)}</div>` : `<div style="margin-top:4px;color:#fbbf24;">⚠️ Локальний режим — увійдіть через кнопку Google для хмарного збереження.</div>`}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${currentProfile.uid ? `<button class="btn btn-cyan" style="flex:1;padding:9px;font-size:12px;" onclick="manualCloudSyncBtn()">☁️ Синхронізувати</button>` : ''}
             <button class="btn btn-emerald" style="flex:1;padding:9px;font-size:12px;" onclick="exportSaveBackup()">📋 Копіювати бекап</button>
             <button class="btn btn-rose" style="flex:1;padding:9px;font-size:12px;" onclick="logoutProfile()">🚪 Вийти</button>
           </div>
@@ -4188,6 +4191,7 @@
       safeStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile));
       await loadCloudSaveForUser(user.uid);
       loadMeta(); updateMetaUI(); updateProfileHeaderBtn();
+      if (typeof renderSaveSlots === 'function') renderSaveSlots();
       closeModal('profileAuthModal');
       AudioSys.sfxUpgrade();
       showToast('✅ Google Вхід: ' + currentProfile.name);
@@ -4198,40 +4202,89 @@
       }
     }
 
+    let cloudSyncStatusText = 'підключено';
+
+    function collectLocalSlots() {
+      const slots = {};
+      for (let i = 1; i <= 3; i++) {
+        const raw = safeStorage.getItem(getSlotKey(i));
+        if (raw) {
+          try { slots[String(i)] = JSON.parse(raw); } catch (e) {}
+        }
+      }
+      return slots;
+    }
+
+    async function syncCloudSaveNow(showFeedback = false) {
+      if (!fbDb || !currentProfile || !currentProfile.uid) return;
+      try {
+        const slots = collectLocalSlots();
+        await fbDb.collection('saves').doc(currentProfile.uid).set({
+          email: currentProfile.email,
+          meta: metaData,
+          slots,
+          updatedAt: Date.now()
+        });
+        cloudSyncStatusText = 'синхронізовано';
+        if (showFeedback) showToast('☁️ Збережено в хмару!');
+      } catch (e) {
+        cloudSyncStatusText = 'помилка (' + (e && e.code ? e.code : 'доступ') + ')';
+        if (showFeedback) showToast('⚠️ Помилка хмари: ' + (e && e.message ? e.message : 'перевірте Firestore Rules'), 'rose');
+      }
+    }
+
+    async function manualCloudSyncBtn() {
+      if (!currentProfile || !currentProfile.uid) return;
+      await syncCloudSaveNow(true);
+      await loadCloudSaveForUser(currentProfile.uid);
+      loadMeta(); updateMetaUI();
+      if (typeof renderSaveSlots === 'function') renderSaveSlots();
+      renderProfileModal();
+    }
+
     async function loadCloudSaveForUser(uid) {
       if (!fbDb || !uid) return;
       try {
         const doc = await fbDb.collection('saves').doc(uid).get();
         if (doc.exists) {
-          const data = doc.data();
-          if (data && data.meta) safeStorage.setItem(getMetaKey(), JSON.stringify(data.meta));
-          if (data && data.slots) {
-            Object.keys(data.slots).forEach(k => safeStorage.setItem(getSlotKey(k), JSON.stringify(data.slots[k])));
+          const data = doc.data() || {};
+          const cloudSlots = (data.slots && typeof data.slots === 'object') ? data.slots : {};
+          const localSlots = collectLocalSlots();
+          let needPush = false;
+          if (data.meta) {
+            safeStorage.setItem(getMetaKey(), JSON.stringify(data.meta));
+          } else {
+            needPush = true;
           }
+          Object.keys(cloudSlots).forEach(k => {
+            if (cloudSlots[k]) safeStorage.setItem(getSlotKey(k), JSON.stringify(cloudSlots[k]));
+          });
+          Object.keys(localSlots).forEach(k => {
+            if (!cloudSlots[k]) needPush = true;
+          });
+          cloudSyncStatusText = 'синхронізовано';
+          if (needPush) await syncCloudSaveNow(false);
+        } else {
+          await syncCloudSaveNow(false);
         }
-      } catch (e) {}
+      } catch (e) {
+        cloudSyncStatusText = 'помилка (' + (e && e.code ? e.code : 'доступ') + ')';
+      }
     }
 
     let cloudSyncTimer = null;
-    function scheduleCloudSync() {
+    function scheduleCloudSync(immediate = false) {
       if (!fbDb || !currentProfile || !currentProfile.uid) return;
+      if (immediate) {
+        if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
+        syncCloudSaveNow(false);
+        return;
+      }
       if (cloudSyncTimer) return;
-      cloudSyncTimer = setTimeout(async () => {
+      cloudSyncTimer = setTimeout(() => {
         cloudSyncTimer = null;
-        try {
-          const slots = {};
-          for (let i = 1; i <= 3; i++) {
-            const raw = safeStorage.getItem(getSlotKey(i));
-            if (raw) slots[i] = JSON.parse(raw);
-          }
-          await fbDb.collection('saves').doc(currentProfile.uid).set({
-            email: currentProfile.email,
-            meta: metaData,
-            slots,
-            updatedAt: Date.now()
-          }, { merge: true });
-        } catch (e) {}
-      }, 2000);
+        syncCloudSaveNow(false);
+      }, 600);
     }
 
     function toggleOtherAccountForm() {
@@ -4299,7 +4352,20 @@
       }
       loadHubData();
       loadProfileState();
-      try { if (fbAuth) { fbAuth.onAuthStateChanged(u => { if (u && (!currentProfile || currentProfile.uid !== u.uid)) applyFirebaseUser(u); }); } } catch (e) {}
+      try {
+        if (fbAuth) {
+          fbAuth.onAuthStateChanged(async u => {
+            if (!u) return;
+            if (!currentProfile || currentProfile.uid !== u.uid) {
+              await applyFirebaseUser(u);
+            } else {
+              await loadCloudSaveForUser(u.uid);
+              loadMeta(); updateMetaUI();
+              if (typeof renderSaveSlots === 'function') renderSaveSlots();
+            }
+          });
+        }
+      } catch (e) {}
       loadMeta();
       renderGamesCatalog();
       updateMetaUI();
